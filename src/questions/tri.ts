@@ -100,6 +100,9 @@ export const tri: TypeQuestion<QuestionTri> = {
                   .map((el) => el.closest<HTMLElement>('.maison')?.dataset.case)
                   .find(Boolean)
               : undefined
+            // Juste après un glisser, Chrome avale le clic du toucher suivant : on choisit donc ici.
+            // onclick reste utile au clavier.
+            if (!glisse) choisir(element, tuile)
             lacher()
             if (id) poser(id)
           },

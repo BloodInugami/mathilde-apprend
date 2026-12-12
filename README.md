@@ -1,1 +1,127 @@
 # Mathilde apprend
+
+Un petit jeu de révision pour enfants qui commencent à lire. Il se joue au pouce sur un téléphone, marche hors ligne et n'envoie aucune donnée : la progression reste dans le navigateur.
+
+Jouer : https://bloodinugami.github.io/mathilde-apprend/
+
+## Ajouter un sujet
+
+Un sujet = un fichier JSON dans `public/sujets/`. Il n'y a pas de code à toucher.
+
+1. Crée un fichier, par exemple `public/sujets/animaux.json`. Garde un nom simple, sans espace ni accent, et ne le change plus ensuite : la progression y est liée.
+2. Pars de cet exemple, qui contient les 5 types de questions :
+
+```json
+{
+  "theme": "Les animaux",
+  "emoji": "🐮",
+  "groupes": [
+    {
+      "id": "ferme",
+      "nom": "La ferme",
+      "symbole": "vache",
+      "couleur": "#E8A33D",
+      "fiche": { "lieu": "l'étable", "objets": "le foin et la paille" }
+    },
+    {
+      "id": "mer",
+      "nom": "La mer",
+      "symbole": "poisson",
+      "couleur": "#4A7BD0",
+      "fiche": { "lieu": "l'océan" }
+    }
+  ],
+  "questions": [
+    {
+      "id": "a01",
+      "type": "qcm",
+      "groupe": "ferme",
+      "question": "Qui donne du lait ?",
+      "choix": ["la vache", "la poule", "le requin"],
+      "reponse": 0,
+      "explication": "La vache donne du lait."
+    },
+    {
+      "id": "a02",
+      "type": "symbole",
+      "groupe": "mer",
+      "question": "Qui vit dans la mer ?",
+      "choix": ["🐮", "🐟", "🐔"],
+      "reponse": 1,
+      "explication": "Le poisson vit dans la mer."
+    },
+    {
+      "id": "a03",
+      "type": "trou",
+      "groupe": "ferme",
+      "phrase": "La poule pond des ___.",
+      "choix": ["pommes", "cailloux", "œufs"],
+      "reponse": 2
+    },
+    {
+      "id": "a04",
+      "type": "vrai_faux",
+      "groupe": "mer",
+      "question": "Le requin vit à la ferme.",
+      "reponse": false,
+      "explication": "Non, le requin vit dans la mer."
+    },
+    {
+      "id": "a05",
+      "type": "tri",
+      "consigne": "Range chaque animal.",
+      "cases": ["ferme", "mer"],
+      "elements": [
+        { "label": "vache", "case": "ferme" },
+        { "label": "requin", "case": "mer" }
+      ]
+    }
+  ],
+  "recompenses": {
+    "bonbons_par_bonne_reponse": 1,
+    "bonbons_bonus_partie_parfaite": 3,
+    "questions_par_partie": 10,
+    "stickers": [{ "id": "renard", "emoji": "🦊", "nom": "Renard" }]
+  }
+}
+```
+
+3. Envoie-le sur GitHub (`git add`, `git commit`, `git push`). Le site se met à jour en une ou deux minutes. Sur le téléphone, ouvre le jeu avec du réseau pour recevoir la nouvelle version.
+
+S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne version du site reste en place. Le message dans l'onglet « Actions » du repo dit quelle question corriger. Pour vérifier avant d'envoyer : `npm test`.
+
+### À savoir
+
+- **`reponse`** est la position du bon choix, en comptant à partir de 0. Le jeu mélange les choix à l'affichage. Pour `vrai_faux`, c'est `true` ou `false`.
+- **`id`** : un par question, jamais réutilisé ni modifié, car l'historique des réponses s'en sert.
+- **`groupe`** (facultatif) sert au taux de réussite par groupe dans l'espace parent.
+- **`groupes`** alimente les fiches « Je révise » et les maisons du `tri` (3 maisons au plus, pour tenir à l'écran). Sans fiches ni tri, mets une liste vide : `[]`.
+- **`fiche`** : `lieu`, `livre` et `fete` sont montrés en premier, avec le `symbole`. Les autres rubriques vont sous « Encore plus ».
+- **`explication`** (facultatif) s'affiche après la réponse.
+- **Stickers** : pour partager un sticker entre deux sujets, reprends le même `id`.
+
+### Ajouter un dessin
+
+Les questions `symbole` et `tri` et les fiches cherchent leurs dessins dans `public/dessins/`. Le nom du fichier est le mot en minuscules, sans article ni accent : « l'église » utilise `eglise.svg`. Sans dessin, le texte (ou l'emoji) s'affiche à la place.
+
+N'utilise que des dessins que tu as le droit de publier : le site est public.
+
+## Réglages
+
+- Code de l'espace parent : `CODE_PARENT` dans `src/reglages.ts`.
+- Si le repo change de nom, adapte `base` dans `vite.config.ts`.
+
+## Développer
+
+Il faut Node 24.
+
+```sh
+npm install
+npm run dev      # jeu en local
+npm test         # moteur, progrès et vérification des sujets
+npm run build    # version à publier, dans dist/
+```
+
+Chaque `git push` sur `main` lance les tests puis publie le site (`.github/workflows/deploy.yml`).
+
+Police : [Andika](https://software.sil.org/andika/) (SIL, licence OFL).
