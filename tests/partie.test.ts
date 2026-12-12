@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { choisirQuestions, Partie } from '../src/partie.ts'
+import type { Question } from '../src/types.ts'
+
+const questions = Array.from({ length: 20 }, (_, i): Question => ({
+  id: `q${i}`, type: 'qcm', question: '?', choix: ['a', 'b', 'c'], reponse: 0,
+}))
+
+test('une partie tire le bon nombre de questions, sans doublon', () => {
+  const tirage = choisirQuestions(questions, 10, [])
+  assert.equal(new Set(tirage.map((q) => q.id)).size, 10)
+})
+
+test('une partie sans faute est parfaite', () => {
+  const p = new Partie(questions.slice(0, 10))
+  while (p.courante) p.repondre(true)
+  assert.ok(p.parfaite)
+  assert.equal(p.etoiles, 3)
+})
+
+test('une question ratée revient à la fin, et la partie n’est plus parfaite', () => {
+  const p = new Partie(questions.slice(0, 3))
+  assert.equal(p.repondre(false), true)
+  p.repondre(true)
+  p.repondre(true)
+  assert.equal(p.courante?.question.id, 'q0')
+  p.repondre(true)
+  assert.equal(p.courante, undefined)
+  assert.equal(p.premierCoup, 2)
+  assert.deepEqual(p.pastilles, ['reussie', 'reussie', 'reussie'])
+})
+
+test('une partie se termine même si tout est raté', () => {
+  const p = new Partie(questions.slice(0, 2))
+  let tours = 0
+  while (p.courante) { p.repondre(false); tours++ }
+  assert.equal(tours, 6)
+  assert.equal(p.etoiles, 1)
+})

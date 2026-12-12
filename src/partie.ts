@@ -1,0 +1,83 @@
+import { ESSAIS_MAX } from './reglages.ts'
+import type { Question, Reponse } from './types.ts'
+
+export function melanger<T>(liste: readonly T[], hasard = Math.random): T[] {
+  const copie = [...liste]
+  for (let i = copie.length - 1; i > 0; i--) {
+    const j = Math.floor(hasard() * (i + 1))
+    ;[copie[i], copie[j]] = [copie[j], copie[i]]
+  }
+  return copie
+}
+
+/** Tire les questions d'une partie, en favorisant les jamais vues et les dernières ratées. */
+export function choisirQuestions(
+  questions: readonly Question[],
+  nombre: number,
+  reponses: readonly Reponse[],
+  hasard = Math.random,
+): Question[] {
+  const derniere = new Map(reponses.map((r) => [r.q, r.ok]))
+  const poids = (q: Question) => hasard() + (derniere.has(q.id) ? (derniere.get(q.id) ? 0 : 0.7) : 0.5)
+  const tirage = questions
+    .map((q) => ({ q, p: poids(q) }))
+    .sort((a, b) => b.p - a.p)
+    .slice(0, nombre)
+    .map((x) => x.q)
+  return melanger(tirage, hasard)
+}
+
+export type Pastille = 'a-faire' | 'reussie' | 'a-revoir'
+
+interface Tour {
+  question: Question
+  pastille: number
+  essai: number
+}
+
+/** Déroulé d'une partie : une question ratée revient à la fin de la file. */
+export class Partie {
+  readonly pastilles: Pastille[]
+  /** Nombre de questions réussies du premier coup */
+  premierCoup = 0
+  private file: Tour[]
+
+  constructor(questions: Question[]) {
+    this.file = questions.map((question, pastille) => ({ question, pastille, essai: 1 }))
+    this.pastilles = questions.map(() => 'a-faire')
+  }
+
+  get courante(): Tour | undefined {
+    return this.file[0]
+  }
+
+  get total() {
+    return this.pastilles.length
+  }
+
+  get parfaite() {
+    return this.premierCoup === this.total
+  }
+
+  /** De 1 à 3 étoiles */
+  get etoiles() {
+    const score = this.premierCoup / this.total
+    return score >= 0.9 ? 3 : score >= 0.6 ? 2 : 1
+  }
+
+  /**
+   * Enregistre la réponse et passe au tour suivant. Renvoie vrai si la question reviendra.
+   * `aRevoir` permet de ne reposer qu'une partie de la question.
+   */
+  repondre(juste: boolean, aRevoir?: Question): boolean {
+    const tour = this.file.shift()!
+    this.pastilles[tour.pastille] = juste ? 'reussie' : 'a-revoir'
+    if (juste) {
+      if (tour.essai === 1) this.premierCoup++
+      return false
+    }
+    if (tour.essai >= ESSAIS_MAX) return false
+    this.file.push({ question: aRevoir ?? tour.question, pastille: tour.pastille, essai: tour.essai + 1 })
+    return true
+  }
+}

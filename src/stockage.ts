@@ -1,0 +1,81 @@
+import type { Reponse } from './types.ts'
+
+const PREFIXE = 'mathilde-apprend:'
+
+interface Progression {
+  bonbons: number
+  stickers: string[]
+  sujets: Record<string, { parties: number; reponses: Reponse[] }>
+}
+
+const vide = (): Progression => ({ bonbons: 0, stickers: [], sujets: {} })
+
+function charger<T extends object>(cle: string, defaut: T): T {
+  try {
+    return { ...defaut, ...JSON.parse(localStorage.getItem(PREFIXE + cle) ?? '{}') }
+  } catch {
+    return defaut
+  }
+}
+
+function ecrire(cle: string, valeur: unknown) {
+  try {
+    localStorage.setItem(PREFIXE + cle, JSON.stringify(valeur))
+  } catch {
+    // Stockage plein ou bloqué : le jeu continue, sans mémoriser.
+  }
+}
+
+// Le mode test a sa propre sauvegarde. Il n'est pas mémorisé : recharger la page
+// ramène toujours à la vraie progression.
+let modeTest = false
+let progression = charger('progression', vide())
+
+const cle = () => (modeTest ? 'progression-test' : 'progression')
+const sauver = () => ecrire(cle(), progression)
+
+export const estModeTest = () => modeTest
+
+export function changerModeTest(actif: boolean) {
+  modeTest = actif
+  progression = charger(cle(), vide())
+}
+
+export function reinitialiser() {
+  progression = vide()
+  sauver()
+}
+
+export const bonbons = () => progression.bonbons
+
+export function gagnerBonbons(nombre: number) {
+  progression.bonbons += nombre
+  sauver()
+}
+
+function duSujet(id: string) {
+  return (progression.sujets[id] ??= { parties: 0, reponses: [] })
+}
+
+export const reponsesDu = (sujet: string): readonly Reponse[] => duSujet(sujet).reponses
+export const partiesDu = (sujet: string) => duSujet(sujet).parties
+
+export function noterReponse(sujet: string, question: string, juste: boolean) {
+  duSujet(sujet).reponses.push({ q: question, ok: juste, d: new Date().toISOString() })
+  sauver()
+}
+
+export function noterPartie(sujet: string) {
+  duSujet(sujet).parties++
+  sauver()
+}
+
+// Réglages du téléphone, communs aux deux sauvegardes
+const reglages = charger('reglages', { sujet: '' })
+
+export const sujetChoisi = () => reglages.sujet
+
+export function choisirSujet(id: string) {
+  reglages.sujet = id
+  ecrire('reglages', reglages)
+}
