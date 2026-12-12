@@ -3,6 +3,7 @@ import { aller, majBonbons, rentrer } from '../navigation.ts'
 import { boutonLire, seTaire } from '../parole.ts'
 import { choisirQuestions, Partie } from '../partie.ts'
 import { estJouable, typeDe } from '../questions/index.ts'
+import { sons } from '../sons.ts'
 import { estModeTest, gagnerBonbons, noterPartie, noterReponse, reponsesDu } from '../stockage.ts'
 import type { Question, Sujet } from '../types.ts'
 import { ecranFin } from './fin.ts'
@@ -50,6 +51,11 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
           if (juste) {
             gagnerBonbons(sujet.recompenses.bonbons_par_bonne_reponse)
             majBonbons(true)
+            sons.juste()
+            sons.bonbon()
+            navigator.vibrate?.(30)
+          } else {
+            sons.erreur()
           }
           majPastilles()
           montrerRetour(question, type.solution(question, sujet), juste, revient)
@@ -61,7 +67,7 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
 
   function montrerRetour(question: Question, solution: string, juste: boolean, revient: boolean) {
     const titre = juste ? BRAVOS[Math.floor(Math.random() * BRAVOS.length)] : 'Presque !'
-    const texte = question.explication ?? majuscule(solution)
+    const texte = question.explication ?? typeDe(question).rappel?.(question) ?? majuscule(solution)
     const continuer = h('button.gros', { type: 'button', onclick: suivante }, 'Continuer')
     scene.append(
       h(

@@ -71,11 +71,18 @@ export function noterPartie(sujet: string) {
 }
 
 // Réglages du téléphone, communs aux deux sauvegardes
-const reglages = charger('reglages', { sujet: '' })
+const reglages = charger('reglages', { sujet: '', muet: false })
 
 export const sujetChoisi = () => reglages.sujet
 
 export function choisirSujet(id: string) {
   reglages.sujet = id
+  ecrire('reglages', reglages)
+}
+
+export const estMuet = () => reglages.muet
+
+export function changerMuet() {
+  reglages.muet = !reglages.muet
   ecrire('reglages', reglages)
 }

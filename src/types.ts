@@ -18,7 +18,29 @@ export interface QuestionQcm extends Base {
   reponse: number
 }
 
-export type Question = QuestionQcm
+/** Comme un qcm, mais les choix sont des noms de dessins (public/dessins/) */
+export interface QuestionSymbole extends Base {
+  type: 'symbole'
+  question: string
+  choix: string[]
+  reponse: number
+}
+
+/** Phrase avec ___ à compléter */
+export interface QuestionTrou extends Base {
+  type: 'trou'
+  phrase: string
+  choix: string[]
+  reponse: number
+}
+
+export interface QuestionVraiFaux extends Base {
+  type: 'vrai_faux'
+  question: string
+  reponse: boolean
+}
+
+export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux
 
 export interface Sticker {
   id: string

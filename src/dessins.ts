@@ -1,0 +1,23 @@
+import { h } from './dom.ts'
+
+const ARTICLES = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'd'])
+
+/**
+ * Trouve le dessin d'un mot dans public/dessins/ : « l'église » donne eglise.svg.
+ * À défaut, on essaie le premier mot : « croissant et étoile » donne croissant.svg.
+ */
+export function nomDuDessin(texte: string, disponibles: readonly string[]): string | undefined {
+  const mots = texte
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((mot) => mot && !ARTICLES.has(mot))
+  return [mots.join('-'), mots[0]].find((nom) => disponibles.includes(nom))
+}
+
+export function dessin(texte: string): HTMLElement | undefined {
+  const nom = nomDuDessin(texte, __DESSINS__)
+  if (!nom) return undefined
+  return h('img.dessin', { src: `${import.meta.env.BASE_URL}dessins/${nom}.svg`, alt: '', draggable: 'false' })
+}

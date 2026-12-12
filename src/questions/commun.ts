@@ -16,6 +16,8 @@ export interface TypeQuestion<Q> {
   texte(question: Q): string
   /** Bonne réponse, montrée après une erreur */
   solution(question: Q, sujet: Sujet): string
+  /** Texte affiché après la réponse quand la question n'a pas d'explication */
+  rappel?(question: Q): string
 }
 
 export function enonce(texte: string) {
