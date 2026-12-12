@@ -637,6 +637,93 @@
         "id": "oeil-de-tigre",
         "nom": "Œil de tigre",
         "theme": "💎 Minéraux"
+      },
+      {
+        "id": "t-rex",
+        "emoji": "🦖",
+        "nom": "T. rex",
+        "theme": "🦖 Dinosaures"
+      },
+      {
+        "id": "diplodocus",
+        "emoji": "🦕",
+        "nom": "Diplodocus",
+        "theme": "🦖 Dinosaures"
+      },
+      {
+        "id": "triceratops",
+        "nom": "Tricératops",
+        "theme": "🦖 Dinosaures"
+      },
+      {
+        "id": "stegosaure",
+        "nom": "Stégosaure",
+        "theme": "🦖 Dinosaures"
+      },
+      {
+        "id": "ankylosaure",
+        "nom": "Ankylosaure",
+        "theme": "🦖 Dinosaures"
+      },
+      {
+        "id": "spinosaure",
+        "nom": "Spinosaure",
+        "theme": "🦖 Dinosaures"
+      },
+      {
+        "id": "velociraptor",
+        "nom": "Vélociraptor",
+        "theme": "🦖 Dinosaures"
+      },
+      {
+        "id": "iguanodon",
+        "nom": "Iguanodon",
+        "theme": "🦖 Dinosaures"
+      },
+      {
+        "id": "oeuf-de-dino",
+        "nom": "Œuf de dino",
+        "theme": "🦖 Dinosaures"
+      },
+      {
+        "id": "mercure",
+        "nom": "Mercure",
+        "theme": "🪐 Planètes"
+      },
+      {
+        "id": "venus",
+        "nom": "Vénus",
+        "theme": "🪐 Planètes"
+      },
+      {
+        "id": "terre",
+        "nom": "Terre",
+        "theme": "🪐 Planètes"
+      },
+      {
+        "id": "mars",
+        "nom": "Mars",
+        "theme": "🪐 Planètes"
+      },
+      {
+        "id": "jupiter",
+        "nom": "Jupiter",
+        "theme": "🪐 Planètes"
+      },
+      {
+        "id": "saturne",
+        "nom": "Saturne",
+        "theme": "🪐 Planètes"
+      },
+      {
+        "id": "uranus",
+        "nom": "Uranus",
+        "theme": "🪐 Planètes"
+      },
+      {
+        "id": "neptune",
+        "nom": "Neptune",
+        "theme": "🪐 Planètes"
       }
     ]
   }
