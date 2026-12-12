@@ -1,0 +1,521 @@
+{
+  "theme": "Les trois religions à connaître",
+  "niveau": "3P",
+  "date_test": "2026-12-15",
+  "source": "Un monde en couleurs, brochure de l'élève, volume 1, cycle 1, 3e (pages 2 à 9)",
+  "groupes": [
+    {
+      "id": "juifs",
+      "nom": "Les juifs",
+      "religion": "judaïsme",
+      "symbole": "menorah (chandelier à 7 branches)",
+      "couleur": "#E8A33D",
+      "fiche": {
+        "dieu": "Un seul Dieu, qui a créé l'univers. Ils l'appellent Adonaï (« mon Seigneur »).",
+        "lieu": "la synagogue",
+        "livre": "la Torah",
+        "fete": "le shabbat, chaque semaine : jour de repos qui commence par un repas en famille le vendredi soir. Autre fête vue dans le manuel : Pourim (on se déguise).",
+        "objets": "la menorah (chandelier) et l'arche (armoire où on range les Torah écrites sur parchemin)",
+        "ou": "un peu partout sur terre ; la majorité vit en Israël et aux États-Unis"
+      }
+    },
+    {
+      "id": "chretiens",
+      "nom": "Les chrétiens",
+      "religion": "christianisme",
+      "symbole": "croix",
+      "couleur": "#4A7BD0",
+      "fiche": {
+        "dieu": "Un seul Dieu, qui a créé l'univers et qui réunit le Père (Dieu), le Fils (Jésus) et le Saint-Esprit.",
+        "personnage": "Jésus, le fils de leur Dieu",
+        "lieu": "l'église",
+        "livre": "la Bible",
+        "fete": "le baptême marque l'entrée d'une personne (enfant ou adulte) dans la communauté chrétienne. Le dimanche, on va à l'église.",
+        "objets": "une ou plusieurs croix, et une grande Bible imprimée",
+        "familles": "les catholiques, les protestants et les orthodoxes"
+      }
+    },
+    {
+      "id": "musulmans",
+      "nom": "Les musulmans",
+      "religion": "islam",
+      "symbole": "croissant de lune et étoile",
+      "couleur": "#3FA66B",
+      "fiche": {
+        "dieu": "Un seul Dieu, qui a créé l'univers. Ils l'appellent Allah.",
+        "personnage": "Mohamed, le dernier prophète envoyé par leur Dieu aux êtres humains",
+        "lieu": "la mosquée",
+        "livre": "le Coran",
+        "fete": "le Ramadan : beaucoup de musulmans jeûnent du matin au soir, puis mangent en famille et invitent des amis à la tombée de la nuit",
+        "objets": "des tapis de prière et le mihrab, une niche qui indique la direction de La Mecque",
+        "familles": "les sunnites et les chiites"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "type": "qcm",
+      "question": "Où vont les juifs pour prier ensemble ?",
+      "choix": [
+        "la synagogue",
+        "l'église",
+        "la mosquée"
+      ],
+      "reponse": 0,
+      "explication": "Les juifs se rassemblent à la synagogue."
+    },
+    {
+      "id": "q02",
+      "type": "qcm",
+      "question": "Où vont les chrétiens pour prier ensemble ?",
+      "choix": [
+        "la mosquée",
+        "l'église",
+        "la synagogue"
+      ],
+      "reponse": 1,
+      "explication": "Les chrétiens se rassemblent à l'église."
+    },
+    {
+      "id": "q03",
+      "type": "qcm",
+      "question": "Où vont les musulmans pour prier ensemble ?",
+      "choix": [
+        "la synagogue",
+        "l'église",
+        "la mosquée"
+      ],
+      "reponse": 2,
+      "explication": "Les musulmans se rassemblent à la mosquée."
+    },
+    {
+      "id": "q04",
+      "type": "qcm",
+      "question": "Quel est le livre des juifs ?",
+      "choix": [
+        "le Coran",
+        "la Torah",
+        "la Bible"
+      ],
+      "reponse": 1,
+      "explication": "Le livre des juifs s'appelle la Torah."
+    },
+    {
+      "id": "q05",
+      "type": "qcm",
+      "question": "Quel est le livre des chrétiens ?",
+      "choix": [
+        "la Bible",
+        "la Torah",
+        "le Coran"
+      ],
+      "reponse": 0,
+      "explication": "Le livre des chrétiens s'appelle la Bible."
+    },
+    {
+      "id": "q06",
+      "type": "qcm",
+      "question": "Quel est le livre des musulmans ?",
+      "choix": [
+        "la Bible",
+        "le Coran",
+        "la Torah"
+      ],
+      "reponse": 1,
+      "explication": "Le livre des musulmans s'appelle le Coran."
+    },
+    {
+      "id": "q07",
+      "type": "qcm",
+      "question": "Les juifs appellent leur Dieu…",
+      "choix": [
+        "Allah",
+        "Jésus",
+        "Adonaï"
+      ],
+      "reponse": 2,
+      "explication": "Les juifs l'appellent Adonaï, ce qui veut dire « mon Seigneur »."
+    },
+    {
+      "id": "q08",
+      "type": "qcm",
+      "question": "Les musulmans appellent leur Dieu…",
+      "choix": [
+        "Allah",
+        "Adonaï",
+        "Mohamed"
+      ],
+      "reponse": 0,
+      "explication": "Les musulmans l'appellent Allah."
+    },
+    {
+      "id": "q09",
+      "type": "qcm",
+      "question": "Pour les chrétiens, le fils de Dieu, c'est…",
+      "choix": [
+        "Mohamed",
+        "Jésus",
+        "Adonaï"
+      ],
+      "reponse": 1,
+      "explication": "Les chrétiens pensent que Jésus est le fils de leur Dieu."
+    },
+    {
+      "id": "q10",
+      "type": "qcm",
+      "question": "Pour les musulmans, le dernier prophète, c'est…",
+      "choix": [
+        "Jésus",
+        "Mohamed",
+        "Adonaï"
+      ],
+      "reponse": 1,
+      "explication": "Les musulmans pensent que Mohamed est le dernier prophète."
+    },
+    {
+      "id": "q11",
+      "type": "qcm",
+      "question": "Chaque semaine, les juifs fêtent…",
+      "choix": [
+        "le Ramadan",
+        "le baptême",
+        "le shabbat"
+      ],
+      "reponse": 2,
+      "explication": "Chaque semaine, les juifs fêtent le shabbat. Il commence par un repas en famille le vendredi soir."
+    },
+    {
+      "id": "q12",
+      "type": "qcm",
+      "question": "Les musulmans jeûnent pendant…",
+      "choix": [
+        "le Ramadan",
+        "le shabbat",
+        "Pourim"
+      ],
+      "reponse": 0,
+      "explication": "Pendant le Ramadan, beaucoup de musulmans jeûnent du matin au soir, puis mangent en famille le soir."
+    },
+    {
+      "id": "q13",
+      "type": "qcm",
+      "question": "Pour entrer chez les chrétiens, on fait…",
+      "choix": [
+        "le shabbat",
+        "le baptême",
+        "le Ramadan"
+      ],
+      "reponse": 1,
+      "explication": "Le baptême marque l'entrée d'une personne, enfant ou adulte, dans la communauté chrétienne."
+    },
+    {
+      "id": "q14",
+      "type": "qcm",
+      "question": "Le shabbat commence quel soir ?",
+      "choix": [
+        "le dimanche soir",
+        "le vendredi soir",
+        "le mercredi soir"
+      ],
+      "reponse": 1,
+      "explication": "Le shabbat commence le vendredi soir."
+    },
+    {
+      "id": "q15",
+      "type": "qcm",
+      "question": "Dans la synagogue, l'armoire des Torah s'appelle…",
+      "choix": [
+        "l'arche",
+        "le mihrab",
+        "la croix"
+      ],
+      "reponse": 0,
+      "explication": "C'est l'arche. On y range les précieuses Torah écrites sur parchemin."
+    },
+    {
+      "id": "q16",
+      "type": "qcm",
+      "question": "Le chandelier de la synagogue s'appelle…",
+      "choix": [
+        "la menorah",
+        "l'arche",
+        "le Coran"
+      ],
+      "reponse": 0,
+      "explication": "C'est la menorah, un chandelier."
+    },
+    {
+      "id": "q17",
+      "type": "qcm",
+      "question": "Le mihrab montre la direction de…",
+      "choix": [
+        "Jérusalem",
+        "La Mecque",
+        "Lausanne"
+      ],
+      "reponse": 1,
+      "explication": "Le mihrab est une niche qui indique la direction de La Mecque."
+    },
+    {
+      "id": "q18",
+      "type": "qcm",
+      "question": "Dans la mosquée, il y a par terre…",
+      "choix": [
+        "des bancs",
+        "des tapis de prière",
+        "du sable"
+      ],
+      "reponse": 1,
+      "explication": "Le sol des mosquées est le plus souvent couvert de tapis de prière."
+    },
+    {
+      "id": "q19",
+      "type": "qcm",
+      "question": "Dans l'église, on voit souvent…",
+      "choix": [
+        "une ou plusieurs croix",
+        "une menorah",
+        "un mihrab"
+      ],
+      "reponse": 0,
+      "explication": "Dans la plupart des églises, on voit une ou plusieurs croix et une grande Bible."
+    },
+    {
+      "id": "q20",
+      "type": "symbole",
+      "question": "Le symbole des juifs, c'est…",
+      "choix": [
+        "menorah",
+        "croix",
+        "croissant"
+      ],
+      "reponse": 0,
+      "explication": "Le symbole des juifs est la menorah, le chandelier."
+    },
+    {
+      "id": "q21",
+      "type": "symbole",
+      "question": "Le symbole des chrétiens, c'est…",
+      "choix": [
+        "croissant",
+        "croix",
+        "menorah"
+      ],
+      "reponse": 1,
+      "explication": "Le symbole des chrétiens est la croix."
+    },
+    {
+      "id": "q22",
+      "type": "symbole",
+      "question": "Le symbole des musulmans, c'est…",
+      "choix": [
+        "menorah",
+        "croix",
+        "croissant"
+      ],
+      "reponse": 2,
+      "explication": "Le symbole des musulmans est le croissant de lune avec une étoile."
+    },
+    {
+      "id": "q23",
+      "type": "trou",
+      "phrase": "Les juifs se rassemblent à la ___.",
+      "choix": [
+        "synagogue",
+        "mosquée",
+        "église"
+      ],
+      "reponse": 0
+    },
+    {
+      "id": "q24",
+      "type": "trou",
+      "phrase": "Le livre des chrétiens s'appelle la ___.",
+      "choix": [
+        "Torah",
+        "Bible",
+        "Coran"
+      ],
+      "reponse": 1
+    },
+    {
+      "id": "q25",
+      "type": "trou",
+      "phrase": "Pendant le ___, beaucoup de musulmans jeûnent.",
+      "choix": [
+        "shabbat",
+        "baptême",
+        "Ramadan"
+      ],
+      "reponse": 2
+    },
+    {
+      "id": "q26",
+      "type": "trou",
+      "phrase": "Les chrétiens pensent que ___ est le fils de leur Dieu.",
+      "choix": [
+        "Jésus",
+        "Mohamed",
+        "Adonaï"
+      ],
+      "reponse": 0
+    },
+    {
+      "id": "q27",
+      "type": "tri",
+      "consigne": "Range chaque image dans la bonne maison.",
+      "cases": [
+        "juifs",
+        "chretiens",
+        "musulmans"
+      ],
+      "elements": [
+        {
+          "label": "menorah",
+          "case": "juifs"
+        },
+        {
+          "label": "synagogue",
+          "case": "juifs"
+        },
+        {
+          "label": "Torah",
+          "case": "juifs"
+        },
+        {
+          "label": "croix",
+          "case": "chretiens"
+        },
+        {
+          "label": "Bible",
+          "case": "chretiens"
+        },
+        {
+          "label": "église",
+          "case": "chretiens"
+        },
+        {
+          "label": "croissant et étoile",
+          "case": "musulmans"
+        },
+        {
+          "label": "mosquée",
+          "case": "musulmans"
+        },
+        {
+          "label": "Coran",
+          "case": "musulmans"
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "type": "vrai_faux",
+      "question": "Les juifs, les chrétiens et les musulmans croient en un seul Dieu.",
+      "reponse": true,
+      "explication": "Oui, pour les trois, il existe un seul Dieu qui a créé l'univers."
+    },
+    {
+      "id": "q29",
+      "type": "vrai_faux",
+      "question": "Le Coran est le livre des chrétiens.",
+      "reponse": false,
+      "explication": "Non, le Coran est le livre des musulmans. Le livre des chrétiens est la Bible."
+    },
+    {
+      "id": "q30",
+      "type": "vrai_faux",
+      "question": "Chacun a ses croyances, religieuses ou non.",
+      "reponse": true,
+      "explication": "Oui, le manuel dit que tous les êtres humains ont des croyances et des pratiques, religieuses ou non."
+    }
+  ],
+  "recompenses": {
+    "bonbons_par_bonne_reponse": 1,
+    "bonbons_bonus_partie_parfaite": 3,
+    "questions_par_partie": 10,
+    "stickers": [
+      {
+        "id": "renard",
+        "emoji": "🦊",
+        "nom": "Renard"
+      },
+      {
+        "id": "panda",
+        "emoji": "🐼",
+        "nom": "Panda"
+      },
+      {
+        "id": "koala",
+        "emoji": "🐨",
+        "nom": "Koala"
+      },
+      {
+        "id": "lapin",
+        "emoji": "🐰",
+        "nom": "Lapin"
+      },
+      {
+        "id": "chat",
+        "emoji": "🐱",
+        "nom": "Chat"
+      },
+      {
+        "id": "chien",
+        "emoji": "🐶",
+        "nom": "Chien"
+      },
+      {
+        "id": "tortue",
+        "emoji": "🐢",
+        "nom": "Tortue"
+      },
+      {
+        "id": "pieuvre",
+        "emoji": "🐙",
+        "nom": "Pieuvre"
+      },
+      {
+        "id": "licorne",
+        "emoji": "🦄",
+        "nom": "Licorne"
+      },
+      {
+        "id": "herisson",
+        "emoji": "🦔",
+        "nom": "Hérisson"
+      },
+      {
+        "id": "pingouin",
+        "emoji": "🐧",
+        "nom": "Pingouin"
+      },
+      {
+        "id": "dauphin",
+        "emoji": "🐬",
+        "nom": "Dauphin"
+      },
+      {
+        "id": "papillon",
+        "emoji": "🦋",
+        "nom": "Papillon"
+      },
+      {
+        "id": "chouette",
+        "emoji": "🦉",
+        "nom": "Chouette"
+      },
+      {
+        "id": "loutre",
+        "emoji": "🦦",
+        "nom": "Loutre"
+      },
+      {
+        "id": "girafe",
+        "emoji": "🦒",
+        "nom": "Girafe"
+      }
+    ]
+  }
+}

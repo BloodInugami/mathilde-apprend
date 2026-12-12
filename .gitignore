@@ -1,0 +1,8 @@
+# Photos du manuel : droits d'auteur, jamais publiées
+images/
+# Notes de travail locales (contexte familial)
+CLAUDE.md
+.claude/
+.playwright-mcp/
+node_modules/
+dist/
