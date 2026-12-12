@@ -54,4 +54,19 @@ export const sons = {
       { f: MI2, t: 0.45, duree: 0.1, volume: 0.1, forme: 'sine' },
       { f: SOL2, t: 0.53, duree: 0.25, volume: 0.1, forme: 'sine' },
     ),
+  confettis: () =>
+    jouer(
+      { f: 200, vers: 900, duree: 0.18, volume: 0.12, forme: 'sine' },
+      ...[0, 1, 2, 3, 4, 5].map((i) => ({
+        f: 1400 + ((i * 613) % 900), t: 0.18 + i * 0.05, duree: 0.06, volume: 0.05,
+      })),
+    ),
+  sticker: () =>
+    jouer(
+      { f: SOL, t: 0.6, duree: 0.13 },
+      { f: SOL, t: 0.75, duree: 0.13 },
+      { f: SOL, t: 0.9, duree: 0.13 },
+      { f: DO2, t: 1.05, duree: 0.55 },
+      { f: MI, t: 1.05, duree: 0.55, volume: 0.1 },
+    ),
 }

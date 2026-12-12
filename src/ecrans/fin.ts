@@ -1,14 +1,17 @@
 import { h } from '../dom.ts'
 import type { Partie } from '../partie.ts'
+import type { Sticker } from '../types.ts'
 
 interface Options {
   partie: Partie
   bonus: number
+  /** Absent quand l'album est déjà complet */
+  sticker?: Sticker
   rejouer(): void
   rentrer(): void
 }
 
-export function ecranFin({ partie, bonus, rejouer, rentrer }: Options) {
+export function ecranFin({ partie, bonus, sticker, rejouer, rentrer }: Options) {
   return h(
     'div.fin',
     {},
@@ -20,6 +23,14 @@ export function ecranFin({ partie, bonus, rejouer, rentrer }: Options) {
     ),
     h('p', {}, `${partie.premierCoup} sur ${partie.total} du premier coup`),
     bonus > 0 && h('p.bonus', {}, `+${bonus} 🍬 en cadeau`),
+    sticker
+      ? h(
+          'div.gain',
+          {},
+          h('p', {}, 'Nouveau sticker !'),
+          h('div.sticker', {}, h('span', { 'aria-hidden': 'true' }, sticker.emoji), sticker.nom),
+        )
+      : h('p.gain', {}, 'Ton album est complet !'),
     h('button.gros', { type: 'button', onclick: rejouer }, 'Rejouer'),
     h('button.gros.clair', { type: 'button', onclick: rentrer }, 'Accueil'),
   )

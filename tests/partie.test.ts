@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { choisirQuestions, Partie } from '../src/partie.ts'
+import { choisirQuestions, Partie, tirerSticker } from '../src/partie.ts'
 import type { Question } from '../src/types.ts'
 
 const questions = Array.from({ length: 20 }, (_, i): Question => ({
@@ -37,4 +37,11 @@ test('une partie se termine même si tout est raté', () => {
   while (p.courante) { p.repondre(false); tours++ }
   assert.equal(tours, 6)
   assert.equal(p.etoiles, 1)
+})
+
+test('un sticker déjà gagné ne ressort jamais, et l’album finit par être complet', () => {
+  const stickers = ['a', 'b', 'c'].map((id) => ({ id, emoji: id, nom: id }))
+  const gagnes: string[] = []
+  for (let s; (s = tirerSticker(stickers, gagnes)); ) gagnes.push(s.id)
+  assert.deepEqual([...gagnes].sort(), ['a', 'b', 'c'])
 })

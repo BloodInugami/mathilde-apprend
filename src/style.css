@@ -67,7 +67,7 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .lire:active { background: #ffb7d1; }
 
 /* Accueil */
-.accueil { align-items: center; justify-content: center; gap: 28px; text-align: center; }
+.accueil { align-items: center; justify-content: center; gap: 22px; text-align: center; }
 .titre { font-size: 2.7rem; line-height: 1; color: var(--framboise); }
 .titre span { display: block; font-size: 1.7rem; color: var(--encre); margin-top: 6px; }
 .sujets { width: 100%; display: grid; gap: 12px; }
@@ -144,13 +144,33 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .etiquettes .choix.bonne { border: 4px solid var(--menthe); }
 
 /* Fin */
-.fin { align-items: center; justify-content: center; gap: 18px; text-align: center; }
+.fin { align-items: center; justify-content: center; gap: 13px; text-align: center; }
 .etoiles { font-size: 4rem; line-height: 1; color: #dcbccb; }
 .etoiles .pleine { color: #f2a900; display: inline-block; animation: etoile 0.5s backwards; }
 .etoiles .pleine:nth-child(2) { animation-delay: 0.2s; }
 .etoiles .pleine:nth-child(3) { animation-delay: 0.4s; }
 @keyframes etoile { from { transform: scale(0) rotate(-90deg); } 70% { transform: scale(1.25); } }
 .bonus { font-weight: 700; font-size: 1.3rem; }
+
+/* Stickers */
+.sticker {
+  display: grid; justify-items: center; gap: 2px; padding: 8px 2px; border-radius: 20px; background: var(--carte);
+  font-size: 0.85rem; font-weight: 700;
+}
+.sticker span { font-size: 2.4rem; line-height: 1.25; }
+.gain { display: grid; gap: 8px; justify-items: center; font-weight: 700; }
+.gain .sticker {
+  width: 150px; padding: 12px; font-size: 1.1rem; border: 5px solid #fff; background: var(--lampe);
+  box-shadow: 0 4px 14px #7f0d3c33; rotate: -4deg; animation: colle 0.5s 0.6s backwards;
+}
+.gain .sticker span { font-size: 4rem; }
+@keyframes colle { from { transform: scale(2.2) rotate(20deg); opacity: 0; } 70% { transform: scale(0.92); } }
+.album { gap: 12px; }
+.stickers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+/* Silhouette : l'emoji est rendu tout gris, on ne voit que sa forme */
+.mystere { background: #fff8; color: var(--doux); }
+.mystere span { filter: brightness(0) opacity(0.22); }
+.confettis { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
 /* Espace parent */
 .parent { gap: 14px; }

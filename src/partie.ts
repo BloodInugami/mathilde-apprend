@@ -1,5 +1,5 @@
 import { ESSAIS_MAX } from './reglages.ts'
-import type { Question, Reponse } from './types.ts'
+import type { Question, Reponse, Sticker } from './types.ts'
 
 export function melanger<T>(liste: readonly T[], hasard = Math.random): T[] {
   const copie = [...liste]
@@ -25,6 +25,16 @@ export function choisirQuestions(
     .slice(0, nombre)
     .map((x) => x.q)
   return melanger(tirage, hasard)
+}
+
+/** Un sticker au hasard parmi ceux pas encore gagnés, ou rien si l'album est complet. */
+export function tirerSticker(
+  stickers: readonly Sticker[],
+  gagnes: readonly string[],
+  hasard = Math.random,
+): Sticker | undefined {
+  const restants = stickers.filter((s) => !gagnes.includes(s.id))
+  return restants[Math.floor(hasard() * restants.length)]
 }
 
 export type Pastille = 'a-faire' | 'reussie' | 'a-revoir'

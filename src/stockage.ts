@@ -53,6 +53,13 @@ export function gagnerBonbons(nombre: number) {
   sauver()
 }
 
+export const stickersGagnes = (): readonly string[] => progression.stickers
+
+export function gagnerSticker(id: string) {
+  progression.stickers.push(id)
+  sauver()
+}
+
 function duSujet(id: string) {
   return (progression.sujets[id] ??= { parties: 0, reponses: [] })
 }
