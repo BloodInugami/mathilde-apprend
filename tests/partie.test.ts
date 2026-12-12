@@ -40,7 +40,7 @@ test('une partie se termine même si tout est raté', () => {
 })
 
 test('un sticker déjà gagné ne ressort jamais, et l’album finit par être complet', () => {
-  const stickers = ['a', 'b', 'c'].map((id) => ({ id, emoji: id, nom: id }))
+  const stickers = ['a', 'b', 'c'].map((id) => ({ id, emoji: id, nom: id, theme: 'a' }))
   const gagnes: string[] = []
   for (let s; (s = tirerSticker(stickers, gagnes)); ) gagnes.push(s.id)
   assert.deepEqual([...gagnes].sort(), ['a', 'b', 'c'])

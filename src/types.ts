@@ -60,8 +60,11 @@ export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVr
 
 export interface Sticker {
   id: string
-  emoji: string
+  /** Sans emoji, on montre le dessin public/dessins/<id>.svg */
+  emoji?: string
   nom: string
+  /** Onglet de l'album, par exemple « 🐾 Animaux » */
+  theme: string
 }
 
 export interface Recompenses {

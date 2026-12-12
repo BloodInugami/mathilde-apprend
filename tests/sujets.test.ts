@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import type { Question, Sujet } from '../src/types.ts'
 
@@ -39,5 +39,10 @@ for (const fichier of readdirSync('public/sujets').filter((f) => f.endsWith('.js
     for (const q of sujet.questions) verifier(q, sujet.groupes.map((g) => g.id))
     const r = sujet.recompenses
     assert.ok(r?.questions_par_partie > 0 && Array.isArray(r.stickers), 'il manque « recompenses »')
+    for (const s of r.stickers) {
+      assert.ok(s.id && s.nom && s.theme, `sticker incomplet : ${s.id} (il faut « id », « nom » et « theme »)`)
+      assert.ok(s.emoji || existsSync(`public/dessins/${s.id}.svg`), `sticker ${s.id} : ni emoji, ni dessin`)
+    }
+    assert.equal(new Set(r.stickers.map((s) => s.id)).size, r.stickers.length, 'deux stickers ont le même id')
   })
 }

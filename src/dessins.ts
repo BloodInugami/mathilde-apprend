@@ -1,4 +1,5 @@
 import { h } from './dom.ts'
+import type { Sticker } from './types.ts'
 
 const ARTICLES = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'd'])
 
@@ -20,4 +21,9 @@ export function dessin(texte: string): HTMLElement | undefined {
   const nom = nomDuDessin(texte, __DESSINS__)
   if (!nom) return undefined
   return h('img.dessin', { src: `${import.meta.env.BASE_URL}dessins/${nom}.svg`, alt: '', draggable: 'false' })
+}
+
+/** L'image d'un sticker : son emoji, ou à défaut le dessin qui porte son id. */
+export function imageSticker(s: Sticker) {
+  return h('span', { 'aria-hidden': 'true' }, s.emoji ?? dessin(s.id))
 }

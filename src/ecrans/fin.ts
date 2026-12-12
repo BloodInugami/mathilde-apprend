@@ -1,3 +1,4 @@
+import { imageSticker } from '../dessins.ts'
 import { h } from '../dom.ts'
 import type { Partie } from '../partie.ts'
 import type { Sticker } from '../types.ts'
@@ -28,7 +29,7 @@ export function ecranFin({ partie, bonus, sticker, rejouer, rentrer }: Options) 
           'div.gain',
           {},
           h('p', {}, 'Nouveau sticker !'),
-          h('div.sticker', {}, h('span', { 'aria-hidden': 'true' }, sticker.emoji), sticker.nom),
+          h('div.sticker', {}, imageSticker(sticker), sticker.nom),
         )
       : h('p.gain', {}, 'Ton album est complet !'),
     h('button.gros', { type: 'button', onclick: rejouer }, 'Rejouer'),

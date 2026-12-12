@@ -1,7 +1,6 @@
 {
   "theme": "Les trois religions à connaître",
   "niveau": "3P",
-  "date_test": "2026-12-15",
   "source": "Un monde en couleurs, brochure de l'élève, volume 1, cycle 1, 3e (pages 2 à 9)",
   "groupes": [
     {
@@ -466,82 +465,178 @@
       {
         "id": "renard",
         "emoji": "🦊",
-        "nom": "Renard"
+        "nom": "Renard",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "panda",
         "emoji": "🐼",
-        "nom": "Panda"
+        "nom": "Panda",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "koala",
         "emoji": "🐨",
-        "nom": "Koala"
+        "nom": "Koala",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "lapin",
         "emoji": "🐰",
-        "nom": "Lapin"
+        "nom": "Lapin",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "chat",
         "emoji": "🐱",
-        "nom": "Chat"
+        "nom": "Chat",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "chien",
         "emoji": "🐶",
-        "nom": "Chien"
+        "nom": "Chien",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "tortue",
         "emoji": "🐢",
-        "nom": "Tortue"
+        "nom": "Tortue",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "pieuvre",
         "emoji": "🐙",
-        "nom": "Pieuvre"
+        "nom": "Pieuvre",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "licorne",
         "emoji": "🦄",
-        "nom": "Licorne"
+        "nom": "Licorne",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "herisson",
         "emoji": "🦔",
-        "nom": "Hérisson"
+        "nom": "Hérisson",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "pingouin",
         "emoji": "🐧",
-        "nom": "Pingouin"
+        "nom": "Pingouin",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "dauphin",
         "emoji": "🐬",
-        "nom": "Dauphin"
+        "nom": "Dauphin",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "papillon",
         "emoji": "🦋",
-        "nom": "Papillon"
+        "nom": "Papillon",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "chouette",
         "emoji": "🦉",
-        "nom": "Chouette"
+        "nom": "Chouette",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "loutre",
         "emoji": "🦦",
-        "nom": "Loutre"
+        "nom": "Loutre",
+        "theme": "🐾 Animaux"
       },
       {
         "id": "girafe",
         "emoji": "🦒",
-        "nom": "Girafe"
+        "nom": "Girafe",
+        "theme": "🐾 Animaux"
+      },
+      {
+        "id": "amethyste",
+        "nom": "Améthyste",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "rubis",
+        "nom": "Rubis",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "saphir",
+        "nom": "Saphir",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "emeraude",
+        "nom": "Émeraude",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "diamant",
+        "nom": "Diamant",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "or",
+        "nom": "Or",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "quartz-rose",
+        "nom": "Quartz rose",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "cristal-de-roche",
+        "nom": "Cristal de roche",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "pyrite",
+        "nom": "Pyrite",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "malachite",
+        "nom": "Malachite",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "agate",
+        "nom": "Agate",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "turquoise",
+        "nom": "Turquoise",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "lapis-lazuli",
+        "nom": "Lapis-lazuli",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "opale",
+        "nom": "Opale",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "fluorite",
+        "nom": "Fluorite",
+        "theme": "💎 Minéraux"
+      },
+      {
+        "id": "oeil-de-tigre",
+        "nom": "Œil de tigre",
+        "theme": "💎 Minéraux"
       }
     ]
   }

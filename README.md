@@ -81,7 +81,7 @@ Un sujet = un fichier JSON dans `public/sujets/`. Il n'y a pas de code à touche
     "bonbons_par_bonne_reponse": 1,
     "bonbons_bonus_partie_parfaite": 3,
     "questions_par_partie": 10,
-    "stickers": [{ "id": "renard", "emoji": "🦊", "nom": "Renard" }]
+    "stickers": [{ "id": "renard", "emoji": "🦊", "nom": "Renard", "theme": "🐾 Animaux" }]
   }
 }
 ```
@@ -98,7 +98,7 @@ S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne ver
 - **`groupes`** alimente les fiches « Je révise » et les maisons du `tri` (3 maisons au plus, pour tenir à l'écran). Sans fiches ni tri, mets une liste vide : `[]`.
 - **`fiche`** : `lieu`, `livre` et `fete` sont montrés en premier, avec le `symbole`. Les autres rubriques vont sous « Encore plus ».
 - **`explication`** (facultatif) s'affiche après la réponse.
-- **Stickers** : pour partager un sticker entre deux sujets, reprends le même `id`.
+- **Stickers** : pour partager un sticker entre deux sujets, reprends le même `id`. `theme` est le nom de l'onglet dans l'album : un nouveau thème crée un nouvel onglet. Sans `emoji`, le jeu montre le dessin `public/dessins/<id>.svg`.
 
 ### Ajouter un dessin
 
