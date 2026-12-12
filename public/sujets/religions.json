@@ -56,6 +56,7 @@
     {
       "id": "q01",
       "type": "qcm",
+      "groupe": "juifs",
       "question": "Où vont les juifs pour prier ensemble ?",
       "choix": [
         "la synagogue",
@@ -68,6 +69,7 @@
     {
       "id": "q02",
       "type": "qcm",
+      "groupe": "chretiens",
       "question": "Où vont les chrétiens pour prier ensemble ?",
       "choix": [
         "la mosquée",
@@ -80,6 +82,7 @@
     {
       "id": "q03",
       "type": "qcm",
+      "groupe": "musulmans",
       "question": "Où vont les musulmans pour prier ensemble ?",
       "choix": [
         "la synagogue",
@@ -92,6 +95,7 @@
     {
       "id": "q04",
       "type": "qcm",
+      "groupe": "juifs",
       "question": "Quel est le livre des juifs ?",
       "choix": [
         "le Coran",
@@ -104,6 +108,7 @@
     {
       "id": "q05",
       "type": "qcm",
+      "groupe": "chretiens",
       "question": "Quel est le livre des chrétiens ?",
       "choix": [
         "la Bible",
@@ -116,6 +121,7 @@
     {
       "id": "q06",
       "type": "qcm",
+      "groupe": "musulmans",
       "question": "Quel est le livre des musulmans ?",
       "choix": [
         "la Bible",
@@ -128,6 +134,7 @@
     {
       "id": "q07",
       "type": "qcm",
+      "groupe": "juifs",
       "question": "Les juifs appellent leur Dieu…",
       "choix": [
         "Allah",
@@ -140,6 +147,7 @@
     {
       "id": "q08",
       "type": "qcm",
+      "groupe": "musulmans",
       "question": "Les musulmans appellent leur Dieu…",
       "choix": [
         "Allah",
@@ -152,6 +160,7 @@
     {
       "id": "q09",
       "type": "qcm",
+      "groupe": "chretiens",
       "question": "Pour les chrétiens, le fils de Dieu, c'est…",
       "choix": [
         "Mohamed",
@@ -164,6 +173,7 @@
     {
       "id": "q10",
       "type": "qcm",
+      "groupe": "musulmans",
       "question": "Pour les musulmans, le dernier prophète, c'est…",
       "choix": [
         "Jésus",
@@ -176,6 +186,7 @@
     {
       "id": "q11",
       "type": "qcm",
+      "groupe": "juifs",
       "question": "Chaque semaine, les juifs fêtent…",
       "choix": [
         "le Ramadan",
@@ -188,6 +199,7 @@
     {
       "id": "q12",
       "type": "qcm",
+      "groupe": "musulmans",
       "question": "Les musulmans jeûnent pendant…",
       "choix": [
         "le Ramadan",
@@ -200,6 +212,7 @@
     {
       "id": "q13",
       "type": "qcm",
+      "groupe": "chretiens",
       "question": "Pour entrer chez les chrétiens, on fait…",
       "choix": [
         "le shabbat",
@@ -212,6 +225,7 @@
     {
       "id": "q14",
       "type": "qcm",
+      "groupe": "juifs",
       "question": "Le shabbat commence quel soir ?",
       "choix": [
         "le dimanche soir",
@@ -224,6 +238,7 @@
     {
       "id": "q15",
       "type": "qcm",
+      "groupe": "juifs",
       "question": "Dans la synagogue, l'armoire des Torah s'appelle…",
       "choix": [
         "l'arche",
@@ -236,6 +251,7 @@
     {
       "id": "q16",
       "type": "qcm",
+      "groupe": "juifs",
       "question": "Le chandelier de la synagogue s'appelle…",
       "choix": [
         "la menorah",
@@ -248,6 +264,7 @@
     {
       "id": "q17",
       "type": "qcm",
+      "groupe": "musulmans",
       "question": "Le mihrab montre la direction de…",
       "choix": [
         "Jérusalem",
@@ -260,6 +277,7 @@
     {
       "id": "q18",
       "type": "qcm",
+      "groupe": "musulmans",
       "question": "Dans la mosquée, il y a par terre…",
       "choix": [
         "des bancs",
@@ -272,6 +290,7 @@
     {
       "id": "q19",
       "type": "qcm",
+      "groupe": "chretiens",
       "question": "Dans l'église, on voit souvent…",
       "choix": [
         "une ou plusieurs croix",
@@ -284,6 +303,7 @@
     {
       "id": "q20",
       "type": "symbole",
+      "groupe": "juifs",
       "question": "Le symbole des juifs, c'est…",
       "choix": [
         "menorah",
@@ -296,6 +316,7 @@
     {
       "id": "q21",
       "type": "symbole",
+      "groupe": "chretiens",
       "question": "Le symbole des chrétiens, c'est…",
       "choix": [
         "croissant",
@@ -308,6 +329,7 @@
     {
       "id": "q22",
       "type": "symbole",
+      "groupe": "musulmans",
       "question": "Le symbole des musulmans, c'est…",
       "choix": [
         "menorah",
@@ -320,6 +342,7 @@
     {
       "id": "q23",
       "type": "trou",
+      "groupe": "juifs",
       "phrase": "Les juifs se rassemblent à la ___.",
       "choix": [
         "synagogue",
@@ -331,6 +354,7 @@
     {
       "id": "q24",
       "type": "trou",
+      "groupe": "chretiens",
       "phrase": "Le livre des chrétiens s'appelle la ___.",
       "choix": [
         "Torah",
@@ -342,6 +366,7 @@
     {
       "id": "q25",
       "type": "trou",
+      "groupe": "musulmans",
       "phrase": "Pendant le ___, beaucoup de musulmans jeûnent.",
       "choix": [
         "shabbat",
@@ -353,6 +378,7 @@
     {
       "id": "q26",
       "type": "trou",
+      "groupe": "chretiens",
       "phrase": "Les chrétiens pensent que ___ est le fils de leur Dieu.",
       "choix": [
         "Jésus",
@@ -419,6 +445,7 @@
     {
       "id": "q29",
       "type": "vrai_faux",
+      "groupe": "musulmans",
       "question": "Le Coran est le livre des chrétiens.",
       "reponse": false,
       "explication": "Non, le Coran est le livre des musulmans. Le livre des chrétiens est la Bible."

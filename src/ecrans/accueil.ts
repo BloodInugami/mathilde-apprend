@@ -3,6 +3,7 @@ import { aller, rentrer } from '../navigation.ts'
 import { choisirSujet, sujetChoisi } from '../stockage.ts'
 import type { Sujet } from '../types.ts'
 import { ecranAlbum } from './album.ts'
+import { ecranFiches } from './fiches.ts'
 import { ecranParent } from './parent.ts'
 import { jouer } from './partie.ts'
 
@@ -32,10 +33,16 @@ export function ecranAccueil(sujets: Sujet[]) {
       ),
     ),
     h('button.jouer', { type: 'button', onclick: () => jouer(actuel) }, h('span', {}, 'Jouer')),
-    h('button.gros.clair', { type: 'button', onclick: () => aller(ecranAlbum(sujets)) }, '⭐ Mon album'),
+    h(
+      'div.deux-boutons',
+      {},
+      actuel.groupes.length > 0 &&
+        h('button.gros.clair', { type: 'button', onclick: () => aller(ecranFiches(actuel)) }, h('span', {}, '📖'), 'Je révise'),
+      h('button.gros.clair', { type: 'button', onclick: () => aller(ecranAlbum(sujets)) }, h('span', {}, '⭐'), 'Mon album'),
+    ),
     h(
       'button.engrenage',
-      { type: 'button', 'aria-label': 'Espace parent', onclick: () => aller(ecranParent()) },
+      { type: 'button', 'aria-label': 'Espace parent', onclick: () => aller(ecranParent(sujets)) },
       '⚙️',
     ),
   )

@@ -2,6 +2,7 @@ import './style.css'
 import { h } from './dom.ts'
 import { ecranAccueil } from './ecrans/accueil.ts'
 import { demarrer } from './navigation.ts'
+import { activerHorsLigne } from './pwa.ts'
 import type { Sujet } from './types.ts'
 
 const racine = document.querySelector<HTMLElement>('#app')!
@@ -26,3 +27,5 @@ if (sujets.length) {
     ),
   )
 }
+
+activerHorsLigne()

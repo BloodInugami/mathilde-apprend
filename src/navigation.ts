@@ -67,7 +67,7 @@ export function demarrer(racine: HTMLElement, accueil: () => HTMLElement) {
   // Petit son sur tous les boutons, sauf ceux qui ont déjà le leur (réponses) ou qui parlent (🔊).
   racine.addEventListener('click', (e) => {
     const bouton = (e.target as Element).closest('button')
-    if (bouton && !bouton.matches('.choix, .lire')) sons.tap()
+    if (bouton && !bouton.matches('.choix, .lire, .maison')) sons.tap()
   })
   window.addEventListener('popstate', () => poser(afficherAccueil(), true))
   history.replaceState(null, '')

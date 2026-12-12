@@ -143,6 +143,33 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .etiquettes .choix { border: 3px dashed var(--framboise); text-align: center; }
 .etiquettes .choix.bonne { border: 4px solid var(--menthe); }
 
+/* Tri : trois maisons et des images à ranger */
+.tri { gap: 12px; user-select: none; -webkit-user-select: none; }
+.maisons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.maison { display: flex; flex-direction: column; }
+.maison::before { content: ''; height: 30px; width: 100%; background: var(--g); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.murs {
+  flex: 1; width: 94%; margin: 0 auto; min-height: 104px; padding: 5px 0; background: #fff; border: 4px solid var(--g); border-top-width: 6px;
+  border-radius: 0 0 12px 12px; font-size: 0.78rem; font-weight: 700; display: flex; flex-direction: column; gap: 4px;
+}
+.rangees { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 28px; }
+.rangees .dessin { width: 29px; animation: etoile 0.4s; }
+.maison.brille { animation: brille 0.45s 4; }
+@keyframes brille { 50% { transform: scale(1.1); filter: drop-shadow(0 0 10px var(--g)); } }
+.aide-tri { text-align: center; font-size: 0.95rem; line-height: 1.25; min-height: 2.5em; display: grid; place-content: center; }
+.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 8px; }
+.case-tuile { display: flex; flex-direction: column; gap: 4px; }
+.case-tuile .lire { width: 100%; height: 56px; }
+.tuile {
+  flex: 1; min-height: 124px; padding: 6px 4px; border-radius: 16px; background: var(--carte); border: 4px solid transparent;
+  box-shadow: 0 4px 0 var(--trait); font-size: 0.8rem; font-weight: 700; line-height: 1.1; touch-action: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+/* En gris, sinon la couleur du dessin donnerait la maison */
+.tuile .dessin { width: 66px; filter: grayscale(1); }
+.tuile.choisie { border-color: var(--encre); background: var(--lampe); }
+.tuile.glisse { position: relative; z-index: 4; scale: 1.1; }
+
 /* Fin */
 .fin { align-items: center; justify-content: center; gap: 13px; text-align: center; }
 .etoiles { font-size: 4rem; line-height: 1; color: #dcbccb; }
@@ -172,7 +199,31 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .mystere span { filter: brightness(0) opacity(0.22); }
 .confettis { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
+/* Fiches « Je révise » */
+.fiches { gap: 18px; padding-bottom: 16px; }
+.fiche { background: var(--carte); border-radius: 24px; border: 5px solid var(--g); padding: 0 12px 10px; overflow: hidden; }
+.fiche h2 { margin: 0 -12px; padding: 8px 16px 12px; font-size: 1.4rem; background: color-mix(in srgb, var(--g) 35%, #fff); }
+.rubrique { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 2px solid #f3e3ea; }
+.rubrique:last-child { border-bottom: 0; }
+.vignette { flex: none; width: 54px; font-size: 2rem; text-align: center; }
+.texte { flex: 1; min-width: 0; }
+.texte h3, .bilan h3 { margin: 0; font-size: 0.85rem; color: var(--doux); }
+.rubrique .lire { width: 48px; }
+.fiche summary { min-height: 56px; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.deux-boutons { display: flex; gap: 12px; width: 100%; }
+.deux-boutons .gros { padding: 8px 6px 10px; font-size: 1.1rem; }
+.deux-boutons span { display: block; font-size: 1.5rem; line-height: 1.3; }
+
 /* Espace parent */
+.bilan { background: var(--carte); border-radius: 24px; padding: 16px; display: grid; gap: 12px; }
+.bilan h2 { font-size: 1.15rem; line-height: 1.2; }
+.bilan h3 { margin-top: 8px; }
+.jauge { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 0.95rem; }
+.barre { grid-column: 1 / -1; height: 14px; border-radius: 7px; background: #efe3ea; overflow: hidden; }
+.barre i { display: block; height: 100%; border-radius: 7px; }
+.ratees { margin: 0; padding-left: 1.3em; display: grid; gap: 14px; font-size: 0.9rem; line-height: 1.3; }
+.ratees span { display: block; }
+.acquise { color: var(--menthe); font-weight: 700; }
 .parent { gap: 14px; }
 .aide { font-size: 0.85rem; color: var(--doux); margin-bottom: 10px; }
 .code { display: flex; gap: 16px; justify-content: center; padding: 10px; }

@@ -54,6 +54,7 @@ export const sons = {
       { f: MI2, t: 0.45, duree: 0.1, volume: 0.1, forme: 'sine' },
       { f: SOL2, t: 0.53, duree: 0.25, volume: 0.1, forme: 'sine' },
     ),
+  range: () => jouer({ f: MI, duree: 0.1, volume: 0.12 }, { f: SOL, t: 0.07, duree: 0.16, volume: 0.12 }),
   confettis: () =>
     jouer(
       { f: 200, vers: 900, duree: 0.18, volume: 0.12, forme: 'sine' },

@@ -9,6 +9,8 @@ export interface Groupe {
 interface Base {
   id: string
   explication?: string
+  /** Groupe concerné, pour le taux de réussite par groupe. Absent si la question en mélange plusieurs. */
+  groupe?: string
 }
 
 export interface QuestionQcm extends Base {
@@ -40,7 +42,21 @@ export interface QuestionVraiFaux extends Base {
   reponse: boolean
 }
 
-export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux
+export interface ElementTri {
+  label: string
+  /** id du groupe où le ranger */
+  case: string
+}
+
+/** Images à ranger dans les maisons des groupes */
+export interface QuestionTri extends Base {
+  type: 'tri'
+  consigne: string
+  cases: string[]
+  elements: ElementTri[]
+}
+
+export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux | QuestionTri
 
 export interface Sticker {
   id: string
