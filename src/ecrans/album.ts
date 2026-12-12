@@ -4,7 +4,7 @@ import { estModeTest, stickersGagnes } from '../stockage.ts'
 import type { Sticker, Sujet } from '../types.ts'
 
 /** Les stickers de tous les sujets, sans doublon. */
-function tousLesStickers(sujets: Sujet[]): Sticker[] {
+export function tousLesStickers(sujets: Sujet[]): Sticker[] {
   return [...new Map(sujets.flatMap((s) => s.recompenses.stickers).map((s) => [s.id, s])).values()]
 }
 

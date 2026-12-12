@@ -5,10 +5,12 @@ const PREFIXE = 'mathilde-apprend:'
 interface Progression {
   bonbons: number
   stickers: string[]
+  /** Stickers gagnés mais pas encore choisis */
+  aChoisir: number
   sujets: Record<string, { parties: number; reponses: Reponse[] }>
 }
 
-const vide = (): Progression => ({ bonbons: 0, stickers: [], sujets: {} })
+const vide = (): Progression => ({ bonbons: 0, stickers: [], aChoisir: 0, sujets: {} })
 
 function charger<T extends object>(cle: string, defaut: T): T {
   try {
@@ -55,8 +57,16 @@ export function gagnerBonbons(nombre: number) {
 
 export const stickersGagnes = (): readonly string[] => progression.stickers
 
-export function gagnerSticker(id: string) {
+export const stickersAChoisir = () => progression.aChoisir
+
+export function offrirStickers(nombre: number) {
+  progression.aChoisir += nombre
+  sauver()
+}
+
+export function prendreSticker(id: string) {
   progression.stickers.push(id)
+  progression.aChoisir--
   sauver()
 }
 

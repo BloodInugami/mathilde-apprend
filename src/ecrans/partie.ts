@@ -2,19 +2,18 @@ import { confettis } from '../confettis.ts'
 import { h, majuscule } from '../dom.ts'
 import { aller, majBonbons, rentrer } from '../navigation.ts'
 import { boutonLire, seTaire } from '../parole.ts'
-import { choisirQuestions, Partie, tirerSticker } from '../partie.ts'
+import { choisirQuestions, Partie } from '../partie.ts'
 import { estJouable, typeDe } from '../questions/index.ts'
 import { sons } from '../sons.ts'
 import {
   estModeTest,
   gagnerBonbons,
-  gagnerSticker,
   noterPartie,
   noterReponse,
   reponsesDu,
-  stickersGagnes,
 } from '../stockage.ts'
 import type { Question, Sujet } from '../types.ts'
+import { offrir } from './cadeaux.ts'
 import { ecranFin } from './fin.ts'
 
 const BRAVOS = ['Bravo !', 'Super !', 'Oui, bien joué !', 'Génial !']
@@ -95,14 +94,12 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
     noterPartie(sujet.id)
     const bonus = partie.parfaite ? sujet.recompenses.bonbons_bonus_partie_parfaite : 0
     if (bonus) gagnerBonbons(bonus)
-    const { stickers } = sujet.recompenses
-    const sticker = tirerSticker(stickers, stickersGagnes())
-    if (sticker) gagnerSticker(sticker.id)
-    aller(ecranFin({ partie, bonus, sticker, rejouer: () => jouer(sujet), rentrer }))
+    const { stickers, stickers_bonus_partie_parfaite = 0 } = sujet.recompenses
+    offrir(stickers, 1 + (partie.parfaite ? stickers_bonus_partie_parfaite : 0))
+    aller(ecranFin({ partie, bonus, stickers, rejouer: () => jouer(sujet), rentrer }))
     if (bonus) majBonbons(true)
     confettis()
     sons.confettis()
-    if (sticker) sons.sticker()
   }
 
   aller(ecran)

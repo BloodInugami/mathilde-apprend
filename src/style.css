@@ -188,9 +188,14 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 }
 .sticker span { font-size: 2.8rem; line-height: 1.25; }
 .sticker .dessin { width: 1.25em; }
-.gain { display: grid; gap: 8px; justify-items: center; font-weight: 700; }
+.gain { width: 100%; display: grid; gap: 12px; justify-items: center; font-weight: 700; }
+.gain .onglets { width: 100%; }
+.gain .onglet { font-weight: 700; box-shadow: 0 4px 0 var(--trait); }
+.cartes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cartes .sticker:nth-child(even) { rotate: 4deg; }
+.suite { width: 100%; display: grid; gap: 13px; }
 .gain .sticker {
-  width: 190px; padding: 12px; font-size: 1.1rem; border: 5px solid #fff; background: var(--lampe);
+  width: 154px; padding: 12px 2px; font-size: 1rem; border: 5px solid #fff; background: var(--lampe);
   box-shadow: 0 4px 14px #7f0d3c33; rotate: -4deg; animation: colle 0.5s 0.6s backwards;
 }
 .gain .sticker span { font-size: 4rem; }

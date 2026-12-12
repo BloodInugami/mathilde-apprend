@@ -70,6 +70,8 @@ export interface Sticker {
 export interface Recompenses {
   bonbons_par_bonne_reponse: number
   bonbons_bonus_partie_parfaite: number
+  /** Stickers en plus pour une partie parfaite (0 si absent) */
+  stickers_bonus_partie_parfaite?: number
   questions_par_partie: number
   stickers: Sticker[]
 }

@@ -1,18 +1,26 @@
-import { imageSticker } from '../dessins.ts'
 import { h } from '../dom.ts'
 import type { Partie } from '../partie.ts'
 import type { Sticker } from '../types.ts'
+import { cadeauxPrets, choixStickers } from './cadeaux.ts'
 
 interface Options {
   partie: Partie
   bonus: number
-  /** Absent quand l'album est déjà complet */
-  sticker?: Sticker
+  /** Tous les stickers du sujet */
+  stickers: Sticker[]
   rejouer(): void
   rentrer(): void
 }
 
-export function ecranFin({ partie, bonus, sticker, rejouer, rentrer }: Options) {
+export function ecranFin({ partie, bonus, stickers, rejouer, rentrer }: Options) {
+  const aChoisir = cadeauxPrets(stickers) > 0
+  // Les boutons n'arrivent qu'une fois les stickers choisis.
+  const boutons = h(
+    'div.suite',
+    { hidden: aChoisir },
+    h('button.gros', { type: 'button', onclick: rejouer }, 'Rejouer'),
+    h('button.gros.clair', { type: 'button', onclick: rentrer }, 'Accueil'),
+  )
   return h(
     'div.fin',
     {},
@@ -24,15 +32,9 @@ export function ecranFin({ partie, bonus, sticker, rejouer, rentrer }: Options) 
     ),
     h('p', {}, `${partie.premierCoup} sur ${partie.total} du premier coup`),
     bonus > 0 && h('p.bonus', {}, `+${bonus} 🍬 en cadeau`),
-    sticker
-      ? h(
-          'div.gain',
-          {},
-          h('p', {}, 'Nouveau sticker !'),
-          h('div.sticker', {}, imageSticker(sticker), sticker.nom),
-        )
+    aChoisir
+      ? choixStickers(stickers, () => (boutons.hidden = false))
       : h('p.gain', {}, 'Ton album est complet !'),
-    h('button.gros', { type: 'button', onclick: rejouer }, 'Rejouer'),
-    h('button.gros.clair', { type: 'button', onclick: rentrer }, 'Accueil'),
+    boutons,
   )
 }

@@ -460,6 +460,7 @@
   "recompenses": {
     "bonbons_par_bonne_reponse": 1,
     "bonbons_bonus_partie_parfaite": 3,
+    "stickers_bonus_partie_parfaite": 1,
     "questions_par_partie": 10,
     "stickers": [
       {
