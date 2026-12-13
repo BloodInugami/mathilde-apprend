@@ -1,5 +1,6 @@
 import { confettis } from '../confettis.ts'
 import { h, majuscule } from '../dom.ts'
+import { mascotte } from '../mascotte.ts'
 import { aller, majBonbons, rentrer } from '../navigation.ts'
 import { boutonLire, seTaire } from '../parole.ts'
 import { choisirQuestions, Partie } from '../partie.ts'
@@ -97,7 +98,7 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
       h(
         `section.retour.${juste ? 'juste' : 'presque'}`,
         { 'aria-live': 'polite' },
-        h('h2', {}, juste ? `🍬 ${titre}` : `💡 ${titre}`),
+        h('div.tete-retour', {}, mascotte(juste ? 'bravo' : 'courage'), h('h2', {}, juste ? `${titre} 🍬` : titre)),
         h('div.enonce', {}, h('p', {}, texte), boutonLire(texte)),
         revient && h('p.petit', {}, 'On la refait tout à l’heure.'),
         continuer,

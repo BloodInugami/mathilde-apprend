@@ -563,7 +563,7 @@
     {
       "id": "q35",
       "type": "tri",
-      "consigne": "Range chaque objet. Où le trouve-t-on ?",
+      "consigne": "Range chaque objet.",
       "cases": [
         "juifs",
         "chretiens",

@@ -1,4 +1,5 @@
 import { h } from '../dom.ts'
+import { mascotte } from '../mascotte.ts'
 import type { Partie } from '../partie.ts'
 import type { Sticker } from '../types.ts'
 import { cadeauxPrets, choixStickers } from './cadeaux.ts'
@@ -24,6 +25,7 @@ export function ecranFin({ partie, bonus, stickers, rejouer, rentrer }: Options)
   return h(
     'div.fin',
     {},
+    mascotte('bravo'),
     h('h1', {}, partie.parfaite ? 'Partie parfaite !' : 'Partie finie, bravo !'),
     h(
       'div.etoiles',

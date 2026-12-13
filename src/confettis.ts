@@ -1,6 +1,6 @@
 import { h } from './dom.ts'
 
-const COULEURS = ['#b8175a', '#ffd23f', '#0f7553', '#4a7bd0', '#f2702b', '#ff8fb8']
+const COULEURS = ['#ff7a5c', '#ffc83d', '#3fae84', '#0e6377', '#8ed1e0']
 const DUREE = 2600
 
 /** Pluie de confettis par-dessus l'écran, sans gêner les boutons. */

@@ -1,4 +1,6 @@
 import { h } from '../dom.ts'
+import { icone } from '../icones.ts'
+import { mascotteAccueil } from '../mascotte.ts'
 import { aller, rentrer } from '../navigation.ts'
 import { choisirSujet, partieEnCours, sujetChoisi } from '../stockage.ts'
 import type { Sujet } from '../types.ts'
@@ -15,8 +17,15 @@ export function ecranAccueil(sujets: Sujet[]) {
   return h(
     'div.accueil',
     {},
-    h('h1.titre', {}, 'Mathilde', h('span', {}, 'apprend')),
+    h('h1.titre', {}, 'Mathilde ', h('span', {}, 'apprend')),
     h(
+      'button.jouer',
+      { type: 'button', onclick: () => jouer(actuel) },
+      mascotteAccueil(),
+      h('span.mot-jouer', {}, partieEnCours(actuel.id) ? 'Continuer' : 'Jouer'),
+    ),
+    // Avec un seul sujet, il n'y a rien à choisir : son nom suffit.
+    sujets.length === 1 ? h('p.sujet-seul', {}, actuel.theme) : h(
       'div.sujets',
       { role: 'group', 'aria-label': 'Choix du sujet' },
       ...sujets.map((s) =>
@@ -35,7 +44,6 @@ export function ecranAccueil(sujets: Sujet[]) {
         ),
       ),
     ),
-    h('button.jouer', { type: 'button', onclick: () => jouer(actuel) }, h('span', {}, partieEnCours(actuel.id) ? 'Continuer' : 'Jouer')),
     cadeaux > 0 &&
       h(
         'button.gros.clair',
@@ -46,13 +54,13 @@ export function ecranAccueil(sujets: Sujet[]) {
       'div.deux-boutons',
       {},
       actuel.groupes.length > 0 &&
-        h('button.gros.clair', { type: 'button', onclick: () => aller(ecranFiches(actuel)) }, h('span', {}, '📖'), 'Je révise'),
-      h('button.gros.clair', { type: 'button', onclick: () => aller(ecranAlbum(sujets)) }, h('span', {}, '⭐'), 'Mon album'),
+        h('button.gros.clair', { type: 'button', onclick: () => aller(ecranFiches(actuel)) }, icone('livre'), 'Je révise'),
+      h('button.gros.clair', { type: 'button', onclick: () => aller(ecranAlbum(sujets)) }, icone('etoile'), 'Mon album'),
     ),
     h(
       'button.engrenage',
       { type: 'button', 'aria-label': 'Espace parent', onclick: () => aller(ecranParent(sujets)) },
-      '⚙️',
+      icone('reglages'),
     ),
   )
 }

@@ -1,4 +1,5 @@
 import { h } from './dom.ts'
+import { icone } from './icones.ts'
 
 const synthese = 'speechSynthesis' in window ? window.speechSynthesis : null
 
@@ -35,6 +36,6 @@ export function boutonLire(texte: string | (() => string)) {
   return h(
     'button.lire',
     { type: 'button', 'aria-label': `Écouter : ${contenu()}`, hidden: !synthese, onclick: () => lire(contenu()) },
-    '🔊',
+    icone('parler'),
   )
 }

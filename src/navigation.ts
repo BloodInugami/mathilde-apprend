@@ -1,11 +1,12 @@
 import { animer, h } from './dom.ts'
+import { icone } from './icones.ts'
 import { seTaire } from './parole.ts'
 import { sons } from './sons.ts'
 import { bonbons, changerModeTest, changerMuet, estModeTest, estMuet } from './stockage.ts'
 
 const compteur = h('span.nombre')
 const bonbon = h('div.bonbons', { role: 'status' }, '🍬', compteur)
-const maison = h('button.rond', { type: 'button', 'aria-label': "Retour à l'accueil", onclick: () => rentrer() }, '🏠')
+const maison = h('button.rond', { type: 'button', 'aria-label': "Retour à l'accueil", onclick: () => rentrer() }, icone('maison'))
 const muet = h('button.rond', {
   type: 'button',
   onclick: () => {
@@ -34,7 +35,7 @@ export function majBonbons(anime = false) {
 }
 
 function majMuet() {
-  muet.textContent = estMuet() ? '🔕' : '🔔'
+  muet.replaceChildren(icone(estMuet() ? 'muet' : 'son'))
   muet.setAttribute('aria-label', estMuet() ? 'Remettre les sons' : 'Couper les sons')
 }
 

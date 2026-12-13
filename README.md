@@ -110,7 +110,7 @@ N'utilise que des dessins que tu as le droit de publier : le site est public.
 
 ## Sauvegarder la progression
 
-Dans l'espace parent (⚙️), « Sauvegarder » enregistre un fichier dans les téléchargements. « Restaurer une sauvegarde » le reprend, après une confirmation. Le fichier reste sur l'appareil : pour le garder ailleurs, copie-le toi-même.
+Dans l'espace parent (l'icône de réglages en bas de l'accueil), « Sauvegarder » enregistre un fichier dans les téléchargements. « Restaurer une sauvegarde » le reprend, après une confirmation. Le fichier reste sur l'appareil : pour le garder ailleurs, copie-le toi-même.
 
 ## Réglages
 

@@ -1,4 +1,5 @@
 import { animer, h } from '../dom.ts'
+import { icone } from '../icones.ts'
 import { aller, rentrer } from '../navigation.ts'
 import { CODE_PARENT } from '../reglages.ts'
 import {
@@ -52,7 +53,7 @@ export function ecranParent(sujets: Sujet[]) {
             maj()
           },
         },
-        '⌫',
+        icone('effacer'),
       ),
     ),
   )
