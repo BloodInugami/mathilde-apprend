@@ -1,6 +1,6 @@
 import { h } from '../dom.ts'
 import { aller, rentrer } from '../navigation.ts'
-import { choisirSujet, sujetChoisi } from '../stockage.ts'
+import { choisirSujet, partieEnCours, sujetChoisi } from '../stockage.ts'
 import type { Sujet } from '../types.ts'
 import { ecranAlbum, tousLesStickers } from './album.ts'
 import { cadeauxPrets, ecranCadeaux } from './cadeaux.ts'
@@ -35,7 +35,7 @@ export function ecranAccueil(sujets: Sujet[]) {
         ),
       ),
     ),
-    h('button.jouer', { type: 'button', onclick: () => jouer(actuel) }, h('span', {}, 'Jouer')),
+    h('button.jouer', { type: 'button', onclick: () => jouer(actuel) }, h('span', {}, partieEnCours(actuel.id) ? 'Continuer' : 'Jouer')),
     cadeaux > 0 &&
       h(
         'button.gros.clair',

@@ -8,8 +8,10 @@ import { sons } from '../sons.ts'
 import {
   estModeTest,
   gagnerBonbons,
+  noterEnCours,
   noterPartie,
   noterReponse,
+  partieEnCours,
   reponsesDu,
 } from '../stockage.ts'
 import type { Question, Sujet } from '../types.ts'
@@ -18,15 +20,28 @@ import { ecranFin } from './fin.ts'
 
 const BRAVOS = ['Bravo !', 'Super !', 'Oui, bien joué !', 'Génial !']
 
-/** Lance une partie. Sans liste de questions, elles sont tirées au sort (toutes, dans l'ordre, en mode test). */
-export function jouer(sujet: Sujet, choisies?: Question[]) {
+/** Les questions sont tirées au sort, ou toutes posées dans l'ordre en mode test. */
+function nouvellePartie(sujet: Sujet) {
   const jouables = sujet.questions.filter(estJouable)
-  const questions =
-    choisies ??
-    (estModeTest()
+  return new Partie(
+    estModeTest()
       ? jouables
-      : choisirQuestions(jouables, sujet.recompenses.questions_par_partie, reponsesDu(sujet.id)))
-  const partie = new Partie(questions)
+      : choisirQuestions(jouables, sujet.recompenses.questions_par_partie, reponsesDu(sujet.id)),
+  )
+}
+
+/**
+ * Lance une partie avec les questions choisies. Sans liste, reprend la partie commencée :
+ * une nouvelle ne démarre que si la précédente est finie.
+ */
+export function jouer(sujet: Sujet, choisies?: Question[]) {
+  const commencee = partieEnCours(sujet.id)
+  const partie = choisies
+    ? new Partie(choisies)
+    : commencee
+      ? Partie.reprendre(commencee)
+      : nouvellePartie(sujet)
+  const garder = () => noterEnCours(sujet.id, partie.etat)
 
   const pastilles = h('div.pastilles', { role: 'img' })
   const scene = h('div.scene')
@@ -55,6 +70,7 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
           if (repondu) return
           repondu = true
           const revient = partie.repondre(juste, aRevoir)
+          garder()
           noterReponse(sujet.id, question.id, juste)
           if (juste) {
             gagnerBonbons(sujet.recompenses.bonbons_par_bonne_reponse)
@@ -91,6 +107,7 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
   }
 
   function terminer() {
+    noterEnCours(sujet.id)
     noterPartie(sujet.id)
     const bonus = partie.parfaite ? sujet.recompenses.bonbons_bonus_partie_parfaite : 0
     if (bonus) gagnerBonbons(bonus)
@@ -102,6 +119,7 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
     sons.confettis()
   }
 
+  garder()
   aller(ecran)
   suivante()
 }

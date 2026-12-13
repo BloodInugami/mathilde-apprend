@@ -1,3 +1,4 @@
+import type { EtatPartie } from './partie.ts'
 import type { Reponse } from './types.ts'
 
 const PREFIXE = 'mathilde-apprend:'
@@ -40,12 +41,15 @@ export const estModeTest = () => modeTest
 
 export function changerModeTest(actif: boolean) {
   modeTest = actif
+  // Chaque entrée en mode test repart d'une partie neuve, avec toutes les questions du moment.
+  if (actif) oublierEnCours()
   progression = charger(cle(), vide())
 }
 
 export function reinitialiser() {
   progression = vide()
   sauver()
+  oublierEnCours()
 }
 
 /** Contenu du fichier de sauvegarde */
@@ -80,6 +84,19 @@ export function lireSauvegarde(texte: string): Progression | null {
 export function restaurer(sauvegarde: Progression) {
   progression = sauvegarde
   sauver()
+  oublierEnCours()
+}
+
+// Parties commencées et pas finies, une par sujet. Rangées à part : elles ne vont pas dans le fichier de sauvegarde.
+const cleEnCours = () => (modeTest ? 'en-cours-test' : 'en-cours')
+const enCours = () => charger<Record<string, EtatPartie>>(cleEnCours(), {})
+const oublierEnCours = () => ecrire(cleEnCours(), {})
+
+export const partieEnCours = (sujet: string): EtatPartie | undefined => enCours()[sujet]
+
+/** Garde la partie en cours. Sans état, l'oublie. */
+export function noterEnCours(sujet: string, etat?: EtatPartie) {
+  ecrire(cleEnCours(), { ...enCours(), [sujet]: etat })
 }
 
 export const bonbons = () => progression.bonbons

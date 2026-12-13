@@ -17,7 +17,8 @@ export const tri: TypeQuestion<QuestionTri> = {
     let restants = q.elements.length
     let choisi: { element: ElementTri; tuile: HTMLElement } | undefined
 
-    const aide = h('p.aide-tri', { 'aria-live': 'polite' }, 'Touche une image, puis sa maison.')
+    const quoi = q.elements.some((e) => dessin(e.label)) ? 'une image' : 'un mot'
+    const aide = h('p.aide-tri', { 'aria-live': 'polite' }, `Touche ${quoi}, puis sa maison.`)
 
     const maisons = new Map(
       q.cases.map((id) => {
@@ -55,7 +56,7 @@ export const tri: TypeQuestion<QuestionTri> = {
         return
       }
       sons.range()
-      cible.rangees.append(dessin(element.label) ?? h('span', {}, '✓'))
+      cible.rangees.append(dessin(element.label) ?? h('span', {}, element.label))
       choisi = undefined
       const suivant = attente.shift()
       // La place vide reste là, pour que les autres images ne bougent pas.
@@ -71,8 +72,9 @@ export const tri: TypeQuestion<QuestionTri> = {
     function creerTuile(element: ElementTri) {
       let depart: { x: number; y: number } | undefined
       let glisse = false
+      const image = dessin(element.label)
       const tuile = h(
-        'button.tuile',
+        image ? 'button.tuile' : 'button.tuile.mot',
         {
           type: 'button',
           onclick: () => (glisse ? (glisse = false) : choisir(element, tuile)),
@@ -108,7 +110,7 @@ export const tri: TypeQuestion<QuestionTri> = {
           },
           onpointercancel: lacher,
         },
-        dessin(element.label),
+        image,
         element.label,
       )
       function lacher() {

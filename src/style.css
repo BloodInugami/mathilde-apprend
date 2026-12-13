@@ -23,7 +23,8 @@ html { background: var(--fond); -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 20px/1.35 Andika, sans-serif; color: var(--encre); overscroll-behavior: none; }
 h1, h2, p { margin: 0; }
 h1 { font-size: 1.4rem; line-height: 1.25; text-wrap: balance; }
-html { font-size: 20px; }
+/* Sans « none », tirer l'écran vers le bas rechargerait la page */
+html { font-size: 20px; overscroll-behavior: none; }
 
 button {
   font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer;
@@ -168,6 +169,7 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 }
 /* En gris, sinon la couleur du dessin donnerait la maison */
 .tuile .dessin { width: 66px; filter: grayscale(1); }
+.tuile.mot { font-size: 0.95rem; }
 .tuile.choisie { border-color: var(--encre); background: var(--lampe); }
 .tuile.glisse { position: relative; z-index: 4; scale: 1.1; }
 

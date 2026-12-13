@@ -45,3 +45,18 @@ test('un sticker déjà gagné ne ressort jamais, et l’album finit par être c
   for (let s; (s = tirerSticker(stickers, gagnes)); ) gagnes.push(s.id)
   assert.deepEqual([...gagnes].sort(), ['a', 'b', 'c'])
 })
+
+test('une partie reprise continue exactement où elle en était', () => {
+  const p = new Partie(questions.slice(0, 3))
+  p.repondre(false)
+  p.repondre(true)
+  const reprise = Partie.reprendre(JSON.parse(JSON.stringify(p.etat)))
+  assert.deepEqual(reprise.etat, p.etat)
+  assert.equal(reprise.courante?.question.id, 'q2')
+  reprise.repondre(true)
+  assert.equal(reprise.courante?.question.id, 'q0')
+  reprise.repondre(true)
+  assert.equal(reprise.courante, undefined)
+  assert.equal(reprise.premierCoup, 2)
+  assert.equal(reprise.total, 3)
+})

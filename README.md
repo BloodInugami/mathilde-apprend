@@ -98,6 +98,7 @@ S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne ver
 - **`groupe`** (facultatif) sert au taux de réussite par groupe dans l'espace parent.
 - **`groupes`** alimente les fiches « Je révise » et les maisons du `tri` (3 maisons au plus, pour tenir à l'écran). Sans fiches ni tri, mets une liste vide : `[]`.
 - **`fiche`** : `lieu`, `livre` et `fete` sont montrés en premier, avec le `symbole`. Les autres rubriques vont sous « Encore plus ».
+- **`tri`** : 3 mots ou plus, montrés 3 à la fois. Un mot sans dessin s'affiche en texte.
 - **`explication`** (facultatif) s'affiche après la réponse.
 - **Stickers** : 1 par partie, plus `stickers_bonus_partie_parfaite` si tout est juste du premier coup. L'enfant choisit le thème, le sticker est une surprise. pour partager un sticker entre deux sujets, reprends le même `id`. `theme` est le nom de l'onglet dans l'album : un nouveau thème crée un nouvel onglet. Sans `emoji`, le jeu montre le dessin `public/dessins/<id>.svg`.
 

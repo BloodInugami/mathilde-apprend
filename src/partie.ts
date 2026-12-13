@@ -39,10 +39,17 @@ export function tirerSticker(
 
 export type Pastille = 'a-faire' | 'reussie' | 'a-revoir'
 
-interface Tour {
+export interface Tour {
   question: Question
   pastille: number
   essai: number
+}
+
+/** Ce qu'il faut garder pour reprendre une partie plus tard */
+export interface EtatPartie {
+  file: Tour[]
+  pastilles: Pastille[]
+  premierCoup: number
 }
 
 /** Déroulé d'une partie : une question ratée revient à la fin de la file. */
@@ -55,6 +62,18 @@ export class Partie {
   constructor(questions: Question[]) {
     this.file = questions.map((question, pastille) => ({ question, pastille, essai: 1 }))
     this.pastilles = questions.map(() => 'a-faire')
+  }
+
+  static reprendre({ file, pastilles, premierCoup }: EtatPartie): Partie {
+    const partie = new Partie([])
+    partie.file = [...file]
+    partie.pastilles.push(...pastilles)
+    partie.premierCoup = premierCoup
+    return partie
+  }
+
+  get etat(): EtatPartie {
+    return { file: this.file, pastilles: this.pastilles, premierCoup: this.premierCoup }
   }
 
   get courante(): Tour | undefined {

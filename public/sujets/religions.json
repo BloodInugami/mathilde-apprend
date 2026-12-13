@@ -455,6 +455,176 @@
       "question": "Chacun a ses croyances, religieuses ou non.",
       "reponse": true,
       "explication": "Oui, le manuel dit que tous les êtres humains ont des croyances et des pratiques, religieuses ou non."
+    },
+    {
+      "id": "q31",
+      "type": "tri",
+      "consigne": "Range chaque lieu de prière.",
+      "cases": [
+        "juifs",
+        "chretiens",
+        "musulmans"
+      ],
+      "elements": [
+        {
+          "label": "synagogue",
+          "case": "juifs"
+        },
+        {
+          "label": "église",
+          "case": "chretiens"
+        },
+        {
+          "label": "mosquée",
+          "case": "musulmans"
+        }
+      ],
+      "explication": "La synagogue pour les juifs, l'église pour les chrétiens, la mosquée pour les musulmans."
+    },
+    {
+      "id": "q32",
+      "type": "tri",
+      "consigne": "Range chaque livre.",
+      "cases": [
+        "juifs",
+        "chretiens",
+        "musulmans"
+      ],
+      "elements": [
+        {
+          "label": "Torah",
+          "case": "juifs"
+        },
+        {
+          "label": "Bible",
+          "case": "chretiens"
+        },
+        {
+          "label": "Coran",
+          "case": "musulmans"
+        }
+      ],
+      "explication": "La Torah pour les juifs, la Bible pour les chrétiens, le Coran pour les musulmans."
+    },
+    {
+      "id": "q33",
+      "type": "tri",
+      "consigne": "Range chaque symbole.",
+      "cases": [
+        "juifs",
+        "chretiens",
+        "musulmans"
+      ],
+      "elements": [
+        {
+          "label": "menorah",
+          "case": "juifs"
+        },
+        {
+          "label": "croix",
+          "case": "chretiens"
+        },
+        {
+          "label": "croissant et étoile",
+          "case": "musulmans"
+        }
+      ],
+      "explication": "La menorah pour les juifs, la croix pour les chrétiens, le croissant et l'étoile pour les musulmans."
+    },
+    {
+      "id": "q34",
+      "type": "tri",
+      "consigne": "Range chaque fête.",
+      "cases": [
+        "juifs",
+        "chretiens",
+        "musulmans"
+      ],
+      "elements": [
+        {
+          "label": "shabbat",
+          "case": "juifs"
+        },
+        {
+          "label": "Pourim",
+          "case": "juifs"
+        },
+        {
+          "label": "baptême",
+          "case": "chretiens"
+        },
+        {
+          "label": "Ramadan",
+          "case": "musulmans"
+        }
+      ],
+      "explication": "Le shabbat et Pourim pour les juifs, le baptême pour les chrétiens, le Ramadan pour les musulmans."
+    },
+    {
+      "id": "q35",
+      "type": "tri",
+      "consigne": "Range chaque objet. Où le trouve-t-on ?",
+      "cases": [
+        "juifs",
+        "chretiens",
+        "musulmans"
+      ],
+      "elements": [
+        {
+          "label": "arche",
+          "case": "juifs"
+        },
+        {
+          "label": "menorah",
+          "case": "juifs"
+        },
+        {
+          "label": "croix",
+          "case": "chretiens"
+        },
+        {
+          "label": "Bible",
+          "case": "chretiens"
+        },
+        {
+          "label": "tapis de prière",
+          "case": "musulmans"
+        },
+        {
+          "label": "mihrab",
+          "case": "musulmans"
+        }
+      ],
+      "explication": "L'arche et la menorah à la synagogue, la croix et la Bible à l'église, les tapis de prière et le mihrab à la mosquée."
+    },
+    {
+      "id": "q36",
+      "type": "tri",
+      "consigne": "Range chaque nom.",
+      "cases": [
+        "juifs",
+        "chretiens",
+        "musulmans"
+      ],
+      "elements": [
+        {
+          "label": "Adonaï",
+          "case": "juifs"
+        },
+        {
+          "label": "Jésus",
+          "case": "chretiens"
+        },
+        {
+          "label": "Allah",
+          "case": "musulmans"
+        },
+        {
+          "label": "Mohamed",
+          "case": "musulmans"
+        }
+      ],
+      "explication": "Adonaï pour les juifs, Jésus pour les chrétiens, Allah et Mohamed pour les musulmans."
     }
   ],
   "recompenses": {
