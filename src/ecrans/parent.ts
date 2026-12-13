@@ -1,7 +1,10 @@
 import { animer, h } from '../dom.ts'
 import { aller, rentrer } from '../navigation.ts'
 import { CODE_PARENT } from '../reglages.ts'
-import { changerModeTest, estModeTest, reinitialiser } from '../stockage.ts'
+import {
+  bonbons, changerModeTest, estModeTest, exporter, lireSauvegarde, reinitialiser, restaurer, stickersGagnes,
+  type Progression,
+} from '../stockage.ts'
 import type { Sujet } from '../types.ts'
 import { ecranProgres } from './progres.ts'
 
@@ -63,6 +66,8 @@ function menuParent(sujets: Sujet[]): HTMLElement {
     h('h1', {}, 'Espace parent'),
     h('button.gros', { type: 'button', onclick: () => aller(ecranProgres(sujets)) }, 'Ses progrès'),
     h('p.aide', {}, 'Les résultats par sujet et les questions à revoir.'),
+    // Pas en mode test : on ne sauvegarde et ne remplace que la vraie progression.
+    ...(test ? [] : blocSauvegarde(sujets)),
     h(
       'button.gros.clair',
       {
@@ -87,6 +92,77 @@ function menuParent(sujets: Sujet[]): HTMLElement {
       'Réinitialiser la progression',
     ),
     h('p.aide', {}, 'Remet à zéro les bonbons, les stickers et les réponses.'),
+  )
+}
+
+function blocSauvegarde(sujets: Sujet[]) {
+  const message = h('p.aide', { role: 'status' }, 'Garde une copie des bonbons, des stickers et des réponses dans un fichier.')
+  const fichier = h<HTMLInputElement>('input', {
+    type: 'file',
+    hidden: true,
+    onchange: async () => {
+      const choisi = fichier.files?.[0]
+      if (!choisi) return
+      const sauvegarde = lireSauvegarde(await choisi.text().catch(() => ''))
+      fichier.value = '' // pour pouvoir reprendre le même fichier
+      if (sauvegarde) aller(confirmationRestauration(sujets, sauvegarde))
+      else message.textContent = 'Ce fichier n’est pas une sauvegarde du jeu. Rien n’a changé.'
+    },
+  })
+  return [
+    h(
+      'button.gros.clair',
+      {
+        type: 'button',
+        onclick: () => {
+          const nom = telecharger()
+          message.textContent = `Regarde dans tes téléchargements : ${nom}`
+        },
+      },
+      'Sauvegarder',
+    ),
+    h('button.gros.clair', { type: 'button', onclick: () => fichier.click() }, 'Restaurer une sauvegarde'),
+    fichier,
+    message,
+  ]
+}
+
+/** Enregistre la progression dans un fichier daté, et rend son nom. */
+function telecharger() {
+  const d = new Date()
+  const deux = (n: number) => String(n).padStart(2, '0')
+  const nom = `mathilde-apprend-${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}-${deux(d.getHours())}h${deux(d.getMinutes())}.json`
+  const url = URL.createObjectURL(new Blob([exporter()], { type: 'application/json' }))
+  const lien = h<HTMLAnchorElement>('a', { href: url, download: nom, hidden: true })
+  document.body.append(lien)
+  lien.click()
+  lien.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
+  return nom
+}
+
+const combien = (n: number) => `${n} sticker${n > 1 ? 's' : ''}`
+
+function confirmationRestauration(sujets: Sujet[], sauvegarde: Progression) {
+  return h(
+    'div.parent',
+    {},
+    h('h1', {}, 'Tu es sûr ?'),
+    h('p', {}, `Dans le fichier : ${sauvegarde.bonbons} 🍬 et ${combien(sauvegarde.stickers.length)}.`),
+    h('p', {}, `Maintenant dans le jeu : ${bonbons()} 🍬 et ${combien(stickersGagnes().length)}.`),
+    h('p', {}, 'La progression actuelle sera remplacée par celle du fichier.'),
+    h(
+      'button.gros.danger',
+      {
+        type: 'button',
+        onclick: () => {
+          restaurer(sauvegarde)
+          rentrer()
+        },
+      },
+      'Oui, restaurer',
+    ),
+    h('button.gros.clair', { type: 'button', onclick: () => aller(menuParent(sujets)) }, 'Non, annuler'),
   )
 }
 

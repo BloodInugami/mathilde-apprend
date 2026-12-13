@@ -107,6 +107,10 @@ Les questions `symbole` et `tri` et les fiches cherchent leurs dessins dans `pub
 
 N'utilise que des dessins que tu as le droit de publier : le site est public.
 
+## Sauvegarder la progression
+
+Dans l'espace parent (⚙️), « Sauvegarder » enregistre un fichier dans les téléchargements. « Restaurer une sauvegarde » le reprend, après une confirmation. Le fichier reste sur l'appareil : pour le garder ailleurs, copie-le toi-même.
+
 ## Réglages
 
 - Code de l'espace parent : `CODE_PARENT` dans `src/reglages.ts`.

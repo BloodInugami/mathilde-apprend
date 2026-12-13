@@ -2,7 +2,7 @@ import type { Reponse } from './types.ts'
 
 const PREFIXE = 'mathilde-apprend:'
 
-interface Progression {
+export interface Progression {
   bonbons: number
   stickers: string[]
   /** Stickers gagnés mais pas encore choisis */
@@ -45,6 +45,40 @@ export function changerModeTest(actif: boolean) {
 
 export function reinitialiser() {
   progression = vide()
+  sauver()
+}
+
+/** Contenu du fichier de sauvegarde */
+export const exporter = () => JSON.stringify({ jeu: 'mathilde-apprend', progression })
+
+const estObjet = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
+const estCompte = (v: unknown) => Number.isInteger(v) && (v as number) >= 0
+const estReponse = (v: unknown) =>
+  estObjet(v) && typeof v.q === 'string' && typeof v.ok === 'boolean' && typeof v.d === 'string'
+const estSuivi = (v: unknown) =>
+  estObjet(v) && estCompte(v.parties) && Array.isArray(v.reponses) && v.reponses.every(estReponse)
+
+/** Lit un fichier de sauvegarde. Rend null si ce n'en est pas un, ou s'il est abîmé. */
+export function lireSauvegarde(texte: string): Progression | null {
+  try {
+    const { jeu, progression: p } = JSON.parse(texte)
+    const valide =
+      jeu === 'mathilde-apprend' &&
+      estObjet(p) &&
+      estCompte(p.bonbons) &&
+      estCompte(p.aChoisir) &&
+      Array.isArray(p.stickers) &&
+      p.stickers.every((s) => typeof s === 'string') &&
+      estObjet(p.sujets) &&
+      Object.values(p.sujets).every(estSuivi)
+    return valide ? (p as unknown as Progression) : null
+  } catch {
+    return null
+  }
+}
+
+export function restaurer(sauvegarde: Progression) {
+  progression = sauvegarde
   sauver()
 }
 
