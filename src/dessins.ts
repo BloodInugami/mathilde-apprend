@@ -23,7 +23,17 @@ export function dessin(texte: string): HTMLElement | undefined {
   return h('img.dessin', { src: `${import.meta.env.BASE_URL}dessins/${nom}.svg`, alt: '', draggable: 'false' })
 }
 
-/** L'image d'un sticker : son emoji, ou à défaut le dessin qui porte son id. */
+/** L'image d'un sticker : une case du tableau périodique, son emoji, ou le dessin qui porte son id. */
 export function imageSticker(s: Sticker) {
+  if (s.element) {
+    const { numero, symbole, couleur } = s.element
+    return h(
+      'div.element',
+      { 'aria-hidden': 'true', style: `--c: ${couleur}` },
+      h('small', {}, String(numero)),
+      h('b', {}, symbole),
+      h('i', {}, s.emoji),
+    )
+  }
   return h('span', { 'aria-hidden': 'true' }, s.emoji ?? dessin(s.id))
 }

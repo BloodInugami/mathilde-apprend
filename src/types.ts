@@ -65,6 +65,8 @@ export interface Sticker {
   nom: string
   /** Onglet de l'album, par exemple « 🐾 Animaux » */
   theme: string
+  /** Pour un élément chimique : affiché comme une case du tableau périodique */
+  element?: { numero: number; symbole: string; couleur: string }
 }
 
 export interface Recompenses {
@@ -73,7 +75,6 @@ export interface Recompenses {
   /** Stickers en plus pour une partie parfaite (0 si absent) */
   stickers_bonus_partie_parfaite?: number
   questions_par_partie: number
-  stickers: Sticker[]
 }
 
 export interface Sujet {

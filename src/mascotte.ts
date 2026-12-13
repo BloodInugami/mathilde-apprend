@@ -1,67 +1,81 @@
 import { h } from './dom.ts'
 
-/** La dame crocodile. Dessinée en morceaux, pour changer d'expression sans tout refaire. */
+/** La mascotte, mi-crocodile mi-dragon. Dessinée en morceaux, pour changer d'expression sans tout refaire. */
 export type Humeur = 'bonjour' | 'bravo' | 'courage'
 
-const OEIL_OUVERT = `
+const VERT = '#2fb38a'
+const VERT_FONCE = '#1b8a69'
+const CREME = '#ffedb3'
+const ORANGE = '#ff9f43'
+const NUIT = '#12303b'
+
+const CILS = `
+  <path d="M84 46c-6-3-11-8-13-15M94 38c-3-5-5-11-4-18M106 35c0-6 1-12 4-17M152 41c3-5 7-9 12-11M159 49c5-3 10-5 16-5" fill="none" stroke="${NUIT}" stroke-width="5"/>`
+
+const YEUX_OUVERTS = `
   <g class="yeux">
-    <ellipse cx="136" cy="62" rx="13" ry="15" fill="#fff"/><circle cx="140" cy="64" r="7" fill="#12303b"/><circle cx="142" cy="61" r="2.500" fill="#fff"/>
-    <ellipse cx="103" cy="64" rx="17" ry="19" fill="#fff"/><circle cx="108" cy="67" r="9.500" fill="#12303b"/><circle cx="111.500" cy="63" r="3.500" fill="#fff"/>
-  </g>
-  <path d="M85 60c3-14 12-20 22-19 7 1 12 6 14 13M124 54c3-8 8-10 13-10 6 0 10 4 13 11" fill="none" stroke="#12303b" stroke-width="4.500"/>
-  <path d="m87 52-10-7M93 45l-7-10M102 41l-3-11M146 48l6-8M150 54l9-5" stroke="#12303b" stroke-width="4"/>`
+    <ellipse cx="144" cy="60" rx="17" ry="21" fill="#fff"/><ellipse cx="147" cy="62" rx="11" ry="15" fill="${NUIT}"/>
+    <circle cx="151" cy="55" r="4.500" fill="#fff"/><circle cx="144" cy="69" r="2.500" fill="#fff"/>
+    <ellipse cx="103" cy="62" rx="22" ry="26" fill="#fff"/><ellipse cx="107" cy="64" rx="14.500" ry="19" fill="${NUIT}"/>
+    <circle cx="112" cy="55" r="6" fill="#fff"/><circle cx="102" cy="74" r="3.500" fill="#fff"/>
+  </g>${CILS}`
 
-const OEIL_RIEUR = `
-  <path d="M87 70c4-16 27-17 33 0M126 66c3-12 19-13 24 0" fill="none" stroke="#12303b" stroke-width="5.500"/>
-  <path d="m88 63-10-5M94 57l-7-9M146 58l7-6M150 63l9-3" stroke="#12303b" stroke-width="4"/>`
+const YEUX_RIEURS = `
+  <path d="M84 68c6-22 34-22 40 0M134 64c4-17 24-17 29 0" fill="none" stroke="${NUIT}" stroke-width="7"/>
+  <path d="m85 57-12-7M93 48l-6-11M105 44l1-12M158 51l8-8M163 58l11-4" stroke="${NUIT}" stroke-width="5"/>`
 
-const BOUCHE_FERMEE = `
-  <path d="M84 121c22 14 98 10 136 0-2 17-21 25-52 26-40 2-74-3-84-26z" fill="#7fd0a4"/>
-  <path d="M76 115c6 10 24 13 56 13 36 0 66-3 88-10" fill="none" stroke="#1c6b50" stroke-width="4"/>
-  <path d="m120 128 6 11 7-11zM146 128l6 11 7-11zM172 126l6 11 7-12zM196 123l6 10 6-12z" fill="#fff" stroke="#1c6b50" stroke-width="2.500"/>`
+const DENTS = `
+  <path d="M96 119h14l-7 13zM122 119h14l-7 13zM148 118h14l-7 13zM174 117h14l-7 13zM198 114h12l-5 12z" fill="#fff" stroke="#fff" stroke-width="3"/>`
 
-const BOUCHE_OUVERTE = `
-  <path d="M80 116c8 42 44 60 82 56 30-3 44-16 50-34l6-26z" fill="#7fd0a4" stroke="#1c6b50" stroke-width="4"/>
-  <path d="M86 118c12 28 42 38 72 35 24-2 38-12 46-35z" fill="#8c2f2a"/>
-  <path d="M112 143c14-9 44-10 64 6-20 8-46 6-64-6z" fill="#ff7a5c"/>
-  <path d="M76 115c6 6 24 8 56 8 36 0 66-1 88-6" fill="none" stroke="#1c6b50" stroke-width="4"/>
-  <path d="m118 123 7 12 7-12zM144 123l7 12 7-12zM170 122l7 12 7-12zM195 120l6 11 7-12z" fill="#fff" stroke="#1c6b50" stroke-width="2.500"/>`
+const GRANDE_BOUCHE = `
+  <path d="M64 112c4 48 42 72 88 68 38-3 64-26 66-66z" fill="${VERT_FONCE}"/>
+  <path d="M76 114c8 36 40 54 76 51 30-3 50-20 54-51z" fill="#7a2335"/>
+  <path d="M104 150c16-18 54-20 78-4-8 12-20 18-32 19-18 1-34-5-46-15z" fill="#ff7a6b"/>`
+
+const SOURIRE = `
+  <path d="M62 110c6 36 44 48 92 46 38-2 64-14 66-44z" fill="${VERT_FONCE}"/>
+  <path d="M74 114c10 22 40 28 78 27 30-1 50-8 58-25z" fill="#7a2335"/>`
+
+const corps = `
+  <path d="M62 130c-12 36-20 74-18 130h112c2-50-6-84-18-116z" fill="${VERT}"/>
+  <path d="M84 150c-8 34-10 70-8 110h60c2-40-2-76-10-106z" fill="${CREME}"/>
+  <path d="M79 190c16 6 38 6 53 0M76 214c18 6 42 6 59 0M76 238c18 6 42 6 60 0" fill="none" stroke="#f0c978" stroke-width="4"/>`
+
+const ailes = `
+  <g fill="#58c4dd" stroke="#2b93ae" stroke-width="4">
+    <path d="M60 206C42 158 6 136-40 140c12 14 14 26 8 42 18-4 28 4 30 20 16-8 30 0 34 16z"/>
+    <path d="M142 206c18-48 54-70 100-66-12 14-14 26-8 42-18-4-28 4-30 20-16-8-30 0-34 16z"/>
+    <path d="M56 204C36 178 8 156-32 144M54 208C38 196 20 186-28 180M146 204c20-26 48-48 88-60M148 208c16-12 34-22 82-28" fill="none"/>
+  </g>`
 
 const tete = (humeur: Humeur) => `
-  <g stroke-linejoin="round" stroke-linecap="round">
-    ${humeur === 'bravo' ? BOUCHE_OUVERTE : BOUCHE_FERMEE}
-    <path d="M60 104c-8-30 8-56 34-62 12-3 22 0 28 6 14-8 30 0 32 20 12 14 38 8 52 12 16 4 24 16 20 28-3 9-12 10-24 11-24 3-82 5-110 1-18-2-28-6-32-16z" fill="#3fae84" stroke="#1c6b50" stroke-width="4"/>
-    <path d="M186 82c2-10 24-11 29 2" fill="#3fae84" stroke="#1c6b50" stroke-width="4"/>
-    <ellipse cx="203" cy="88" rx="5" ry="3.500" fill="#1c6b50"/>
-    <path d="M162 92h.1M174 100h.1M158 104h.1" stroke="#1c6b50" stroke-width="5"/>
-    <ellipse cx="92" cy="103" rx="12" ry="7" fill="#ff7a5c" opacity=".75"/>
-    ${humeur === 'bravo' ? OEIL_RIEUR : OEIL_OUVERT}
-    <path d="M48 64C42 34 62 12 90 14c16 1 26 10 28 22-24-2-48 8-70 28z" fill="#12606f" stroke="#12303b" stroke-width="4"/>
-    <path d="M38 70c20-24 56-42 92-38" fill="none" stroke="#12303b" stroke-width="10"/>
-    <path d="M38 70c20-24 56-42 92-38" fill="none" stroke="#ffc83d" stroke-width="4"/>
-    <g fill="#ff7a5c" stroke="#b63c20" stroke-width="2.500"><circle cx="60" cy="30" r="8"/><circle cx="73" cy="36" r="8"/><circle cx="68" cy="50" r="8"/><circle cx="54" cy="51" r="8"/><circle cx="48" cy="38" r="8"/></g>
-    <circle cx="61" cy="41" r="7" fill="#ffc83d"/>
-    <circle cx="72" cy="126" r="7" fill="#ffc83d" stroke="#b07a00" stroke-width="2.500"/>
-  </g>`
-
-const buste = `
-  <g stroke-linejoin="round" stroke-linecap="round">
-    <path d="M64 78 40 74l14 20-22 4 18 16-18 10 22 10-14 16 26 4z" fill="#f2b632" stroke="#1c6b50" stroke-width="4"/>
-    <path d="M66 100c-8 40-8 70-10 100h76c-4-26-2-46 2-62z" fill="#3fae84" stroke="#1c6b50" stroke-width="4"/>
-    <path d="M100 138c-6 22-6 42-6 62h38c-4-26-2-46 2-62z" fill="#7fd0a4"/>
-    <path d="M6 250c2-38 18-58 50-68 24 14 52 14 76 0 32 10 46 30 48 68z" fill="#12606f" stroke="#12303b" stroke-width="4"/>
-    <path d="m56 182 38 68 38-68c-24 14-52 14-76 0z" fill="#fff3d6" stroke="#12303b" stroke-width="4"/>
-    <g fill="#fff" stroke="#8fa8b0" stroke-width="2"><circle cx="61" cy="178" r="6.500"/><circle cx="73" cy="186" r="6.500"/><circle cx="87" cy="190" r="6.500"/><circle cx="101" cy="190" r="6.500"/><circle cx="115" cy="186" r="6.500"/><circle cx="127" cy="178" r="6.500"/></g>
-  </g>`
+  <path d="M70 46C48 36 38 14 46-8c12 16 28 24 50 32z" fill="${CREME}"/>
+  <path d="M124 30c-4-16 4-32 20-40-2 14 4 26 12 38z" fill="${CREME}"/>
+  <path d="M51 10c5-1 9-4 12-8M58 26c7-2 12-6 16-11M127 6c5 1 10 0 14-2M124 18c8 2 14 1 20-2" fill="none" stroke="#e9bd62" stroke-width="4"/>
+  <path d="M60 70C36 58 16 62 2 76c14 2 18 10 12 22 14-2 20 6 16 20 12-4 20 2 20 14 12-4 20-12 24-22z" fill="${ORANGE}"/>
+  <path d="M58 84C40 74 22 72 8 77M56 92c-14-2-28 0-38 5M58 102c-10 2-18 8-24 14" fill="none" stroke="#e07a1c" stroke-width="4"/>
+  ${humeur === 'courage' ? SOURIRE : GRANDE_BOUCHE}
+  ${DENTS}
+  <circle cx="102" cy="54" r="33" fill="${VERT}"/><circle cx="145" cy="54" r="27" fill="${VERT}"/>
+  <path d="M50 88c-2-28 18-46 48-48h44c14 4 22 16 28 28 12 6 24-2 38 0 20 3 30 18 26 34-3 14-14 18-28 18-34 2-92 4-128 2-18-2-28-14-28-34z" fill="${VERT}"/>
+  <path d="M58 116c30 10 110 6 154 0" fill="none" stroke="${VERT_FONCE}" stroke-width="4"/>
+  <path d="M190 72c4-10 24-10 28 2z" fill="${VERT}" stroke="${VERT}" stroke-width="4"/>
+  <ellipse cx="208" cy="80" rx="6" ry="4.500" fill="${VERT_FONCE}"/><ellipse cx="226" cy="84" rx="3.500" ry="4" fill="${VERT_FONCE}"/>
+  <g fill="${VERT_FONCE}" opacity=".55"><circle cx="66" cy="86" r="5"/><circle cx="78" cy="98" r="4"/><circle cx="64" cy="101" r="3.500"/><circle cx="168" cy="88" r="4"/><circle cx="180" cy="96" r="3"/><circle cx="165" cy="100" r="3"/></g>
+  ${humeur === 'bravo' ? YEUX_RIEURS : YEUX_OUVERTS}`
 
 const main = (x: number, y: number) => `
-  <g transform="translate(${x} ${y})" fill="#3fae84" stroke="#1c6b50" stroke-width="4" stroke-linejoin="round">
-    <path d="M0 8C0-6 46-6 46 8v16a7 7 0 0 1-14 2 7.500 7.500 0 0 1-16 0 7 7 0 0 1-16-2z"/>
-    <path d="M16 26V14M32 26V14" stroke-linecap="round"/>
+  <g transform="translate(${x} ${y})">
+    <path d="M0 10C0-8 50-8 50 10v18a8 8 0 0 1-16 2 8.500 8.500 0 0 1-18 0 8 8 0 0 1-16-2z" fill="${VERT}" stroke="${VERT_FONCE}" stroke-width="4"/>
+    <path d="M17 28V16M34 28V16" stroke="${VERT_FONCE}" stroke-width="4"/>
+    <path d="M4 31h8l-4 9zM21 33h8l-4 9zM38 31h8l-4 9z" fill="${CREME}" stroke="${CREME}" stroke-width="2"/>
   </g>`
 
+const dessiner = (viewBox: string, contenu: string) =>
+  `<svg viewBox="${viewBox}" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">${contenu}</g></svg>`
+
 const CERVEAU = `
-  <g stroke-linejoin="round" stroke-linecap="round" stroke="#c94a2d">
+  <g stroke-linejoin="round" stroke-linecap="round" stroke="#dd5f40">
     <path d="M158 140c4 14 4 24 1 34 0 8 24 8 25 0-1-12 3-24 10-34z" fill="#ff9d80" stroke-width="5"/>
     <path d="M188 142c0 24 24 32 48 26 22-6 30-22 24-36z" fill="#ff9d80" stroke-width="5"/>
     <path d="M200 154c18 4 36 0 54-10M212 166c14 1 28-3 40-12" fill="none" stroke-width="4"/>
@@ -69,16 +83,15 @@ const CERVEAU = `
     <path d="M58 34c10 6 10 16 2 22M90 22c-6 12 4 22 16 16M122 18c-4 12 4 24 18 18M162 12c-6 10 0 22 12 20M192 20c-8 8-4 22 10 20M248 48c-12-4-22 4-20 14M20 72c12-4 24 2 24 12M278 100c-12-6-24 0-24 10M40 122c2-10 12-14 22-10M98 142c0-10 10-16 20-10M176 146c0-10-10-16-22-10M244 142c2-10-8-16-18-12M76 136c-2-6 0-10 4-13M204 144c-4-6-4-10-1-15" fill="none" stroke-width="5"/>
   </g>`
 
-/** Le grand bouton de l'accueil : la dame crocodile derrière son cerveau. */
-export const svgAccueil = () => `
-<svg viewBox="0 0 320 357" aria-hidden="true">
-  <g class="dame" transform="translate(52 0)">${buste}${tete('bonjour')}</g>
-  <g transform="translate(12 172)">${CERVEAU}</g>
-  ${main(58, 184)}${main(206, 174)}
-</svg>`
+/** Le grand bouton de l'accueil : la mascotte derrière son cerveau. */
+export const svgAccueil = () =>
+  dessiner(
+    '0 0 320 372',
+    `<g transform="translate(58 18)"><g transform="translate(0 -52)">${ailes}</g>${corps}<g class="tete">${tete('bonjour')}</g></g>
+    <g transform="translate(12 188)">${CERVEAU}</g>${main(50, 196)}${main(212, 188)}`,
+  )
 
-export const svgTete = (humeur: Humeur) =>
-  `<svg viewBox="22 6 208 190" aria-hidden="true">${buste}${tete(humeur)}</svg>`
+export const svgTete = (humeur: Humeur) => dessiner('-4 -14 246 210', corps + tete(humeur))
 
 function depuis(svg: string, classe: string) {
   const el = h(`span.${classe}`)

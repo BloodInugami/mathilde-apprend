@@ -1,20 +1,17 @@
 import { h } from '../dom.ts'
 import { mascotte } from '../mascotte.ts'
 import type { Partie } from '../partie.ts'
-import type { Sticker } from '../types.ts'
 import { cadeauxPrets, choixStickers } from './cadeaux.ts'
 
 interface Options {
   partie: Partie
   bonus: number
-  /** Tous les stickers du sujet */
-  stickers: Sticker[]
   rejouer(): void
   rentrer(): void
 }
 
-export function ecranFin({ partie, bonus, stickers, rejouer, rentrer }: Options) {
-  const aChoisir = cadeauxPrets(stickers) > 0
+export function ecranFin({ partie, bonus, rejouer, rentrer }: Options) {
+  const aChoisir = cadeauxPrets() > 0
   // Les boutons n'arrivent qu'une fois les stickers choisis.
   const boutons = h(
     'div.suite',
@@ -35,7 +32,7 @@ export function ecranFin({ partie, bonus, stickers, rejouer, rentrer }: Options)
     h('p', {}, `${partie.premierCoup} sur ${partie.total} du premier coup`),
     bonus > 0 && h('p.bonus', {}, `+${bonus} 🍬 en cadeau`),
     aChoisir
-      ? choixStickers(stickers, () => (boutons.hidden = false))
+      ? choixStickers(() => (boutons.hidden = false))
       : h('p.gain', {}, 'Ton album est complet !'),
     boutons,
   )

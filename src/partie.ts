@@ -27,6 +27,17 @@ export function choisirQuestions(
   return melanger(tirage, hasard)
 }
 
+/**
+ * Deux thèmes à proposer, parmi ceux qui ont encore des stickers à gagner.
+ * La graine (le nombre de stickers gagnés) garde les mêmes si on quitte l'écran et qu'on revient.
+ */
+export function themesProposes(restants: readonly Sticker[], graine: number): string[] {
+  let n = graine + 1
+  const hasard = () => (n = (n * 48271) % 2147483647) / 2147483647
+  hasard()
+  return melanger([...new Set(restants.map((s) => s.theme))], hasard).slice(0, 2)
+}
+
 /** Un sticker au hasard parmi ceux pas encore gagnés, ou rien si l'album est complet. */
 export function tirerSticker(
   stickers: readonly Sticker[],

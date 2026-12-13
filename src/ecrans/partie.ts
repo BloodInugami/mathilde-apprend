@@ -112,9 +112,9 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
     noterPartie(sujet.id)
     const bonus = partie.parfaite ? sujet.recompenses.bonbons_bonus_partie_parfaite : 0
     if (bonus) gagnerBonbons(bonus)
-    const { stickers, stickers_bonus_partie_parfaite = 0 } = sujet.recompenses
-    offrir(stickers, 1 + (partie.parfaite ? stickers_bonus_partie_parfaite : 0))
-    aller(ecranFin({ partie, bonus, stickers, rejouer: () => jouer(sujet), rentrer }))
+    const { stickers_bonus_partie_parfaite = 0 } = sujet.recompenses
+    offrir(1 + (partie.parfaite ? stickers_bonus_partie_parfaite : 0))
+    aller(ecranFin({ partie, bonus, rejouer: () => jouer(sujet), rentrer }))
     if (bonus) majBonbons(true)
     confettis()
     sons.confettis()

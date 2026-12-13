@@ -81,8 +81,7 @@ Un sujet = un fichier JSON dans `public/sujets/`. Il n'y a pas de code à touche
     "bonbons_par_bonne_reponse": 1,
     "bonbons_bonus_partie_parfaite": 3,
     "stickers_bonus_partie_parfaite": 1,
-    "questions_par_partie": 10,
-    "stickers": [{ "id": "renard", "emoji": "🦊", "nom": "Renard", "theme": "🐾 Animaux" }]
+    "questions_par_partie": 10
   }
 }
 ```
@@ -100,7 +99,16 @@ S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne ver
 - **`fiche`** : `lieu`, `livre` et `fete` sont montrés en premier, avec le `symbole`. Les autres rubriques vont sous « Encore plus ».
 - **`tri`** : 3 mots ou plus, montrés 3 à la fois. Un mot sans dessin s'affiche en texte.
 - **`explication`** (facultatif) s'affiche après la réponse.
-- **Stickers** : 1 par partie, plus `stickers_bonus_partie_parfaite` si tout est juste du premier coup. L'enfant choisit le thème, le sticker est une surprise. pour partager un sticker entre deux sujets, reprends le même `id`. `theme` est le nom de l'onglet dans l'album : un nouveau thème crée un nouvel onglet. Sans `emoji`, le jeu montre le dessin `public/dessins/<id>.svg`.
+- **Plusieurs sujets** : dès le deuxième fichier, l'accueil montre un bouton « Changer » pour choisir le thème. Les bonbons et l'album sont communs, les progrès sont séparés.
+
+### Ajouter un sticker
+
+Les stickers sont dans `src/stickers.json`, communs à tous les sujets. L'enfant en gagne 1 par partie, plus `stickers_bonus_partie_parfaite` si tout est juste du premier coup. Le jeu propose deux catégories pas encore finies, et le sticker est une surprise.
+
+- `id` : unique, et jamais modifié ensuite, car l'album de l'enfant s'en sert.
+- `theme` : un emoji, une espace, puis un nom court. Un nouveau thème crée une nouvelle catégorie.
+- Sans `emoji`, le jeu montre le dessin `public/dessins/<id>.svg`.
+- `element` (facultatif) affiche une case du tableau périodique.
 
 ### Ajouter un dessin
 

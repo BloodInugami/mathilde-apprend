@@ -84,8 +84,22 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .accueil { align-items: center; gap: 16px; text-align: center; }
 .titre { margin-top: auto; font-size: 1.8rem; line-height: 1.1; }
 .titre span { color: var(--lagune); }
-.sujet-seul { color: var(--doux); }
-.sujets { width: 100%; display: grid; gap: 12px; }
+.sujet-seul { font-weight: 700; }
+.changer {
+  width: 100%; min-height: 64px; padding: 8px 8px 8px 18px; border-radius: 20px; background: var(--carte); box-shadow: var(--ombre);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; line-height: 1.2; font-weight: 700;
+}
+.changer strong { flex: none; padding: 12px 14px; border-radius: 14px; background: var(--lagune-clair); color: var(--lagune); font-size: 0.9rem; }
+
+/* Le ciel, derrière tout l'écran d'accueil */
+.decor { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(#a6dcf3, #dff3f5 62%); }
+.decor svg { position: absolute; display: block; }
+.ciel { top: 40px; left: 50%; width: max(100%, 390px); max-width: 560px; transform: translateX(-50%); overflow: visible; }
+.collines { bottom: 0; left: 0; width: 100%; height: 24%; }
+.etoile-ciel { animation: scintille 3s ease-in-out infinite; }
+@keyframes scintille { 50% { transform: scale(0.6) rotate(20deg); opacity: 0.6; } }
+.sujets { gap: 14px; }
+.sujet small { display: block; font-weight: 400; color: var(--doux); }
 .sujet {
   min-height: 68px; padding: 10px 16px; border-radius: 20px; background: var(--carte); border: 3px solid transparent;
   display: flex; align-items: center; gap: 12px; text-align: left; line-height: 1.2;
@@ -99,7 +113,7 @@ header { display: flex; align-items: center; justify-content: space-between; hei
   position: absolute; inset: 73% 0 auto; transform: translateY(-50%); font-weight: 700; font-size: 12.5cqw; line-height: 1;
 }
 .jouer:active { transform: scale(0.96); }
-.engrenage { width: 52px; height: 52px; font-size: 1.2rem; color: var(--doux); margin-top: auto; display: grid; place-items: center; }
+.engrenage { width: 52px; height: 52px; font-size: 1.2rem; color: var(--encre); margin-top: auto; display: grid; place-items: center; }
 
 /* Partie */
 .pastilles { display: flex; gap: 5px; justify-content: center; padding: 4px 0 18px; }
@@ -201,8 +215,15 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 }
 .sticker span { font-size: 2.8rem; line-height: 1.25; }
 .sticker .dessin { width: 1.25em; }
+/* Une case du tableau périodique */
+.element {
+  position: relative; width: 4.2rem; height: 4.2rem; border-radius: 12px; background: var(--c); display: grid; place-items: center; font-size: 1rem;
+}
+.element small { position: absolute; top: 4px; left: 7px; font-size: 0.62rem; }
+.element b { font-size: 1.7rem; line-height: 1; }
+.element i { position: absolute; right: 3px; bottom: 2px; font-style: normal; font-size: 0.95rem; line-height: 1.1; }
+.gain .element { scale: 1.3; margin: 14px 0 18px; }
 .gain { width: 100%; display: grid; gap: 12px; justify-items: center; font-weight: 700; }
-.gain .onglets { width: 100%; }
 .gain .onglet { font-weight: 700; box-shadow: var(--ombre); }
 .cartes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .cartes .sticker:nth-child(even) { rotate: 4deg; }
@@ -214,18 +235,24 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .gain .sticker span { font-size: 4rem; }
 @keyframes colle { from { transform: scale(2.2) rotate(20deg); opacity: 0; } 70% { transform: scale(0.92); } }
 .album { gap: 12px; }
-.onglets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.deux-themes { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+.deux-themes .onglet { min-height: 132px; font-size: 1.1rem; }
+.deux-themes .emoji-theme { font-size: 3rem; }
 .onglet {
   min-height: 68px; padding: 6px 2px; border-radius: 20px; background: var(--carte); border: 4px solid transparent;
-  line-height: 1.2; font-size: 0.95rem;
+  line-height: 1.2; font-size: 0.85rem;
 }
-.onglet span { display: block; font-size: 0.85rem; color: var(--doux); }
+.emoji-theme { display: block; font-size: 1.5rem; line-height: 1.25; }
+.compte { display: block; font-size: 0.75rem; color: var(--doux); }
 .onglet[aria-pressed='true'] { border-color: var(--lagune); font-weight: 700; }
 .sujet, .onglet, .sticker, .fiche, .bilan, .rond, .bonbons { box-shadow: var(--ombre); }
 .stickers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 /* Silhouette : l'emoji est rendu tout gris, on ne voit que sa forme */
 .mystere { box-shadow: none; background: #fff8; color: var(--doux); }
 .mystere span { filter: brightness(0) opacity(0.22); }
+.mystere .element { filter: grayscale(1); opacity: 0.5; }
+.mystere .element i { visibility: hidden; }
 .confettis { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
 /* Fiches « Je révise » */

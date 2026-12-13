@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { choisirQuestions, Partie, tirerSticker } from '../src/partie.ts'
+import { choisirQuestions, Partie, themesProposes, tirerSticker } from '../src/partie.ts'
 import type { Question } from '../src/types.ts'
 
 const questions = Array.from({ length: 20 }, (_, i): Question => ({
@@ -59,4 +59,18 @@ test('une partie reprise continue exactement où elle en était', () => {
   assert.equal(reprise.courante, undefined)
   assert.equal(reprise.premierCoup, 2)
   assert.equal(reprise.total, 3)
+})
+
+test('on propose deux thèmes différents, toujours pas finis, et stables', () => {
+  const restants = ['a', 'b', 'c', 'c'].map((theme, i) => ({ id: `${i}`, nom: '', theme }))
+  const vus = new Set<string>()
+  for (let n = 0; n < 40; n++) {
+    const deux = themesProposes(restants, n)
+    assert.equal(new Set(deux).size, 2)
+    assert.deepEqual(themesProposes(restants, n), deux)
+    deux.forEach((t) => vus.add(t))
+  }
+  assert.equal(vus.size, 3)
+  assert.deepEqual(themesProposes(restants.slice(2), 5), ['c'])
+  assert.deepEqual(themesProposes([], 5), [])
 })
