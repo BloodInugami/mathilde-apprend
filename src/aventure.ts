@@ -21,8 +21,8 @@ export interface Tresor {
 
 /** Ce que le dragon trouve en arrivant sur cette case. */
 export function tresorDe(pas: number): Tresor | undefined {
-  if (pas > 0 && pas % CASES === 0) return { bonbons: 10, stickers: 2, grand: true }
-  if (pas > 0 && pas % ENTRE_COFFRES === 0) return { bonbons: 5, stickers: 1, grand: false }
+  if (pas > 0 && pas % CASES === 0) return { bonbons: 10, stickers: 1, grand: true }
+  if (pas > 0 && pas % ENTRE_COFFRES === 0) return { bonbons: 1, stickers: 0, grand: false }
   return undefined
 }
 

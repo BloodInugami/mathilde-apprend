@@ -132,7 +132,8 @@ export function voirAventure() {
         if (tresor.grand) feuDArtifice()
         else confettis()
         gains.append(h('p.bonus', {}, `+${tresor.bonbons} 🍬`))
-        if (cadeauxPrets() > 0) gains.append(choixStickers(() => (continuer.hidden = false)))
+        if (!tresor.stickers) continuer.hidden = false
+        else if (cadeauxPrets() > 0) gains.append(choixStickers(() => (continuer.hidden = false)))
         else {
           gains.append(h('p', {}, 'Ton album est complet !'))
           continuer.hidden = false
