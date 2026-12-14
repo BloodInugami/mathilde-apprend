@@ -21,7 +21,7 @@ export function ecranFin({ partie, bonus, rejouer, rentrer }: Options) {
   const boutons = h(
     'div.suite',
     { hidden: aChoisir },
-    h('p.avance', {}, n > 0 ? `Le dragon a avancé de ${n} case${n > 1 ? 's' : ''} !` : prochaineCase(reste)),
+    h('p.avance', {}, n > 0 ? `Tiflamme a avancé de ${n} case${n > 1 ? 's' : ''} !` : prochaineCase(reste)),
     h('button.gros', { type: 'button', onclick: voirAventure }, 'Voir mon aventure'),
     h(
       'div.deux-boutons',

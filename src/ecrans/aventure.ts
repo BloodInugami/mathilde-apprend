@@ -32,7 +32,7 @@ export function voirAventure() {
     const quoi = caseDe(vus) >= CASES - 10 ? 'le grand trésor' : 'le coffre'
     // Pendant que le dragon marche, on compte les cases. Arrivé, on dit comment avancer encore.
     suite.textContent = vus < pas ? `Encore ${n} case${n > 1 ? 's' : ''} avant ${quoi}.` : prochaineCase(reste)
-    boite.setAttribute('aria-label', `Le dragon est sur la case ${caseDe(vus)} sur ${CASES}`)
+    boite.setAttribute('aria-label', `Tiflamme est sur la case ${caseDe(vus)} sur ${CASES}`)
   }
 
   /** Met le dragon sur une case du chemin affiché (30 compris, avant d'ouvrir le suivant). */
