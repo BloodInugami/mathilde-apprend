@@ -7,9 +7,7 @@ import type { Paire, Question, Sticker, Sujet } from '../src/types.ts'
 // Vérifie chaque sujet avant la mise en ligne : une faute dans un JSON bloque le
 // déploiement avec un message clair, et l'ancienne version du site reste en place.
 
-const TYPES = ['qcm', 'symbole', 'trou', 'tri', 'vrai_faux', 'memory', 'ecoute', 'ordre']
-/** Types acceptés dans les JSON, mais que le jeu saute tant qu'il ne sait pas les afficher */
-const A_VENIR = ['relier']
+const TYPES = ['qcm', 'symbole', 'trou', 'tri', 'vrai_faux', 'memory', 'ecoute', 'ordre', 'relier']
 
 /** Tous les textes d'une question ou d'une fiche, où qu'ils soient */
 const textes = (v: unknown): string[] =>
@@ -23,7 +21,6 @@ function verifierPaires(paires: Paire[], min: number, max: number, ou: string) {
 
 function verifier(q: Question, groupes: string[]) {
   const ou = `question ${q.id}`
-  if (A_VENIR.includes(q.type)) return
   assert.ok(TYPES.includes(q.type), `${ou} : type inconnu « ${q.type} »`)
   if (q.groupe) assert.ok(groupes.includes(q.groupe), `${ou} : groupe inconnu « ${q.groupe} »`)
   if (q.image !== undefined) assert.ok(q.image && queDesEmojis(q.image), `${ou} : « image » ne doit contenir que des emojis`)
@@ -37,9 +34,9 @@ function verifier(q: Question, groupes: string[]) {
     assert.ok(q.consigne, `${ou} : il manque « consigne »`)
     for (const c of q.cases) assert.ok(groupes.includes(c), `${ou} : case inconnue « ${c} »`)
     for (const e of q.elements) assert.ok(q.cases.includes(e.case), `${ou} : « ${e.label} » n'a pas de case`)
-  } else if (q.type === 'memory') {
+  } else if (q.type === 'memory' || q.type === 'relier') {
     assert.ok(q.consigne, `${ou} : il manque « consigne »`)
-    verifierPaires(q.paires, 3, 5, ou)
+    verifierPaires(q.paires, 3, q.type === 'memory' ? 5 : 4, ou)
   } else if (q.type === 'ordre') {
     assert.ok(q.consigne, `${ou} : il manque « consigne »`)
     assert.ok(q.elements?.length >= 3 && q.elements.length <= 5, `${ou} : il faut 3 à 5 éléments`)

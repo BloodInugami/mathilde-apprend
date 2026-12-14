@@ -85,7 +85,14 @@ export interface QuestionOrdre extends Base {
   elements: string[]
 }
 
-export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux | QuestionTri | QuestionMemory | QuestionEcoute | QuestionOrdre
+/** Deux colonnes à relier */
+export interface QuestionRelier extends Base {
+  type: 'relier'
+  consigne: string
+  paires: Paire[]
+}
+
+export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux | QuestionTri | QuestionMemory | QuestionEcoute | QuestionOrdre | QuestionRelier
 
 export interface Sticker {
   id: string
