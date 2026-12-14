@@ -1,10 +1,11 @@
 import { dessin } from '../dessins.ts'
 import { h } from '../dom.ts'
+import { aDesLettres } from '../texte.ts'
 import type { QuestionSymbole } from '../types.ts'
 import { enonce, listeDeChoix, type TypeQuestion } from './commun.ts'
 
 /** Un choix sans aucune lettre est un emoji : on l'affiche en grand. */
-const emoji = (texte: string) => (/\p{L}/u.test(texte) ? undefined : h('span.emoji', {}, texte))
+const emoji = (texte: string) => (aDesLettres(texte) ? undefined : h('span.emoji', {}, texte))
 
 export const symbole: TypeQuestion<QuestionSymbole> = {
   afficher(q, { repondre }) {

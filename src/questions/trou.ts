@@ -1,18 +1,18 @@
-import { h } from '../dom.ts'
+import { h, riche } from '../dom.ts'
 import { boutonLire } from '../parole.ts'
+import { completer } from '../texte.ts'
 import type { QuestionTrou } from '../types.ts'
 import { listeDeChoix, type TypeQuestion } from './commun.ts'
 
-const complete = (q: QuestionTrou) => q.phrase.replace(/_{2,}/, q.choix[q.reponse])
+const complete = (q: QuestionTrou) => completer(q.phrase, q.choix[q.reponse])
 
 export const trou: TypeQuestion<QuestionTrou> = {
   afficher(q, { repondre }) {
-    const [avant, apres = ''] = q.phrase.split(/_{2,}/)
     const vide = h('span.trou', { role: 'img', 'aria-label': 'mot à trouver' }, ' ')
     const liste = listeDeChoix(
       q.choix.map((texte, i) => ({ texte, juste: i === q.reponse })),
       (juste) => {
-        vide.replaceWith(h('span.trou.rempli', {}, q.choix[q.reponse]))
+        vide.replaceWith(h('span.trou.rempli', {}, ...riche(q.choix[q.reponse])))
         repondre(juste)
       },
     )
@@ -20,7 +20,7 @@ export const trou: TypeQuestion<QuestionTrou> = {
     return h(
       'div.question',
       {},
-      h('div.enonce', {}, h('h1', {}, avant, vide, apres), boutonLire(q.phrase)),
+      h('div.enonce', {}, h('h1', {}, ...riche(q.phrase, vide)), boutonLire(q.phrase)),
       liste,
     )
   },

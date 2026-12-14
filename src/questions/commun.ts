@@ -1,6 +1,7 @@
-import { h } from '../dom.ts'
+import { h, riche } from '../dom.ts'
 import { boutonLire } from '../parole.ts'
 import { melanger } from '../partie.ts'
+import { queDesEmojis, sansAccolades } from '../texte.ts'
 import type { Question, Sujet } from '../types.ts'
 
 export interface Contexte {
@@ -21,7 +22,7 @@ export interface TypeQuestion<Q> {
 }
 
 export function enonce(texte: string) {
-  return h('div.enonce', {}, h('h1', {}, texte), boutonLire(texte))
+  return h('div.enonce', {}, h('h1', {}, ...riche(texte)), boutonLire(texte))
 }
 
 export interface Option {
@@ -30,7 +31,7 @@ export interface Option {
   contenu?: Node | string
 }
 
-/** Une liste de gros boutons, chacun avec son 🔊. Le premier toucher compte. */
+/** Une liste de gros boutons, chacun avec son 🔊 (sauf les emojis seuls). Le premier toucher compte. */
 export function listeDeChoix(options: Option[], repondre: (juste: boolean) => void, melange = true) {
   const boutons: HTMLButtonElement[] = []
   const lignes = (melange ? melanger(options) : options).map((option) => {
@@ -38,7 +39,7 @@ export function listeDeChoix(options: Option[], repondre: (juste: boolean) => vo
       'button.choix',
       {
         type: 'button',
-        'aria-label': option.contenu ? option.texte : undefined,
+        'aria-label': option.contenu ? sansAccolades(option.texte) : undefined,
         'data-juste': option.juste,
         onclick: () => {
           for (const b of boutons) {
@@ -51,10 +52,10 @@ export function listeDeChoix(options: Option[], repondre: (juste: boolean) => vo
           repondre(option.juste)
         },
       },
-      option.contenu ?? option.texte,
+      ...(option.contenu ? [option.contenu] : riche(option.texte)),
     )
     boutons.push(bouton)
-    return h('div.ligne', {}, bouton, boutonLire(option.texte))
+    return h('div.ligne', {}, bouton, !queDesEmojis(option.texte) && boutonLire(option.texte))
   })
   return h('div.liste-choix', {}, ...lignes)
 }

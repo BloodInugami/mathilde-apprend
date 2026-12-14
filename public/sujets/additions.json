@@ -1,0 +1,1162 @@
+{
+  "theme": "Les additions jusqu'à 20",
+  "emoji": "➕",
+  "groupes": [
+    {
+      "id": "jusqua10",
+      "nom": "Jusqu'à 10",
+      "symbole": "🖐️",
+      "couleur": "#E8A33D",
+      "fiche": {
+        "astuce": "Compte sur tes doigts. Commence par le plus grand nombre, puis avance : 6 + 3, c'est 6, puis 7, 8, 9."
+      }
+    },
+    {
+      "id": "jusqua20",
+      "nom": "Jusqu'à 20",
+      "symbole": "🔟",
+      "couleur": "#4A7BD0",
+      "fiche": {
+        "astuce": "10 + 4 = 14 : avec 10, on écrit juste 1 devant le 4. Pour 9 + 5, pense à 10 + 5 = 15, puis enlève 1 : 14."
+      }
+    },
+    {
+      "id": "doubles",
+      "nom": "Les doubles",
+      "symbole": "👯",
+      "couleur": "#3FA66B",
+      "fiche": {
+        "doubles": "1+1=2, 2+2=4, 3+3=6, 4+4=8, 5+5=10, 6+6=12, 7+7=14, 8+8=16, 9+9=18, 10+10=20"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "ad01",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 1 + 1 ?",
+      "image": "🍌 + 🍌",
+      "choix": [
+        "3",
+        "0",
+        "2"
+      ],
+      "reponse": 2,
+      "explication": "1 + 1 = 2."
+    },
+    {
+      "id": "ad02",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 2 + 1 ?",
+      "image": "🍇🍇 + 🍇",
+      "choix": [
+        "1",
+        "2",
+        "3"
+      ],
+      "reponse": 2,
+      "explication": "2 + 1 = 3."
+    },
+    {
+      "id": "ad03",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 1 + 3 ?",
+      "image": "🍓 + 🍓🍓🍓",
+      "choix": [
+        "2",
+        "5",
+        "4"
+      ],
+      "reponse": 2,
+      "explication": "1 + 3 = 4."
+    },
+    {
+      "id": "ad04",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 2 + 2 ?",
+      "image": "🍓🍓 + 🍓🍓",
+      "choix": [
+        "2",
+        "4",
+        "5"
+      ],
+      "reponse": 1,
+      "explication": "2 + 2 = 4."
+    },
+    {
+      "id": "ad05",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 3 + 2 ?",
+      "image": "🍌🍌🍌 + 🍌🍌",
+      "choix": [
+        "3",
+        "7",
+        "5"
+      ],
+      "reponse": 2,
+      "explication": "3 + 2 = 5."
+    },
+    {
+      "id": "ad06",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 4 + 1 ?",
+      "image": "🍓🍓🍓🍓 + 🍓",
+      "choix": [
+        "5",
+        "7",
+        "3"
+      ],
+      "reponse": 0,
+      "explication": "4 + 1 = 5."
+    },
+    {
+      "id": "ad07",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 2 + 4 ?",
+      "image": "🍎🍎 + 🍎🍎🍎🍎",
+      "choix": [
+        "8",
+        "6",
+        "7"
+      ],
+      "reponse": 1,
+      "explication": "2 + 4 = 6."
+    },
+    {
+      "id": "ad08",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 3 + 3 ?",
+      "image": "🍓🍓🍓 + 🍓🍓🍓",
+      "choix": [
+        "6",
+        "4",
+        "5"
+      ],
+      "reponse": 0,
+      "explication": "3 + 3 = 6."
+    },
+    {
+      "id": "ad09",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 5 + 2 ?",
+      "image": "🍓🍓🍓🍓🍓 + 🍓🍓",
+      "choix": [
+        "7",
+        "6",
+        "5"
+      ],
+      "reponse": 0,
+      "explication": "5 + 2 = 7."
+    },
+    {
+      "id": "ad10",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 4 + 3 ?",
+      "image": "🍓🍓🍓🍓 + 🍓🍓🍓",
+      "choix": [
+        "5",
+        "7",
+        "8"
+      ],
+      "reponse": 1,
+      "explication": "4 + 3 = 7."
+    },
+    {
+      "id": "ad11",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 1 + 6 ?",
+      "image": "🍌 + 🍌🍌🍌🍌🍌🍌",
+      "choix": [
+        "7",
+        "9",
+        "6"
+      ],
+      "reponse": 0,
+      "explication": "1 + 6 = 7."
+    },
+    {
+      "id": "ad12",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 5 + 3 ?",
+      "image": "🍐🍐🍐🍐🍐 + 🍐🍐🍐",
+      "choix": [
+        "6",
+        "8",
+        "10"
+      ],
+      "reponse": 1,
+      "explication": "5 + 3 = 8."
+    },
+    {
+      "id": "ad13",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 4 + 4 ?",
+      "image": "🍎🍎🍎🍎 + 🍎🍎🍎🍎",
+      "choix": [
+        "8",
+        "9",
+        "10"
+      ],
+      "reponse": 0,
+      "explication": "4 + 4 = 8."
+    },
+    {
+      "id": "ad14",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 6 + 2 ?",
+      "image": "🍓🍓🍓🍓🍓🍓 + 🍓🍓",
+      "choix": [
+        "8",
+        "9",
+        "6"
+      ],
+      "reponse": 0,
+      "explication": "6 + 2 = 8."
+    },
+    {
+      "id": "ad15",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 3 + 6 ?",
+      "image": "🍇🍇🍇 + 🍇🍇🍇🍇🍇🍇",
+      "choix": [
+        "9",
+        "8",
+        "7"
+      ],
+      "reponse": 0,
+      "explication": "3 + 6 = 9."
+    },
+    {
+      "id": "ad16",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 5 + 4 ?",
+      "image": "🥕🥕🥕🥕🥕 + 🥕🥕🥕🥕",
+      "choix": [
+        "11",
+        "7",
+        "9"
+      ],
+      "reponse": 2,
+      "explication": "5 + 4 = 9."
+    },
+    {
+      "id": "ad17",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 7 + 3 ?",
+      "image": "🍐🍐🍐🍐🍐🍐🍐 + 🍐🍐🍐",
+      "choix": [
+        "9",
+        "10",
+        "8"
+      ],
+      "reponse": 1,
+      "explication": "7 + 3 = 10."
+    },
+    {
+      "id": "ad18",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 5 + 5 ?",
+      "image": "🍎🍎🍎🍎🍎 + 🍎🍎🍎🍎🍎",
+      "choix": [
+        "8",
+        "10",
+        "11"
+      ],
+      "reponse": 1,
+      "explication": "5 + 5 = 10."
+    },
+    {
+      "id": "ad19",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 6 + 4 ?",
+      "image": "🍇🍇🍇🍇🍇🍇 + 🍇🍇🍇🍇",
+      "choix": [
+        "9",
+        "8",
+        "10"
+      ],
+      "reponse": 2,
+      "explication": "6 + 4 = 10."
+    },
+    {
+      "id": "ad20",
+      "type": "qcm",
+      "groupe": "jusqua10",
+      "question": "Combien font 8 + 1 ?",
+      "image": "🍎🍎🍎🍎🍎🍎🍎🍎 + 🍎",
+      "choix": [
+        "8",
+        "9",
+        "11"
+      ],
+      "reponse": 1,
+      "explication": "8 + 1 = 9."
+    },
+    {
+      "id": "ad21",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 10 + 1 ?",
+      "choix": [
+        "11",
+        "10",
+        "9"
+      ],
+      "reponse": 0,
+      "explication": "10 + 1 = 11. Avec 10, c'est facile : on écrit 1 devant le 1."
+    },
+    {
+      "id": "ad22",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 10 + 4 ?",
+      "choix": [
+        "16",
+        "13",
+        "14"
+      ],
+      "reponse": 2,
+      "explication": "10 + 4 = 14. Avec 10, c'est facile : on écrit 1 devant le 4."
+    },
+    {
+      "id": "ad23",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 10 + 7 ?",
+      "choix": [
+        "17",
+        "15",
+        "16"
+      ],
+      "reponse": 0,
+      "explication": "10 + 7 = 17. Avec 10, c'est facile : on écrit 1 devant le 7."
+    },
+    {
+      "id": "ad24",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 9 + 2 ?",
+      "choix": [
+        "11",
+        "13",
+        "9"
+      ],
+      "reponse": 0,
+      "explication": "9 + 2 = 11."
+    },
+    {
+      "id": "ad25",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 8 + 4 ?",
+      "choix": [
+        "11",
+        "12",
+        "13"
+      ],
+      "reponse": 1,
+      "explication": "8 + 4 = 12."
+    },
+    {
+      "id": "ad26",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 7 + 5 ?",
+      "choix": [
+        "10",
+        "14",
+        "12"
+      ],
+      "reponse": 2,
+      "explication": "7 + 5 = 12."
+    },
+    {
+      "id": "ad27",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 9 + 4 ?",
+      "choix": [
+        "13",
+        "12",
+        "14"
+      ],
+      "reponse": 0,
+      "explication": "9 + 4 = 13."
+    },
+    {
+      "id": "ad28",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 11 + 3 ?",
+      "choix": [
+        "12",
+        "14",
+        "13"
+      ],
+      "reponse": 1,
+      "explication": "11 + 3 = 14."
+    },
+    {
+      "id": "ad29",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 12 + 5 ?",
+      "choix": [
+        "17",
+        "16",
+        "15"
+      ],
+      "reponse": 0,
+      "explication": "12 + 5 = 17."
+    },
+    {
+      "id": "ad30",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 8 + 7 ?",
+      "choix": [
+        "15",
+        "14",
+        "16"
+      ],
+      "reponse": 0,
+      "explication": "8 + 7 = 15."
+    },
+    {
+      "id": "ad31",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 13 + 4 ?",
+      "choix": [
+        "16",
+        "17",
+        "18"
+      ],
+      "reponse": 1,
+      "explication": "13 + 4 = 17."
+    },
+    {
+      "id": "ad32",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 9 + 6 ?",
+      "choix": [
+        "17",
+        "15",
+        "16"
+      ],
+      "reponse": 1,
+      "explication": "9 + 6 = 15."
+    },
+    {
+      "id": "ad33",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 14 + 5 ?",
+      "choix": [
+        "19",
+        "17",
+        "20"
+      ],
+      "reponse": 0,
+      "explication": "14 + 5 = 19."
+    },
+    {
+      "id": "ad34",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 15 + 3 ?",
+      "choix": [
+        "16",
+        "18",
+        "17"
+      ],
+      "reponse": 1,
+      "explication": "15 + 3 = 18."
+    },
+    {
+      "id": "ad35",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 11 + 8 ?",
+      "choix": [
+        "19",
+        "17",
+        "20"
+      ],
+      "reponse": 0,
+      "explication": "11 + 8 = 19."
+    },
+    {
+      "id": "ad36",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 9 + 9 ?",
+      "choix": [
+        "17",
+        "20",
+        "18"
+      ],
+      "reponse": 2,
+      "explication": "9 + 9 = 18."
+    },
+    {
+      "id": "ad37",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 12 + 7 ?",
+      "choix": [
+        "18",
+        "19",
+        "20"
+      ],
+      "reponse": 1,
+      "explication": "12 + 7 = 19."
+    },
+    {
+      "id": "ad38",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 16 + 4 ?",
+      "choix": [
+        "18",
+        "20",
+        "19"
+      ],
+      "reponse": 1,
+      "explication": "16 + 4 = 20."
+    },
+    {
+      "id": "ad39",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 13 + 6 ?",
+      "choix": [
+        "19",
+        "17",
+        "20"
+      ],
+      "reponse": 0,
+      "explication": "13 + 6 = 19."
+    },
+    {
+      "id": "ad40",
+      "type": "qcm",
+      "groupe": "jusqua20",
+      "question": "Combien font 10 + 10 ?",
+      "choix": [
+        "18",
+        "19",
+        "20"
+      ],
+      "reponse": 2,
+      "explication": "10 + 10 = 20."
+    },
+    {
+      "id": "ad41",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 1 + 1 ?",
+      "choix": [
+        "4",
+        "2",
+        "1"
+      ],
+      "reponse": 1,
+      "explication": "Le double de 1, c'est 2."
+    },
+    {
+      "id": "ad42",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 2 + 2 ?",
+      "choix": [
+        "4",
+        "3",
+        "6"
+      ],
+      "reponse": 0,
+      "explication": "Le double de 2, c'est 4."
+    },
+    {
+      "id": "ad43",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 3 + 3 ?",
+      "choix": [
+        "6",
+        "7",
+        "8"
+      ],
+      "reponse": 0,
+      "explication": "Le double de 3, c'est 6."
+    },
+    {
+      "id": "ad44",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 4 + 4 ?",
+      "choix": [
+        "9",
+        "8",
+        "7"
+      ],
+      "reponse": 1,
+      "explication": "Le double de 4, c'est 8."
+    },
+    {
+      "id": "ad45",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 5 + 5 ?",
+      "choix": [
+        "10",
+        "9",
+        "12"
+      ],
+      "reponse": 0,
+      "explication": "Le double de 5, c'est 10."
+    },
+    {
+      "id": "ad46",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 6 + 6 ?",
+      "choix": [
+        "10",
+        "12",
+        "13"
+      ],
+      "reponse": 1,
+      "explication": "Le double de 6, c'est 12."
+    },
+    {
+      "id": "ad47",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 7 + 7 ?",
+      "choix": [
+        "14",
+        "15",
+        "12"
+      ],
+      "reponse": 0,
+      "explication": "Le double de 7, c'est 14."
+    },
+    {
+      "id": "ad48",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 8 + 8 ?",
+      "choix": [
+        "14",
+        "15",
+        "16"
+      ],
+      "reponse": 2,
+      "explication": "Le double de 8, c'est 16."
+    },
+    {
+      "id": "ad49",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 9 + 9 ?",
+      "choix": [
+        "19",
+        "18",
+        "16"
+      ],
+      "reponse": 1,
+      "explication": "Le double de 9, c'est 18."
+    },
+    {
+      "id": "ad50",
+      "type": "qcm",
+      "groupe": "doubles",
+      "question": "Combien font 10 + 10 ?",
+      "choix": [
+        "18",
+        "20",
+        "19"
+      ],
+      "reponse": 1,
+      "explication": "Le double de 10, c'est 20."
+    },
+    {
+      "id": "ad51",
+      "type": "trou",
+      "groupe": "jusqua10",
+      "phrase": "3 + ___ = 5",
+      "choix": [
+        "1",
+        "2",
+        "0"
+      ],
+      "reponse": 1
+    },
+    {
+      "id": "ad52",
+      "type": "trou",
+      "groupe": "jusqua10",
+      "phrase": "4 + ___ = 7",
+      "choix": [
+        "2",
+        "5",
+        "3"
+      ],
+      "reponse": 2
+    },
+    {
+      "id": "ad53",
+      "type": "trou",
+      "groupe": "jusqua10",
+      "phrase": "2 + ___ = 8",
+      "choix": [
+        "4",
+        "6",
+        "7"
+      ],
+      "reponse": 1
+    },
+    {
+      "id": "ad54",
+      "type": "trou",
+      "groupe": "jusqua10",
+      "phrase": "6 + ___ = 10",
+      "choix": [
+        "4",
+        "2",
+        "3"
+      ],
+      "reponse": 0
+    },
+    {
+      "id": "ad55",
+      "type": "trou",
+      "groupe": "jusqua10",
+      "phrase": "5 + ___ = 9",
+      "choix": [
+        "6",
+        "4",
+        "3"
+      ],
+      "reponse": 1
+    },
+    {
+      "id": "ad56",
+      "type": "trou",
+      "groupe": "jusqua20",
+      "phrase": "10 + ___ = 15",
+      "choix": [
+        "6",
+        "7",
+        "5"
+      ],
+      "reponse": 2
+    },
+    {
+      "id": "ad57",
+      "type": "trou",
+      "groupe": "jusqua10",
+      "phrase": "7 + ___ = 10",
+      "choix": [
+        "3",
+        "2",
+        "5"
+      ],
+      "reponse": 0
+    },
+    {
+      "id": "ad58",
+      "type": "trou",
+      "groupe": "jusqua20",
+      "phrase": "8 + ___ = 12",
+      "choix": [
+        "3",
+        "4",
+        "2"
+      ],
+      "reponse": 1
+    },
+    {
+      "id": "ad59",
+      "type": "vrai_faux",
+      "groupe": "jusqua10",
+      "question": "3 + 4 = 7",
+      "reponse": true,
+      "explication": "3 + 4 = 7."
+    },
+    {
+      "id": "ad60",
+      "type": "vrai_faux",
+      "groupe": "doubles",
+      "question": "5 + 5 = 10",
+      "reponse": true,
+      "explication": "5 + 5 = 10."
+    },
+    {
+      "id": "ad61",
+      "type": "vrai_faux",
+      "groupe": "jusqua10",
+      "question": "6 + 3 = 8",
+      "reponse": false,
+      "explication": "6 + 3 = 9."
+    },
+    {
+      "id": "ad62",
+      "type": "vrai_faux",
+      "groupe": "jusqua20",
+      "question": "10 + 6 = 16",
+      "reponse": true,
+      "explication": "10 + 6 = 16."
+    },
+    {
+      "id": "ad63",
+      "type": "vrai_faux",
+      "groupe": "jusqua20",
+      "question": "7 + 6 = 12",
+      "reponse": false,
+      "explication": "7 + 6 = 13."
+    },
+    {
+      "id": "ad64",
+      "type": "vrai_faux",
+      "groupe": "jusqua10",
+      "question": "9 + 1 = 10",
+      "reponse": true,
+      "explication": "9 + 1 = 10."
+    },
+    {
+      "id": "ad65",
+      "type": "vrai_faux",
+      "groupe": "doubles",
+      "question": "8 + 8 = 15",
+      "reponse": false,
+      "explication": "8 + 8 = 16."
+    },
+    {
+      "id": "ad66",
+      "type": "vrai_faux",
+      "groupe": "jusqua10",
+      "question": "4 + 2 = 6",
+      "reponse": true,
+      "explication": "4 + 2 = 6."
+    },
+    {
+      "id": "ad67",
+      "type": "memory",
+      "groupe": "jusqua10",
+      "consigne": "Retrouve le calcul et son résultat.",
+      "paires": [
+        [
+          "2 + 1",
+          "3"
+        ],
+        [
+          "3 + 2",
+          "5"
+        ],
+        [
+          "4 + 3",
+          "7"
+        ],
+        [
+          "5 + 4",
+          "9"
+        ]
+      ]
+    },
+    {
+      "id": "ad68",
+      "type": "memory",
+      "groupe": "jusqua10",
+      "consigne": "Retrouve le calcul et son résultat.",
+      "paires": [
+        [
+          "1 + 1",
+          "2"
+        ],
+        [
+          "2 + 2",
+          "4"
+        ],
+        [
+          "3 + 3",
+          "6"
+        ],
+        [
+          "4 + 4",
+          "8"
+        ],
+        [
+          "5 + 5",
+          "10"
+        ]
+      ]
+    },
+    {
+      "id": "ad69",
+      "type": "memory",
+      "groupe": "jusqua20",
+      "consigne": "Retrouve le calcul et son résultat.",
+      "paires": [
+        [
+          "10 + 2",
+          "12"
+        ],
+        [
+          "10 + 5",
+          "15"
+        ],
+        [
+          "10 + 7",
+          "17"
+        ],
+        [
+          "10 + 9",
+          "19"
+        ]
+      ]
+    },
+    {
+      "id": "ad70",
+      "type": "memory",
+      "groupe": "jusqua20",
+      "consigne": "Retrouve le calcul et son résultat.",
+      "paires": [
+        [
+          "9 + 2",
+          "11"
+        ],
+        [
+          "8 + 5",
+          "13"
+        ],
+        [
+          "7 + 7",
+          "14"
+        ],
+        [
+          "9 + 7",
+          "16"
+        ],
+        [
+          "12 + 6",
+          "18"
+        ]
+      ]
+    },
+    {
+      "id": "ad71",
+      "type": "memory",
+      "groupe": "doubles",
+      "consigne": "Retrouve chaque double.",
+      "paires": [
+        [
+          "6 + 6",
+          "12"
+        ],
+        [
+          "7 + 7",
+          "14"
+        ],
+        [
+          "8 + 8",
+          "16"
+        ],
+        [
+          "9 + 9",
+          "18"
+        ],
+        [
+          "10 + 10",
+          "20"
+        ]
+      ]
+    },
+    {
+      "id": "ad72",
+      "type": "ordre",
+      "groupe": "jusqua10",
+      "consigne": "Range les nombres du plus petit au plus grand.",
+      "elements": [
+        "2",
+        "4",
+        "5",
+        "8"
+      ]
+    },
+    {
+      "id": "ad73",
+      "type": "ordre",
+      "groupe": "jusqua20",
+      "consigne": "Range les nombres du plus petit au plus grand.",
+      "elements": [
+        "3",
+        "9",
+        "12",
+        "17"
+      ]
+    },
+    {
+      "id": "ad74",
+      "type": "ordre",
+      "groupe": "jusqua20",
+      "consigne": "Range les nombres du plus petit au plus grand.",
+      "elements": [
+        "11",
+        "13",
+        "14",
+        "19",
+        "20"
+      ]
+    },
+    {
+      "id": "ad75",
+      "type": "ordre",
+      "groupe": "jusqua10",
+      "consigne": "Range les calculs du plus petit résultat au plus grand.",
+      "elements": [
+        "1 + 1",
+        "2 + 2",
+        "3 + 4",
+        "5 + 4"
+      ]
+    },
+    {
+      "id": "ad76",
+      "type": "ordre",
+      "groupe": "jusqua20",
+      "consigne": "Range les calculs du plus petit résultat au plus grand.",
+      "elements": [
+        "3 + 2",
+        "4 + 5",
+        "10 + 3",
+        "9 + 8"
+      ]
+    },
+    {
+      "id": "ad77",
+      "type": "ordre",
+      "groupe": "doubles",
+      "consigne": "Compte de 2 en 2 : range dans l'ordre.",
+      "elements": [
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ]
+    },
+    {
+      "id": "ad78",
+      "type": "ordre",
+      "groupe": "doubles",
+      "consigne": "Compte de 2 en 2 : range dans l'ordre.",
+      "elements": [
+        "12",
+        "14",
+        "16",
+        "18",
+        "20"
+      ]
+    },
+    {
+      "id": "ad79",
+      "type": "relier",
+      "groupe": "jusqua10",
+      "consigne": "Relie chaque calcul à son résultat.",
+      "paires": [
+        [
+          "3 + 1",
+          "4"
+        ],
+        [
+          "5 + 1",
+          "6"
+        ],
+        [
+          "4 + 4",
+          "8"
+        ],
+        [
+          "6 + 4",
+          "10"
+        ]
+      ]
+    },
+    {
+      "id": "ad80",
+      "type": "relier",
+      "groupe": "jusqua20",
+      "consigne": "Relie chaque calcul à son résultat.",
+      "paires": [
+        [
+          "10 + 1",
+          "11"
+        ],
+        [
+          "9 + 4",
+          "13"
+        ],
+        [
+          "8 + 7",
+          "15"
+        ],
+        [
+          "11 + 6",
+          "17"
+        ]
+      ]
+    },
+    {
+      "id": "ad81",
+      "type": "relier",
+      "groupe": "doubles",
+      "consigne": "Relie chaque double à son résultat.",
+      "paires": [
+        [
+          "2 + 2",
+          "4"
+        ],
+        [
+          "5 + 5",
+          "10"
+        ],
+        [
+          "7 + 7",
+          "14"
+        ],
+        [
+          "9 + 9",
+          "18"
+        ]
+      ]
+    }
+  ],
+  "recompenses": {
+    "bonbons_par_bonne_reponse": 1,
+    "bonbons_bonus_partie_parfaite": 3,
+    "stickers_bonus_partie_parfaite": 1,
+    "questions_par_partie": 10
+  }
+}

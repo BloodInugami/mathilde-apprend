@@ -1,5 +1,6 @@
 import { confettis } from '../confettis.ts'
-import { h, majuscule } from '../dom.ts'
+import { h, riche } from '../dom.ts'
+import { choisirLangue } from '../langue.ts'
 import { mascotte } from '../mascotte.ts'
 import { aller, majBonbons, rentrer } from '../navigation.ts'
 import { boutonLire, seTaire } from '../parole.ts'
@@ -15,6 +16,7 @@ import {
   partieEnCours,
   reponsesDu,
 } from '../stockage.ts'
+import { majuscule } from '../texte.ts'
 import type { Question, Sujet } from '../types.ts'
 import { offrir } from './cadeaux.ts'
 import { ecranFin } from './fin.ts'
@@ -36,6 +38,7 @@ function nouvellePartie(sujet: Sujet) {
  * une nouvelle ne démarre que si la précédente est finie.
  */
 export function jouer(sujet: Sujet, choisies?: Question[]) {
+  choisirLangue(sujet.langue_etrangere)
   const commencee = partieEnCours(sujet.id)
   const partie = choisies
     ? new Partie(choisies)
@@ -44,7 +47,7 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
       : nouvellePartie(sujet)
   const garder = () => noterEnCours(sujet.id, partie.etat)
 
-  const pastilles = h('div.pastilles', { role: 'img' })
+  const pastilles = h(partie.total > 20 ? 'div.pastilles.serrees' : 'div.pastilles', { role: 'img' })
   const scene = h('div.scene')
   const ecran = h('div.partie', {}, pastilles, scene)
 
@@ -87,6 +90,8 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
         },
       }),
     )
+    // Tous les types de questions ont un énoncé : l'image va dessous.
+    if (question.image) scene.querySelector('.enonce')!.after(h('p.image', { 'aria-hidden': 'true' }, question.image))
     window.scrollTo(0, 0)
   }
 
@@ -99,12 +104,14 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
         `section.retour.${juste ? 'juste' : 'presque'}`,
         { 'aria-live': 'polite' },
         h('div.tete-retour', {}, mascotte(juste ? 'bravo' : 'courage'), h('h2', {}, juste ? `${titre} 🍬` : titre)),
-        h('div.enonce', {}, h('p', {}, texte), boutonLire(texte)),
+        h('div.enonce', {}, h('p', {}, ...riche(texte)), boutonLire(texte)),
         revient && h('p.petit', {}, 'On la refait tout à l’heure.'),
         continuer,
       ),
     )
     continuer.focus({ preventScroll: true })
+    // Une question haute passerait sous ce bandeau, et la bonne réponse avec.
+    window.scrollTo(0, document.documentElement.scrollHeight)
   }
 
   function terminer() {

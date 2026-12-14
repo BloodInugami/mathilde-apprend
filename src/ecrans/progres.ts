@@ -1,4 +1,4 @@
-import { h } from '../dom.ts'
+import { h, riche } from '../dom.ts'
 import { choisirQuestions } from '../partie.ts'
 import { questionsAReviser, questionsRatees, taux, tauxDuGroupe, type Bilan } from '../progres.ts'
 import { estJouable, typeDe } from '../questions/index.ts'
@@ -24,8 +24,8 @@ function ligneRatee({ question, erreurs, reussites, dernier, acquise }: Bilan, s
   return h(
     'li',
     {},
-    h('strong', {}, type.texte(question)),
-    h('span', {}, `Réponse : ${type.solution(question, sujet)}`),
+    h('strong', {}, ...riche(type.texte(question))),
+    h('span', {}, ...riche(`Réponse : ${type.solution(question, sujet)}`)),
     h(
       'span.petit',
       {},

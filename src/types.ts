@@ -9,6 +9,8 @@ export interface Groupe {
 interface Base {
   id: string
   explication?: string
+  /** Ligne d'emojis montrée en grand sous l'énoncé, jamais lue */
+  image?: string
   /** Groupe concerné, pour le taux de réussite par groupe. Absent si la question en mélange plusieurs. */
   groupe?: string
 }
@@ -82,6 +84,8 @@ export interface Sujet {
   id: string
   theme: string
   emoji?: string
+  /** Langue des mots entre accolades, par exemple « en-GB » */
+  langue_etrangere?: string
   groupes: Groupe[]
   questions: Question[]
   recompenses: Recompenses

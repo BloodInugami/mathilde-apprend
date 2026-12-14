@@ -1,0 +1,1517 @@
+{
+  "theme": "Mes premiers mots d'anglais",
+  "emoji": "🔤",
+  "langue_etrangere": "en-GB",
+  "groupes": [
+    {
+      "id": "couleurs",
+      "nom": "Les couleurs",
+      "symbole": "🎨",
+      "couleur": "#E85D75",
+      "fiche": {
+        "mots": "{red} = rouge, {blue} = bleu, {green} = vert, {yellow} = jaune, {orange} = orange, {purple} = violet, {black} = noir, {white} = blanc, {brown} = marron, {pink} = rose"
+      }
+    },
+    {
+      "id": "nombres",
+      "nom": "Les nombres",
+      "symbole": "🔢",
+      "couleur": "#4A7BD0",
+      "fiche": {
+        "mots": "{one} = 1, {two} = 2, {three} = 3, {four} = 4, {five} = 5, {six} = 6, {seven} = 7, {eight} = 8, {nine} = 9, {ten} = 10"
+      }
+    },
+    {
+      "id": "mots",
+      "nom": "Les petits mots",
+      "symbole": "💬",
+      "couleur": "#3FA66B",
+      "fiche": {
+        "mots": "{hello} = bonjour, {goodbye} = au revoir, {thank you} = merci, {please} = s'il te plaît, {yes} = oui, {no} = non, {sorry} = pardon, {good night} = bonne nuit"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "en01",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « rouge » en anglais ?",
+      "choix": [
+        "{green}",
+        "{red}",
+        "{orange}"
+      ],
+      "reponse": 1,
+      "explication": "« Rouge » se dit {red} en anglais."
+    },
+    {
+      "id": "en02",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « bleu » en anglais ?",
+      "choix": [
+        "{pink}",
+        "{purple}",
+        "{blue}"
+      ],
+      "reponse": 2,
+      "explication": "« Bleu » se dit {blue} en anglais."
+    },
+    {
+      "id": "en03",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « vert » en anglais ?",
+      "choix": [
+        "{blue}",
+        "{green}",
+        "{brown}"
+      ],
+      "reponse": 1,
+      "explication": "« Vert » se dit {green} en anglais."
+    },
+    {
+      "id": "en04",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « jaune » en anglais ?",
+      "choix": [
+        "{brown}",
+        "{yellow}",
+        "{white}"
+      ],
+      "reponse": 1,
+      "explication": "« Jaune » se dit {yellow} en anglais."
+    },
+    {
+      "id": "en05",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « orange » en anglais ?",
+      "choix": [
+        "{orange}",
+        "{blue}",
+        "{purple}"
+      ],
+      "reponse": 0,
+      "explication": "« Orange » se dit {orange} en anglais."
+    },
+    {
+      "id": "en06",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « violet » en anglais ?",
+      "choix": [
+        "{black}",
+        "{purple}",
+        "{pink}"
+      ],
+      "reponse": 1,
+      "explication": "« Violet » se dit {purple} en anglais."
+    },
+    {
+      "id": "en07",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « noir » en anglais ?",
+      "choix": [
+        "{black}",
+        "{purple}",
+        "{green}"
+      ],
+      "reponse": 0,
+      "explication": "« Noir » se dit {black} en anglais."
+    },
+    {
+      "id": "en08",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « blanc » en anglais ?",
+      "choix": [
+        "{white}",
+        "{pink}",
+        "{orange}"
+      ],
+      "reponse": 0,
+      "explication": "« Blanc » se dit {white} en anglais."
+    },
+    {
+      "id": "en09",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « marron » en anglais ?",
+      "choix": [
+        "{brown}",
+        "{red}",
+        "{blue}"
+      ],
+      "reponse": 0,
+      "explication": "« Marron » se dit {brown} en anglais."
+    },
+    {
+      "id": "en10",
+      "type": "qcm",
+      "groupe": "couleurs",
+      "question": "Comment dit-on « rose » en anglais ?",
+      "choix": [
+        "{pink}",
+        "{purple}",
+        "{red}"
+      ],
+      "reponse": 0,
+      "explication": "« Rose » se dit {pink} en anglais."
+    },
+    {
+      "id": "en11",
+      "type": "symbole",
+      "groupe": "couleurs",
+      "question": "Touche la couleur {red}.",
+      "choix": [
+        "🟣",
+        "🔴",
+        "🟢"
+      ],
+      "reponse": 1,
+      "explication": "{Red}, c'est rouge."
+    },
+    {
+      "id": "en12",
+      "type": "symbole",
+      "groupe": "couleurs",
+      "question": "Touche la couleur {blue}.",
+      "choix": [
+        "⚪",
+        "🔵",
+        "🟣"
+      ],
+      "reponse": 1,
+      "explication": "{Blue}, c'est bleu."
+    },
+    {
+      "id": "en13",
+      "type": "symbole",
+      "groupe": "couleurs",
+      "question": "Touche la couleur {green}.",
+      "choix": [
+        "⚪",
+        "🔵",
+        "🟢"
+      ],
+      "reponse": 2,
+      "explication": "{Green}, c'est vert."
+    },
+    {
+      "id": "en14",
+      "type": "symbole",
+      "groupe": "couleurs",
+      "question": "Touche la couleur {yellow}.",
+      "choix": [
+        "🟣",
+        "🔵",
+        "🟡"
+      ],
+      "reponse": 2,
+      "explication": "{Yellow}, c'est jaune."
+    },
+    {
+      "id": "en15",
+      "type": "symbole",
+      "groupe": "couleurs",
+      "question": "Touche la couleur {orange}.",
+      "choix": [
+        "🟠",
+        "⚫",
+        "🔵"
+      ],
+      "reponse": 0,
+      "explication": "{Orange}, c'est orange."
+    },
+    {
+      "id": "en16",
+      "type": "symbole",
+      "groupe": "couleurs",
+      "question": "Touche la couleur {purple}.",
+      "choix": [
+        "🟠",
+        "🟤",
+        "🟣"
+      ],
+      "reponse": 2,
+      "explication": "{Purple}, c'est violet."
+    },
+    {
+      "id": "en17",
+      "type": "symbole",
+      "groupe": "couleurs",
+      "question": "Touche la couleur {black}.",
+      "choix": [
+        "🟡",
+        "⚫",
+        "🟢"
+      ],
+      "reponse": 1,
+      "explication": "{Black}, c'est noir."
+    },
+    {
+      "id": "en18",
+      "type": "symbole",
+      "groupe": "couleurs",
+      "question": "Touche la couleur {white}.",
+      "choix": [
+        "🟡",
+        "⚪",
+        "🟤"
+      ],
+      "reponse": 1,
+      "explication": "{White}, c'est blanc."
+    },
+    {
+      "id": "en19",
+      "type": "symbole",
+      "groupe": "couleurs",
+      "question": "Touche la couleur {brown}.",
+      "choix": [
+        "🟤",
+        "🟠",
+        "🔴"
+      ],
+      "reponse": 0,
+      "explication": "{Brown}, c'est marron."
+    },
+    {
+      "id": "en20",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 1 » en anglais ?",
+      "choix": [
+        "{three}",
+        "{one}",
+        "{six}"
+      ],
+      "reponse": 1,
+      "explication": "1, c'est {one} en anglais."
+    },
+    {
+      "id": "en21",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 2 » en anglais ?",
+      "choix": [
+        "{two}",
+        "{three}",
+        "{one}"
+      ],
+      "reponse": 0,
+      "explication": "2, c'est {two} en anglais."
+    },
+    {
+      "id": "en22",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 3 » en anglais ?",
+      "choix": [
+        "{two}",
+        "{eight}",
+        "{three}"
+      ],
+      "reponse": 2,
+      "explication": "3, c'est {three} en anglais."
+    },
+    {
+      "id": "en23",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 4 » en anglais ?",
+      "choix": [
+        "{ten}",
+        "{four}",
+        "{two}"
+      ],
+      "reponse": 1,
+      "explication": "4, c'est {four} en anglais."
+    },
+    {
+      "id": "en24",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 5 » en anglais ?",
+      "choix": [
+        "{three}",
+        "{nine}",
+        "{five}"
+      ],
+      "reponse": 2,
+      "explication": "5, c'est {five} en anglais."
+    },
+    {
+      "id": "en25",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 6 » en anglais ?",
+      "choix": [
+        "{eight}",
+        "{six}",
+        "{nine}"
+      ],
+      "reponse": 1,
+      "explication": "6, c'est {six} en anglais."
+    },
+    {
+      "id": "en26",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 7 » en anglais ?",
+      "choix": [
+        "{nine}",
+        "{seven}",
+        "{ten}"
+      ],
+      "reponse": 1,
+      "explication": "7, c'est {seven} en anglais."
+    },
+    {
+      "id": "en27",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 8 » en anglais ?",
+      "choix": [
+        "{seven}",
+        "{eight}",
+        "{two}"
+      ],
+      "reponse": 1,
+      "explication": "8, c'est {eight} en anglais."
+    },
+    {
+      "id": "en28",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 9 » en anglais ?",
+      "choix": [
+        "{nine}",
+        "{eight}",
+        "{seven}"
+      ],
+      "reponse": 0,
+      "explication": "9, c'est {nine} en anglais."
+    },
+    {
+      "id": "en29",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Comment dit-on « 10 » en anglais ?",
+      "choix": [
+        "{ten}",
+        "{eight}",
+        "{nine}"
+      ],
+      "reponse": 0,
+      "explication": "10, c'est {ten} en anglais."
+    },
+    {
+      "id": "en30",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Combien y a-t-il de pommes ? Réponds en anglais.",
+      "image": "🍎🍎🍎",
+      "choix": [
+        "{five}",
+        "{two}",
+        "{three}"
+      ],
+      "reponse": 2,
+      "explication": "Il y a 3 pommes : {three}."
+    },
+    {
+      "id": "en31",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Combien y a-t-il de pommes ? Réponds en anglais.",
+      "image": "🍎🍎🍎🍎🍎",
+      "choix": [
+        "{six}",
+        "{five}",
+        "{seven}"
+      ],
+      "reponse": 1,
+      "explication": "Il y a 5 pommes : {five}."
+    },
+    {
+      "id": "en32",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Combien y a-t-il de pommes ? Réponds en anglais.",
+      "image": "🍎🍎🍎🍎🍎🍎",
+      "choix": [
+        "{four}",
+        "{six}",
+        "{seven}"
+      ],
+      "reponse": 1,
+      "explication": "Il y a 6 pommes : {six}."
+    },
+    {
+      "id": "en33",
+      "type": "qcm",
+      "groupe": "nombres",
+      "question": "Combien y a-t-il de pommes ? Réponds en anglais.",
+      "image": "🍎🍎🍎🍎🍎🍎🍎🍎",
+      "choix": [
+        "{ten}",
+        "{eight}",
+        "{six}"
+      ],
+      "reponse": 1,
+      "explication": "Il y a 8 pommes : {eight}."
+    },
+    {
+      "id": "en34",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Comment dit-on « bonjour » en anglais ?",
+      "choix": [
+        "{sorry}",
+        "{hello}",
+        "{no}"
+      ],
+      "reponse": 1,
+      "explication": "« Bonjour » se dit {hello}."
+    },
+    {
+      "id": "en35",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Comment dit-on « au revoir » en anglais ?",
+      "choix": [
+        "{yes}",
+        "{goodbye}",
+        "{please}"
+      ],
+      "reponse": 1,
+      "explication": "« Au revoir » se dit {goodbye}."
+    },
+    {
+      "id": "en36",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Comment dit-on « merci » en anglais ?",
+      "choix": [
+        "{thank you}",
+        "{please}",
+        "{no}"
+      ],
+      "reponse": 0,
+      "explication": "« Merci » se dit {thank you}."
+    },
+    {
+      "id": "en37",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Comment dit-on « s'il te plaît » en anglais ?",
+      "choix": [
+        "{sorry}",
+        "{hello}",
+        "{please}"
+      ],
+      "reponse": 2,
+      "explication": "« S'il te plaît » se dit {please}."
+    },
+    {
+      "id": "en38",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Comment dit-on « oui » en anglais ?",
+      "choix": [
+        "{yes}",
+        "{please}",
+        "{thank you}"
+      ],
+      "reponse": 0,
+      "explication": "« Oui » se dit {yes}."
+    },
+    {
+      "id": "en39",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Comment dit-on « non » en anglais ?",
+      "choix": [
+        "{no}",
+        "{please}",
+        "{hello}"
+      ],
+      "reponse": 0,
+      "explication": "« Non » se dit {no}."
+    },
+    {
+      "id": "en40",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Comment dit-on « pardon » en anglais ?",
+      "choix": [
+        "{sorry}",
+        "{goodbye}",
+        "{thank you}"
+      ],
+      "reponse": 0,
+      "explication": "« Pardon » se dit {sorry}."
+    },
+    {
+      "id": "en41",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Comment dit-on « bonne nuit » en anglais ?",
+      "choix": [
+        "{yes}",
+        "{hello}",
+        "{good night}"
+      ],
+      "reponse": 2,
+      "explication": "« Bonne nuit » se dit {good night}."
+    },
+    {
+      "id": "en42",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Que veut dire {hello} ?",
+      "choix": [
+        "s'il te plaît",
+        "bonjour",
+        "non"
+      ],
+      "reponse": 1,
+      "explication": "{Hello} veut dire « bonjour »."
+    },
+    {
+      "id": "en43",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Que veut dire {goodbye} ?",
+      "choix": [
+        "au revoir",
+        "s'il te plaît",
+        "bonjour"
+      ],
+      "reponse": 0,
+      "explication": "{Goodbye} veut dire « au revoir »."
+    },
+    {
+      "id": "en44",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Que veut dire {thank you} ?",
+      "choix": [
+        "merci",
+        "au revoir",
+        "bonne nuit"
+      ],
+      "reponse": 0,
+      "explication": "{Thank you} veut dire « merci »."
+    },
+    {
+      "id": "en45",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Que veut dire {please} ?",
+      "choix": [
+        "merci",
+        "au revoir",
+        "s'il te plaît"
+      ],
+      "reponse": 2,
+      "explication": "{Please} veut dire « s'il te plaît »."
+    },
+    {
+      "id": "en46",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Que veut dire {yes} ?",
+      "choix": [
+        "oui",
+        "merci",
+        "au revoir"
+      ],
+      "reponse": 0,
+      "explication": "{Yes} veut dire « oui »."
+    },
+    {
+      "id": "en47",
+      "type": "qcm",
+      "groupe": "mots",
+      "question": "Que veut dire {no} ?",
+      "choix": [
+        "oui",
+        "au revoir",
+        "non"
+      ],
+      "reponse": 2,
+      "explication": "{No} veut dire « non »."
+    },
+    {
+      "id": "en48",
+      "type": "trou",
+      "groupe": "mots",
+      "phrase": "Pour dire merci, on dit {___ you}.",
+      "choix": [
+        "{thank}",
+        "{please}",
+        "{hello}"
+      ],
+      "reponse": 0
+    },
+    {
+      "id": "en49",
+      "type": "trou",
+      "groupe": "mots",
+      "phrase": "Le soir, avant de dormir, on dit {good ___}.",
+      "choix": [
+        "{night}",
+        "{bye}",
+        "{yes}"
+      ],
+      "reponse": 0
+    },
+    {
+      "id": "en50",
+      "type": "trou",
+      "groupe": "mots",
+      "phrase": "Pour dire au revoir, on dit ___.",
+      "choix": [
+        "{goodbye}",
+        "{hello}",
+        "{please}"
+      ],
+      "reponse": 0
+    },
+    {
+      "id": "en51",
+      "type": "vrai_faux",
+      "question": "{Hello} veut dire bonjour.",
+      "reponse": true,
+      "explication": "Oui, {hello} veut dire bonjour."
+    },
+    {
+      "id": "en52",
+      "type": "vrai_faux",
+      "question": "{Yes} veut dire non.",
+      "reponse": false,
+      "explication": "Non : {yes} veut dire oui. Pour dire non, on dit {no}."
+    },
+    {
+      "id": "en53",
+      "type": "vrai_faux",
+      "question": "{Green}, c'est vert.",
+      "reponse": true,
+      "explication": "Oui, {green}, c'est vert."
+    },
+    {
+      "id": "en54",
+      "type": "vrai_faux",
+      "question": "{Three}, c'est 5.",
+      "reponse": false,
+      "explication": "Non : {three}, c'est 3. Pour 5, on dit {five}."
+    },
+    {
+      "id": "en55",
+      "type": "vrai_faux",
+      "question": "{Black}, c'est blanc.",
+      "reponse": false,
+      "explication": "Non : {black}, c'est noir. Pour blanc, on dit {white}."
+    },
+    {
+      "id": "en56",
+      "type": "tri",
+      "consigne": "Range chaque mot dans la bonne maison.",
+      "cases": [
+        "couleurs",
+        "nombres",
+        "mots"
+      ],
+      "elements": [
+        {
+          "label": "{red}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{blue}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{yellow}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{two}",
+          "case": "nombres"
+        },
+        {
+          "label": "{six}",
+          "case": "nombres"
+        },
+        {
+          "label": "{ten}",
+          "case": "nombres"
+        },
+        {
+          "label": "{hello}",
+          "case": "mots"
+        },
+        {
+          "label": "{please}",
+          "case": "mots"
+        },
+        {
+          "label": "{yes}",
+          "case": "mots"
+        }
+      ]
+    },
+    {
+      "id": "en57",
+      "type": "tri",
+      "consigne": "Range chaque mot dans la bonne maison.",
+      "cases": [
+        "couleurs",
+        "nombres",
+        "mots"
+      ],
+      "elements": [
+        {
+          "label": "{orange}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{pink}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{purple}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{four}",
+          "case": "nombres"
+        },
+        {
+          "label": "{eight}",
+          "case": "nombres"
+        },
+        {
+          "label": "{nine}",
+          "case": "nombres"
+        },
+        {
+          "label": "{goodbye}",
+          "case": "mots"
+        },
+        {
+          "label": "{sorry}",
+          "case": "mots"
+        },
+        {
+          "label": "{thank you}",
+          "case": "mots"
+        }
+      ]
+    },
+    {
+      "id": "en58",
+      "type": "tri",
+      "consigne": "Range chaque mot dans la bonne maison.",
+      "cases": [
+        "couleurs",
+        "nombres",
+        "mots"
+      ],
+      "elements": [
+        {
+          "label": "{green}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{black}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{white}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{one}",
+          "case": "nombres"
+        },
+        {
+          "label": "{three}",
+          "case": "nombres"
+        },
+        {
+          "label": "{seven}",
+          "case": "nombres"
+        },
+        {
+          "label": "{no}",
+          "case": "mots"
+        },
+        {
+          "label": "{good night}",
+          "case": "mots"
+        },
+        {
+          "label": "{please}",
+          "case": "mots"
+        }
+      ]
+    },
+    {
+      "id": "en59",
+      "type": "tri",
+      "consigne": "Range chaque mot dans la bonne maison.",
+      "cases": [
+        "couleurs",
+        "nombres",
+        "mots"
+      ],
+      "elements": [
+        {
+          "label": "{brown}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{red}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{yellow}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{five}",
+          "case": "nombres"
+        },
+        {
+          "label": "{two}",
+          "case": "nombres"
+        },
+        {
+          "label": "{ten}",
+          "case": "nombres"
+        },
+        {
+          "label": "{hello}",
+          "case": "mots"
+        },
+        {
+          "label": "{yes}",
+          "case": "mots"
+        },
+        {
+          "label": "{sorry}",
+          "case": "mots"
+        }
+      ]
+    },
+    {
+      "id": "en60",
+      "type": "memory",
+      "groupe": "couleurs",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "{red}",
+          "🔴"
+        ],
+        [
+          "{blue}",
+          "🔵"
+        ],
+        [
+          "{yellow}",
+          "🟡"
+        ],
+        [
+          "{green}",
+          "🟢"
+        ]
+      ]
+    },
+    {
+      "id": "en61",
+      "type": "memory",
+      "groupe": "couleurs",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "{black}",
+          "⚫"
+        ],
+        [
+          "{white}",
+          "⚪"
+        ],
+        [
+          "{orange}",
+          "🟠"
+        ],
+        [
+          "{purple}",
+          "🟣"
+        ],
+        [
+          "{brown}",
+          "🟤"
+        ]
+      ]
+    },
+    {
+      "id": "en62",
+      "type": "memory",
+      "groupe": "nombres",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "{one}",
+          "1"
+        ],
+        [
+          "{three}",
+          "3"
+        ],
+        [
+          "{five}",
+          "5"
+        ],
+        [
+          "{seven}",
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "en63",
+      "type": "memory",
+      "groupe": "nombres",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "{two}",
+          "2"
+        ],
+        [
+          "{four}",
+          "4"
+        ],
+        [
+          "{six}",
+          "6"
+        ],
+        [
+          "{eight}",
+          "8"
+        ],
+        [
+          "{ten}",
+          "10"
+        ]
+      ]
+    },
+    {
+      "id": "en64",
+      "type": "memory",
+      "groupe": "mots",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "{hello}",
+          "bonjour"
+        ],
+        [
+          "{thank you}",
+          "merci"
+        ],
+        [
+          "{yes}",
+          "oui"
+        ],
+        [
+          "{no}",
+          "non"
+        ]
+      ]
+    },
+    {
+      "id": "en65",
+      "type": "memory",
+      "groupe": "mots",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "{goodbye}",
+          "au revoir"
+        ],
+        [
+          "{please}",
+          "s'il te plaît"
+        ],
+        [
+          "{sorry}",
+          "pardon"
+        ],
+        [
+          "{good night}",
+          "bonne nuit"
+        ]
+      ]
+    },
+    {
+      "id": "en66",
+      "type": "ecoute",
+      "groupe": "couleurs",
+      "dire": "{red}",
+      "choix": [
+        "⚫",
+        "🔴",
+        "🟢"
+      ],
+      "reponse": 1,
+      "explication": "{Red}, c'est 🔴."
+    },
+    {
+      "id": "en67",
+      "type": "ecoute",
+      "groupe": "couleurs",
+      "dire": "{blue}",
+      "choix": [
+        "🟤",
+        "🔴",
+        "🔵"
+      ],
+      "reponse": 2,
+      "explication": "{Blue}, c'est 🔵."
+    },
+    {
+      "id": "en68",
+      "type": "ecoute",
+      "groupe": "couleurs",
+      "dire": "{green}",
+      "choix": [
+        "🟡",
+        "🔵",
+        "🟢"
+      ],
+      "reponse": 2,
+      "explication": "{Green}, c'est 🟢."
+    },
+    {
+      "id": "en69",
+      "type": "ecoute",
+      "groupe": "couleurs",
+      "dire": "{yellow}",
+      "choix": [
+        "🟡",
+        "🔴",
+        "🟣"
+      ],
+      "reponse": 0,
+      "explication": "{Yellow}, c'est 🟡."
+    },
+    {
+      "id": "en70",
+      "type": "ecoute",
+      "groupe": "couleurs",
+      "dire": "{orange}",
+      "choix": [
+        "🔴",
+        "🟠",
+        "🟤"
+      ],
+      "reponse": 1,
+      "explication": "{Orange}, c'est 🟠."
+    },
+    {
+      "id": "en71",
+      "type": "ecoute",
+      "groupe": "couleurs",
+      "dire": "{purple}",
+      "choix": [
+        "🟣",
+        "⚪",
+        "🔴"
+      ],
+      "reponse": 0,
+      "explication": "{Purple}, c'est 🟣."
+    },
+    {
+      "id": "en72",
+      "type": "ecoute",
+      "groupe": "couleurs",
+      "dire": "{black}",
+      "choix": [
+        "🔵",
+        "⚫",
+        "🟠"
+      ],
+      "reponse": 1,
+      "explication": "{Black}, c'est ⚫."
+    },
+    {
+      "id": "en73",
+      "type": "ecoute",
+      "groupe": "couleurs",
+      "dire": "{white}",
+      "choix": [
+        "⚫",
+        "🔴",
+        "⚪"
+      ],
+      "reponse": 2,
+      "explication": "{White}, c'est ⚪."
+    },
+    {
+      "id": "en74",
+      "type": "ecoute",
+      "groupe": "couleurs",
+      "dire": "{brown}",
+      "choix": [
+        "⚪",
+        "🔵",
+        "🟤"
+      ],
+      "reponse": 2,
+      "explication": "{Brown}, c'est 🟤."
+    },
+    {
+      "id": "en75",
+      "type": "ecoute",
+      "groupe": "nombres",
+      "dire": "{two}",
+      "choix": [
+        "2",
+        "1",
+        "8"
+      ],
+      "reponse": 0,
+      "explication": "{Two}, c'est 2."
+    },
+    {
+      "id": "en76",
+      "type": "ecoute",
+      "groupe": "nombres",
+      "dire": "{four}",
+      "choix": [
+        "1",
+        "5",
+        "4"
+      ],
+      "reponse": 2,
+      "explication": "{Four}, c'est 4."
+    },
+    {
+      "id": "en77",
+      "type": "ecoute",
+      "groupe": "nombres",
+      "dire": "{six}",
+      "choix": [
+        "3",
+        "6",
+        "5"
+      ],
+      "reponse": 1,
+      "explication": "{Six}, c'est 6."
+    },
+    {
+      "id": "en78",
+      "type": "ecoute",
+      "groupe": "nombres",
+      "dire": "{seven}",
+      "choix": [
+        "2",
+        "3",
+        "7"
+      ],
+      "reponse": 2,
+      "explication": "{Seven}, c'est 7."
+    },
+    {
+      "id": "en79",
+      "type": "ecoute",
+      "groupe": "nombres",
+      "dire": "{nine}",
+      "choix": [
+        "9",
+        "5",
+        "3"
+      ],
+      "reponse": 0,
+      "explication": "{Nine}, c'est 9."
+    },
+    {
+      "id": "en80",
+      "type": "ecoute",
+      "groupe": "nombres",
+      "dire": "{ten}",
+      "choix": [
+        "10",
+        "4",
+        "6"
+      ],
+      "reponse": 0,
+      "explication": "{Ten}, c'est 10."
+    },
+    {
+      "id": "en81",
+      "type": "ecoute",
+      "groupe": "mots",
+      "dire": "{hello}",
+      "choix": [
+        "bonjour",
+        "non",
+        "pardon"
+      ],
+      "reponse": 0,
+      "explication": "{Hello} veut dire « bonjour »."
+    },
+    {
+      "id": "en82",
+      "type": "ecoute",
+      "groupe": "mots",
+      "dire": "{goodbye}",
+      "choix": [
+        "bonjour",
+        "non",
+        "au revoir"
+      ],
+      "reponse": 2,
+      "explication": "{Goodbye} veut dire « au revoir »."
+    },
+    {
+      "id": "en83",
+      "type": "ecoute",
+      "groupe": "mots",
+      "dire": "{thank you}",
+      "choix": [
+        "oui",
+        "au revoir",
+        "merci"
+      ],
+      "reponse": 2,
+      "explication": "{Thank you} veut dire « merci »."
+    },
+    {
+      "id": "en84",
+      "type": "ecoute",
+      "groupe": "mots",
+      "dire": "{please}",
+      "choix": [
+        "non",
+        "s'il te plaît",
+        "oui"
+      ],
+      "reponse": 1,
+      "explication": "{Please} veut dire « s'il te plaît »."
+    },
+    {
+      "id": "en85",
+      "type": "ecoute",
+      "groupe": "mots",
+      "dire": "{yes}",
+      "choix": [
+        "s'il te plaît",
+        "oui",
+        "non"
+      ],
+      "reponse": 1,
+      "explication": "{Yes} veut dire « oui »."
+    },
+    {
+      "id": "en86",
+      "type": "ecoute",
+      "groupe": "mots",
+      "dire": "{no}",
+      "choix": [
+        "non",
+        "merci",
+        "bonne nuit"
+      ],
+      "reponse": 0,
+      "explication": "{No} veut dire « non »."
+    },
+    {
+      "id": "en87",
+      "type": "ecoute",
+      "groupe": "mots",
+      "dire": "{sorry}",
+      "choix": [
+        "au revoir",
+        "bonne nuit",
+        "pardon"
+      ],
+      "reponse": 2,
+      "explication": "{Sorry} veut dire « pardon »."
+    },
+    {
+      "id": "en88",
+      "type": "ecoute",
+      "groupe": "mots",
+      "dire": "{good night}",
+      "choix": [
+        "bonne nuit",
+        "pardon",
+        "au revoir"
+      ],
+      "reponse": 0,
+      "explication": "{Good night} veut dire « bonne nuit »."
+    },
+    {
+      "id": "en89",
+      "type": "ordre",
+      "groupe": "nombres",
+      "consigne": "Range dans l'ordre, du plus petit au plus grand.",
+      "elements": [
+        "{one}",
+        "{two}",
+        "{three}",
+        "{four}"
+      ]
+    },
+    {
+      "id": "en90",
+      "type": "ordre",
+      "groupe": "nombres",
+      "consigne": "Range dans l'ordre, du plus petit au plus grand.",
+      "elements": [
+        "{four}",
+        "{five}",
+        "{six}",
+        "{seven}"
+      ]
+    },
+    {
+      "id": "en91",
+      "type": "ordre",
+      "groupe": "nombres",
+      "consigne": "Range dans l'ordre, du plus petit au plus grand.",
+      "elements": [
+        "{six}",
+        "{seven}",
+        "{eight}",
+        "{nine}",
+        "{ten}"
+      ]
+    },
+    {
+      "id": "en92",
+      "type": "ordre",
+      "groupe": "nombres",
+      "consigne": "Range dans l'ordre, du plus petit au plus grand.",
+      "elements": [
+        "{one}",
+        "{three}",
+        "{five}",
+        "{seven}",
+        "{nine}"
+      ]
+    },
+    {
+      "id": "en93",
+      "type": "relier",
+      "groupe": "couleurs",
+      "consigne": "Relie chaque mot à sa couleur.",
+      "paires": [
+        [
+          "{pink}",
+          "rose"
+        ],
+        [
+          "{green}",
+          "vert"
+        ],
+        [
+          "{black}",
+          "noir"
+        ],
+        [
+          "{yellow}",
+          "jaune"
+        ]
+      ]
+    },
+    {
+      "id": "en94",
+      "type": "relier",
+      "groupe": "nombres",
+      "consigne": "Relie chaque mot à son nombre.",
+      "paires": [
+        [
+          "{three}",
+          "3"
+        ],
+        [
+          "{eight}",
+          "8"
+        ],
+        [
+          "{one}",
+          "1"
+        ],
+        [
+          "{ten}",
+          "10"
+        ]
+      ]
+    },
+    {
+      "id": "en95",
+      "type": "relier",
+      "groupe": "mots",
+      "consigne": "Relie chaque mot anglais au mot français.",
+      "paires": [
+        [
+          "{hello}",
+          "bonjour"
+        ],
+        [
+          "{please}",
+          "s'il te plaît"
+        ],
+        [
+          "{sorry}",
+          "pardon"
+        ],
+        [
+          "{no}",
+          "non"
+        ]
+      ]
+    },
+    {
+      "id": "en96",
+      "type": "relier",
+      "groupe": "mots",
+      "consigne": "Relie chaque mot anglais au mot français.",
+      "paires": [
+        [
+          "{goodbye}",
+          "au revoir"
+        ],
+        [
+          "{thank you}",
+          "merci"
+        ],
+        [
+          "{yes}",
+          "oui"
+        ],
+        [
+          "{good night}",
+          "bonne nuit"
+        ]
+      ]
+    }
+  ],
+  "recompenses": {
+    "bonbons_par_bonne_reponse": 1,
+    "bonbons_bonus_partie_parfaite": 3,
+    "stickers_bonus_partie_parfaite": 1,
+    "questions_par_partie": 10
+  }
+}

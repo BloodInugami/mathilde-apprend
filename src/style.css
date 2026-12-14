@@ -121,6 +121,11 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .pastilles .courante { border-color: var(--encre); }
 .pastilles .reussie { background: var(--menthe); border-color: var(--menthe); }
 .pastilles .a-revoir { background: var(--soleil); border-color: var(--soleil-bas); }
+.pastilles.serrees { gap: 1px; }
+.pastilles.serrees i { border-width: 0; border-radius: 2px; }
+.pastilles.serrees .courante { background: var(--encre); }
+.etranger { font-weight: 700; color: #a3327a; }
+.image { font-size: 2rem; line-height: 1.3; text-align: center; text-wrap: balance; }
 .scene { flex: 1; display: flex; flex-direction: column; }
 .question { display: flex; flex-direction: column; gap: 20px; padding-bottom: 16px; }
 .enonce { display: flex; align-items: center; gap: 12px; justify-content: space-between; }

@@ -99,6 +99,10 @@ S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne ver
 - **`fiche`** : `lieu`, `livre` et `fete` sont montrés en premier, avec le `symbole`. Les autres rubriques vont sous « Encore plus ».
 - **`tri`** : 3 mots ou plus, montrés 3 à la fois. Un mot sans dessin s'affiche en texte.
 - **`explication`** (facultatif) s'affiche après la réponse.
+- **`image`** (facultatif) : une ligne d'emojis montrée en grand sous la question, jamais lue par la voix. Exemple : `"image": "🍎🍎 + 🍎"`.
+- **Mots étrangers** : écris-les entre accolades, par exemple `"{Red}, c'est rouge."`. Ils s'affichent sans les accolades, en gras et en couleur, et le 🔊 les dit avec la voix de la langue du sujet. Indique cette langue au début du fichier, à côté de `theme` : `"langue_etrangere": "en-GB"`. Les accolades peuvent contenir le trou : `"On dit {good ___}."`.
+- Un choix fait seulement d'emojis n'a pas de bouton 🔊 : la voix dirait « cercle rouge » et donnerait la réponse.
+- Un type de question que le jeu ne connaît pas est ignoré.
 - **Plusieurs sujets** : dès le deuxième fichier, l'accueil montre un bouton « Changer » pour choisir le thème. Les bonbons et l'album sont communs, les progrès sont séparés.
 
 ### Ajouter un sticker

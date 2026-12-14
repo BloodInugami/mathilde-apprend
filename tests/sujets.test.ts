@@ -1,17 +1,26 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { queDesEmojis } from '../src/texte.ts'
 import type { Question, Sticker, Sujet } from '../src/types.ts'
 
 // Vérifie chaque sujet avant la mise en ligne : une faute dans un JSON bloque le
 // déploiement avec un message clair, et l'ancienne version du site reste en place.
 
 const TYPES = ['qcm', 'symbole', 'trou', 'tri', 'vrai_faux']
+/** Types acceptés dans les JSON, mais que le jeu saute tant qu'il ne sait pas les afficher */
+const A_VENIR = ['memory', 'ecoute', 'ordre', 'relier']
+
+/** Tous les textes d'une question ou d'une fiche, où qu'ils soient */
+const textes = (v: unknown): string[] =>
+  typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(textes) : []
 
 function verifier(q: Question, groupes: string[]) {
   const ou = `question ${q.id}`
+  if (A_VENIR.includes(q.type)) return
   assert.ok(TYPES.includes(q.type), `${ou} : type inconnu « ${q.type} »`)
   if (q.groupe) assert.ok(groupes.includes(q.groupe), `${ou} : groupe inconnu « ${q.groupe} »`)
+  if (q.image !== undefined) assert.ok(q.image && queDesEmojis(q.image), `${ou} : « image » ne doit contenir que des emojis`)
   if (q.type === 'qcm' || q.type === 'symbole' || q.type === 'trou') {
     assert.ok(q.choix?.length >= 2, `${ou} : il faut au moins 2 choix`)
     assert.equal(new Set(q.choix).size, q.choix.length, `${ou} : deux choix identiques`)
@@ -34,6 +43,8 @@ for (const fichier of readdirSync('public/sujets').filter((f) => f.endsWith('.js
     assert.ok(sujet.theme, 'il manque « theme »')
     assert.ok(Array.isArray(sujet.groupes), 'il manque « groupes » (une liste, qui peut être vide)')
     for (const g of sujet.groupes) assert.ok(g.id && g.nom && g.couleur && g.fiche, `groupe incomplet : ${g.id}`)
+    for (const t of textes(sujet)) assert.match(t, /^([^{}]|\{[^{}]+\})*$/, `accolades mal fermées : « ${t} »`)
+    if (textes(sujet).some((t) => t.includes('{'))) assert.ok(sujet.langue_etrangere, 'il manque « langue_etrangere »')
     const ids = sujet.questions.map((q) => q.id)
     assert.equal(new Set(ids).size, ids.length, 'deux questions ont le même id')
     for (const q of sujet.questions) verifier(q, sujet.groupes.map((g) => g.id))

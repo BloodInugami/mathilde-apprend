@@ -3,7 +3,7 @@ import { icone } from '../icones.ts'
 import { mascotteAccueil } from '../mascotte.ts'
 import { decor } from '../decor.ts'
 import { aller, rentrer } from '../navigation.ts'
-import { partieEnCours, sujetChoisi } from '../stockage.ts'
+import { partieEnCours, reponsesDu, sujetChoisi } from '../stockage.ts'
 import type { Sujet } from '../types.ts'
 import { ecranAlbum } from './album.ts'
 import { cadeauxPrets, ecranCadeaux } from './cadeaux.ts'
@@ -15,7 +15,9 @@ import { ecranThemes } from './themes.ts'
 const emojiDe = (s: Sujet) => s.emoji ?? '📚'
 
 export function ecranAccueil(sujets: Sujet[]) {
-  const actuel = sujets.find((s) => s.id === sujetChoisi()) ?? sujets[0]
+  // Sans choix enregistré, on reste sur le sujet déjà joué : un nouveau sujet ne doit pas prendre sa place.
+  const actuel =
+    sujets.find((s) => s.id === sujetChoisi()) ?? sujets.find((s) => reponsesDu(s.id).length > 0) ?? sujets[0]
   const cadeaux = cadeauxPrets()
   return h(
     'div.accueil',

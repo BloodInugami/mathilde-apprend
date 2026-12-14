@@ -1,8 +1,9 @@
 import { dessin } from '../dessins.ts'
-import { animer, h, majuscule } from '../dom.ts'
+import { animer, h, riche } from '../dom.ts'
 import { boutonLire } from '../parole.ts'
 import { melanger } from '../partie.ts'
 import { sons } from '../sons.ts'
+import { majuscule } from '../texte.ts'
 import type { ElementTri, QuestionTri } from '../types.ts'
 import { enonce, type TypeQuestion } from './commun.ts'
 
@@ -56,7 +57,7 @@ export const tri: TypeQuestion<QuestionTri> = {
         return
       }
       sons.range()
-      cible.rangees.append(dessin(element.label) ?? h('span', {}, element.label))
+      cible.rangees.append(dessin(element.label) ?? h('span', {}, ...riche(element.label)))
       choisi = undefined
       const suivant = attente.shift()
       // La place vide reste là, pour que les autres images ne bougent pas.
@@ -111,7 +112,7 @@ export const tri: TypeQuestion<QuestionTri> = {
           onpointercancel: lacher,
         },
         image,
-        element.label,
+        h('span', {}, ...riche(element.label)),
       )
       function lacher() {
         depart = undefined

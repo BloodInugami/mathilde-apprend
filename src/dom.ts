@@ -1,3 +1,6 @@
+import { langueEtrangere } from './langue.ts'
+import { morceaux } from './texte.ts'
+
 type Enfant = Node | string | false | null | undefined
 type Attributs = Record<string, unknown>
 
@@ -26,6 +29,11 @@ export function animer(el: HTMLElement, classe: string) {
   el.classList.add(classe)
 }
 
-export function majuscule(texte: string) {
-  return texte.charAt(0).toUpperCase() + texte.slice(1)
+/** Texte d'un sujet : les mots entre accolades sont en couleur, et `trou` prend la place de ___. */
+export function riche(texte: string, trou?: Node): Node[] {
+  return morceaux(texte).map((m) => {
+    const [avant, apres] = m.texte.split(/_{2,}/)
+    const contenu = trou && apres !== undefined ? [avant, trou, apres] : [m.texte]
+    return m.etranger ? h('b.etranger', { lang: langueEtrangere() }, ...contenu) : h('span', {}, ...contenu)
+  })
 }

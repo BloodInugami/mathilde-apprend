@@ -625,6 +625,142 @@
         }
       ],
       "explication": "Adonaï pour les juifs, Jésus pour les chrétiens, Allah et Mohamed pour les musulmans."
+    },
+    {
+      "id": "q37",
+      "type": "memory",
+      "consigne": "Retrouve le livre de chaque lieu.",
+      "paires": [
+        [
+          "synagogue",
+          "Torah"
+        ],
+        [
+          "église",
+          "Bible"
+        ],
+        [
+          "mosquée",
+          "Coran"
+        ]
+      ]
+    },
+    {
+      "id": "q38",
+      "type": "memory",
+      "consigne": "Retrouve le symbole de chaque lieu.",
+      "paires": [
+        [
+          "synagogue",
+          "menorah"
+        ],
+        [
+          "église",
+          "croix"
+        ],
+        [
+          "mosquée",
+          "croissant"
+        ]
+      ]
+    },
+    {
+      "id": "q39",
+      "type": "relier",
+      "groupe": "juifs",
+      "consigne": "Relie ce qui va avec les juifs.",
+      "paires": [
+        [
+          "lieu",
+          "synagogue"
+        ],
+        [
+          "livre",
+          "Torah"
+        ],
+        [
+          "symbole",
+          "menorah"
+        ]
+      ]
+    },
+    {
+      "id": "q40",
+      "type": "relier",
+      "groupe": "chretiens",
+      "consigne": "Relie ce qui va avec les chrétiens.",
+      "paires": [
+        [
+          "lieu",
+          "église"
+        ],
+        [
+          "livre",
+          "Bible"
+        ],
+        [
+          "symbole",
+          "croix"
+        ]
+      ]
+    },
+    {
+      "id": "q41",
+      "type": "relier",
+      "groupe": "musulmans",
+      "consigne": "Relie ce qui va avec les musulmans.",
+      "paires": [
+        [
+          "lieu",
+          "mosquée"
+        ],
+        [
+          "livre",
+          "Coran"
+        ],
+        [
+          "symbole",
+          "croissant et étoile"
+        ]
+      ]
+    },
+    {
+      "id": "q42",
+      "type": "relier",
+      "consigne": "Relie chaque groupe à son lieu.",
+      "paires": [
+        [
+          "les juifs",
+          "synagogue"
+        ],
+        [
+          "les chrétiens",
+          "église"
+        ],
+        [
+          "les musulmans",
+          "mosquée"
+        ]
+      ]
+    },
+    {
+      "id": "q43",
+      "type": "relier",
+      "consigne": "Relie chaque groupe à son livre.",
+      "paires": [
+        [
+          "les juifs",
+          "Torah"
+        ],
+        [
+          "les chrétiens",
+          "Bible"
+        ],
+        [
+          "les musulmans",
+          "Coran"
+        ]
+      ]
     }
   ],
   "recompenses": {
