@@ -7,9 +7,9 @@ import type { Paire, Question, Sticker, Sujet } from '../src/types.ts'
 // Vérifie chaque sujet avant la mise en ligne : une faute dans un JSON bloque le
 // déploiement avec un message clair, et l'ancienne version du site reste en place.
 
-const TYPES = ['qcm', 'symbole', 'trou', 'tri', 'vrai_faux', 'memory']
+const TYPES = ['qcm', 'symbole', 'trou', 'tri', 'vrai_faux', 'memory', 'ecoute']
 /** Types acceptés dans les JSON, mais que le jeu saute tant qu'il ne sait pas les afficher */
-const A_VENIR = ['ecoute', 'ordre', 'relier']
+const A_VENIR = ['ordre', 'relier']
 
 /** Tous les textes d'une question ou d'une fiche, où qu'ils soient */
 const textes = (v: unknown): string[] =>
@@ -27,7 +27,7 @@ function verifier(q: Question, groupes: string[]) {
   assert.ok(TYPES.includes(q.type), `${ou} : type inconnu « ${q.type} »`)
   if (q.groupe) assert.ok(groupes.includes(q.groupe), `${ou} : groupe inconnu « ${q.groupe} »`)
   if (q.image !== undefined) assert.ok(q.image && queDesEmojis(q.image), `${ou} : « image » ne doit contenir que des emojis`)
-  if (q.type === 'qcm' || q.type === 'symbole' || q.type === 'trou') {
+  if (q.type === 'qcm' || q.type === 'symbole' || q.type === 'trou' || q.type === 'ecoute') {
     assert.ok(q.choix?.length >= 2, `${ou} : il faut au moins 2 choix`)
     assert.equal(new Set(q.choix).size, q.choix.length, `${ou} : deux choix identiques`)
     assert.ok(q.choix[q.reponse] !== undefined, `${ou} : « reponse » doit être entre 0 et ${q.choix.length - 1}`)
@@ -40,7 +40,8 @@ function verifier(q: Question, groupes: string[]) {
   } else if (q.type === 'memory') {
     assert.ok(q.consigne, `${ou} : il manque « consigne »`)
     verifierPaires(q.paires, 3, 5, ou)
-  } else assert.ok(q.question, `${ou} : il manque « question »`)
+  } else if (q.type === 'ecoute') assert.match(q.dire ?? '', /\p{L}/u, `${ou} : « dire » est vide`)
+  else assert.ok(q.question, `${ou} : il manque « question »`)
   if (q.type === 'vrai_faux') assert.equal(typeof q.reponse, 'boolean', `${ou} : « reponse » doit être true ou false`)
 }
 

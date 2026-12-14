@@ -68,7 +68,16 @@ export interface QuestionMemory extends Base {
   paires: Paire[]
 }
 
-export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux | QuestionTri | QuestionMemory
+/** Un mot à écouter, puis à reconnaître parmi les choix */
+export interface QuestionEcoute extends Base {
+  type: 'ecoute'
+  /** Lu par la voix, jamais affiché avant la réponse */
+  dire: string
+  choix: string[]
+  reponse: number
+}
+
+export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux | QuestionTri | QuestionMemory | QuestionEcoute
 
 export interface Sticker {
   id: string

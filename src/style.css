@@ -205,6 +205,15 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 /* Petit bouton 🔊 */
 .case-carte .lire { width: 44px; height: 44px; border-radius: 14px; font-size: 1.15rem; }
 
+/* Écoute : le gros bouton bat doucement */
+.ecoute .enonce { justify-content: center; text-align: center; }
+.geant {
+  width: 148px; height: 148px; margin: 6px auto 10px; border-radius: 50%; font-size: 4rem; background: var(--lagune); color: #fff;
+  animation: bat 1.8s ease-in-out infinite;
+}
+.geant:active { background: #0a4c5c; }
+@keyframes bat { 50% { transform: scale(1.07); box-shadow: 0 0 0 14px #0e637726; } }
+
 /* Memory : deux colonnes, et des rangées qui se partagent la hauteur de l'écran */
 .memory { flex: 1; }
 .cartes-memory {

@@ -12,6 +12,8 @@ export interface Contexte {
 
 /** Ce qu'un type de question doit savoir faire. */
 export interface TypeQuestion<Q> {
+  /** Faux si ce téléphone ne peut pas poser la question : elle est alors sautée */
+  disponible?(): boolean
   afficher(question: Q, contexte: Contexte): HTMLElement
   /** Texte de la question, pour l'espace parent */
   texte(question: Q): string
@@ -32,6 +34,9 @@ export function textePaires(paires: readonly Paire[]) {
   return paires.map(([a, b]) => (aDesLettres(a + b) || queDesEmojis(b) ? `${a} : ${b}` : `${a} = ${b}`)).join(', ')
 }
 
+/** Un choix sans aucune lettre est un emoji ou un nombre : on l'affiche en grand. */
+export const enGrand = (texte: string) => (aDesLettres(texte) ? undefined : h('span.emoji', {}, texte))
+
 export interface Option {
   texte: string
   juste: boolean
@@ -39,7 +44,7 @@ export interface Option {
 }
 
 /** Une liste de gros boutons, chacun avec son 🔊 (sauf les emojis seuls). Le premier toucher compte. */
-export function listeDeChoix(options: Option[], repondre: (juste: boolean) => void, melange = true) {
+export function listeDeChoix(options: Option[], repondre: (juste: boolean) => void, { melange = true, lire = true } = {}) {
   const boutons: HTMLButtonElement[] = []
   const lignes = (melange ? melanger(options) : options).map((option) => {
     const bouton = h<HTMLButtonElement>(
@@ -62,7 +67,7 @@ export function listeDeChoix(options: Option[], repondre: (juste: boolean) => vo
       ...(option.contenu ? [option.contenu] : riche(option.texte)),
     )
     boutons.push(bouton)
-    return h('div.ligne', {}, bouton, !queDesEmojis(option.texte) && boutonLire(option.texte))
+    return h('div.ligne', {}, bouton, lire && !queDesEmojis(option.texte) && boutonLire(option.texte))
   })
   return h('div.liste-choix', {}, ...lignes)
 }

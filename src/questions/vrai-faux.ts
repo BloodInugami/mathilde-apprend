@@ -13,7 +13,7 @@ export const vrai_faux: TypeQuestion<QuestionVraiFaux> = {
         { texte: 'Faux', juste: !q.reponse, contenu: contenu('👎', 'Faux') },
       ],
       repondre,
-      false,
+      { melange: false },
     )
     liste.classList.add('duo')
     return h('div.question', {}, enonce(q.question), liste)

@@ -5,6 +5,8 @@ import { aLire, sansAccolades } from './texte.ts'
 
 const synthese = globalThis.speechSynthesis as SpeechSynthesis | undefined
 
+export const peutLire = () => Boolean(synthese)
+
 /** La voix de cette langue exacte (en-GB), sinon une autre de la même langue (en-*). */
 function voixPour(langue: string) {
   const cherche = langue.toLowerCase()
@@ -32,7 +34,7 @@ export function lire(texte: string) {
   }
 }
 
-/** Bouton 🔊. Ne lit que si on appuie dessus, jamais tout seul. */
+/** Bouton 🔊. Ne lit que si on appuie dessus. */
 export function boutonLire(texte: string) {
   return h(
     'button.lire',

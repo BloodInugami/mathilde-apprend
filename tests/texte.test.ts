@@ -43,3 +43,8 @@ test('un emoji seul est reconnu, pas un chiffre ni un mot', () => {
 test('un type de question inconnu est ignoré', () => {
   assert.equal(estJouable({ id: 'x', type: 'inconnu' } as unknown as Question), false)
 })
+
+test('sans synthèse vocale (ici, Node), les questions « ecoute » sont sautées', () => {
+  assert.equal(estJouable({ id: 'x', type: 'ecoute', dire: '{red}', choix: ['🔴', '🔵'], reponse: 0 }), false)
+  assert.equal(estJouable({ id: 'x', type: 'qcm', question: '?', choix: ['a', 'b'], reponse: 0 }), true)
+})
