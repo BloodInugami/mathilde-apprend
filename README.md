@@ -9,7 +9,7 @@ Jouer : https://bloodinugami.github.io/mathilde-apprend/
 Un sujet = un fichier JSON dans `public/sujets/`. Il n'y a pas de code à toucher.
 
 1. Crée un fichier, par exemple `public/sujets/animaux.json`. Garde un nom simple, sans espace ni accent, et ne le change plus ensuite : la progression y est liée.
-2. Pars de cet exemple, qui contient les 5 types de questions :
+2. Pars de cet exemple, avec les 5 types les plus simples (les 4 autres sont juste après) :
 
 ```json
 {
@@ -86,6 +86,32 @@ Un sujet = un fichier JSON dans `public/sujets/`. Il n'y a pas de code à touche
 }
 ```
 
+Les 4 autres types vont aussi dans `questions` :
+
+```json
+{ "id": "a06", "type": "memory", "groupe": "ferme", "consigne": "Retrouve les paires.", "paires": [["vache", "🐮"], ["poule", "🐔"], ["cochon", "🐷"]] }
+```
+
+`memory` : des cartes à retourner deux par deux. 3 à 5 paires. C'est juste si l'enfant ne se trompe pas plus de fois qu'il y a de paires.
+
+```json
+{ "id": "a07", "type": "ecoute", "groupe": "ferme", "dire": "{cow}", "choix": ["🐮", "🐔", "🐷"], "reponse": 0, "explication": "{Cow}, c'est la vache." }
+```
+
+`ecoute` : la voix dit `dire`, l'enfant touche la bonne réponse. C'est la seule lecture automatique du jeu, et le bouton muet la coupe. `dire` n'est jamais affiché avant la réponse. Sans synthèse vocale, ces questions sont sautées.
+
+```json
+{ "id": "a08", "type": "ordre", "groupe": "mer", "consigne": "Range du plus petit au plus grand.", "elements": ["crevette", "thon", "baleine"] }
+```
+
+`ordre` : des étiquettes à ranger. 3 à 5 éléments, écrits dans le bon ordre : le jeu les mélange. Garde des mots courts (5 ou 6 lettres quand il y a 5 éléments).
+
+```json
+{ "id": "a09", "type": "relier", "groupe": "ferme", "consigne": "Relie chaque petit à sa maman.", "paires": [["veau", "vache"], ["poussin", "poule"], ["agneau", "brebis"]] }
+```
+
+`relier` : deux colonnes à relier. 3 ou 4 paires. C'est juste avec 1 erreur au plus.
+
 3. Envoie-le sur GitHub (`git add`, `git commit`, `git push`). Le site se met à jour en une ou deux minutes. Sur le téléphone, ouvre le jeu avec du réseau pour recevoir la nouvelle version.
 
 S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne version du site reste en place. Le message dans l'onglet « Actions » du repo dit quelle question corriger. Pour vérifier avant d'envoyer : `npm test`.
@@ -105,6 +131,19 @@ S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne ver
 - Un type de question que le jeu ne connaît pas est ignoré.
 - **Plusieurs sujets** : dès le deuxième fichier, l'accueil montre un bouton « Changer » pour choisir le thème. Les bonbons et l'album sont communs, les progrès sont séparés.
 
+## L'aventure du dragon
+
+Chaque bonne réponse, dans n'importe quel sujet, fait avancer le dragon d'une case sur « Mon aventure ». Un chemin a 30 cases :
+
+- cases 10 et 20 : un coffre, avec 5 bonbons et 1 sticker ;
+- case 30 : le grand trésor, avec 10 bonbons et 2 stickers, puis un nouveau chemin s'ouvre.
+
+Les décors tournent : la jungle, le temple dans les arbres, la rivière aux nénuphars, puis on recommence au niveau suivant. Le dragon avance sur la carte quand l'enfant l'ouvre, et c'est là que les coffres s'ouvrent.
+
+Les règles (nombre de cases, contenu des coffres) sont dans `src/aventure.ts`, les dessins dans `src/carte.ts`.
+
+## Stickers et dessins
+
 ### Ajouter un sticker
 
 Les stickers sont dans `src/stickers.json`, communs à tous les sujets. L'enfant en gagne 1 par partie, plus `stickers_bonus_partie_parfaite` si tout est juste du premier coup. Le jeu propose deux catégories pas encore finies, et le sticker est une surprise.
@@ -116,7 +155,7 @@ Les stickers sont dans `src/stickers.json`, communs à tous les sujets. L'enfant
 
 ### Ajouter un dessin
 
-Les questions `symbole` et `tri` et les fiches cherchent leurs dessins dans `public/dessins/`. Le nom du fichier est le mot en minuscules, sans article ni accent : « l'église » utilise `eglise.svg`. Sans dessin, le texte (ou l'emoji) s'affiche à la place.
+Les questions `symbole`, `tri`, `memory` et `relier` et les fiches cherchent leurs dessins dans `public/dessins/`. Le nom du fichier est le mot en minuscules, sans article ni accent : « l'église » utilise `eglise.svg`. Sans dessin, le texte (ou l'emoji) s'affiche à la place.
 
 N'utilise que des dessins que tu as le droit de publier : le site est public.
 
