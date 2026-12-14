@@ -1,8 +1,8 @@
 import { h, riche } from '../dom.ts'
 import { boutonLire } from '../parole.ts'
 import { melanger } from '../partie.ts'
-import { queDesEmojis, sansAccolades } from '../texte.ts'
-import type { Question, Sujet } from '../types.ts'
+import { aDesLettres, queDesEmojis, sansAccolades } from '../texte.ts'
+import type { Paire, Question, Sujet } from '../types.ts'
 
 export interface Contexte {
   sujet: Sujet
@@ -19,10 +19,17 @@ export interface TypeQuestion<Q> {
   solution(question: Q, sujet: Sujet): string
   /** Texte affiché après la réponse quand la question n'a pas d'explication */
   rappel?(question: Q): string
+  /** Titre gentil quand la réponse n'est pas comptée juste mais que l'enfant est allé au bout */
+  toujoursFini?: string
 }
 
 export function enonce(texte: string) {
   return h('div.enonce', {}, h('h1', {}, ...riche(texte)), boutonLire(texte))
+}
+
+/** « {one} : 1, {two} : 2 », ou « 2 + 1 = 3 » pour des calculs */
+export function textePaires(paires: readonly Paire[]) {
+  return paires.map(([a, b]) => (aDesLettres(a + b) || queDesEmojis(b) ? `${a} : ${b}` : `${a} = ${b}`)).join(', ')
 }
 
 export interface Option {

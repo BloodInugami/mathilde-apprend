@@ -2,18 +2,24 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { queDesEmojis } from '../src/texte.ts'
-import type { Question, Sticker, Sujet } from '../src/types.ts'
+import type { Paire, Question, Sticker, Sujet } from '../src/types.ts'
 
 // Vérifie chaque sujet avant la mise en ligne : une faute dans un JSON bloque le
 // déploiement avec un message clair, et l'ancienne version du site reste en place.
 
-const TYPES = ['qcm', 'symbole', 'trou', 'tri', 'vrai_faux']
+const TYPES = ['qcm', 'symbole', 'trou', 'tri', 'vrai_faux', 'memory']
 /** Types acceptés dans les JSON, mais que le jeu saute tant qu'il ne sait pas les afficher */
-const A_VENIR = ['memory', 'ecoute', 'ordre', 'relier']
+const A_VENIR = ['ecoute', 'ordre', 'relier']
 
 /** Tous les textes d'une question ou d'une fiche, où qu'ils soient */
 const textes = (v: unknown): string[] =>
   typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(textes) : []
+
+function verifierPaires(paires: Paire[], min: number, max: number, ou: string) {
+  assert.ok(paires?.length >= min && paires.length <= max, `${ou} : il faut ${min} à ${max} paires`)
+  for (const p of paires) assert.ok(p.length === 2 && p[0] && p[1], `${ou} : une paire, c'est 2 textes`)
+  assert.equal(new Set(paires.flat()).size, paires.length * 2, `${ou} : deux fois le même texte dans les paires`)
+}
 
 function verifier(q: Question, groupes: string[]) {
   const ou = `question ${q.id}`
@@ -31,6 +37,9 @@ function verifier(q: Question, groupes: string[]) {
     assert.ok(q.consigne, `${ou} : il manque « consigne »`)
     for (const c of q.cases) assert.ok(groupes.includes(c), `${ou} : case inconnue « ${c} »`)
     for (const e of q.elements) assert.ok(q.cases.includes(e.case), `${ou} : « ${e.label} » n'a pas de case`)
+  } else if (q.type === 'memory') {
+    assert.ok(q.consigne, `${ou} : il manque « consigne »`)
+    verifierPaires(q.paires, 3, 5, ou)
   } else assert.ok(q.question, `${ou} : il manque « question »`)
   if (q.type === 'vrai_faux') assert.equal(typeof q.reponse, 'boolean', `${ou} : « reponse » doit être true ou false`)
 }

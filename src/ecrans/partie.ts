@@ -82,6 +82,8 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
             sons.juste()
             sons.bonbon()
             navigator.vibrate?.(30)
+          } else if (type.toujoursFini) {
+            sons.range()
           } else {
             sons.erreur()
           }
@@ -96,14 +98,15 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
   }
 
   function montrerRetour(question: Question, solution: string, juste: boolean, revient: boolean) {
-    const titre = juste ? BRAVOS[Math.floor(Math.random() * BRAVOS.length)] : 'Presque !'
+    const { toujoursFini } = typeDe(question)
+    const titre = juste ? BRAVOS[Math.floor(Math.random() * BRAVOS.length)] : (toujoursFini ?? 'Presque !')
     const texte = question.explication ?? typeDe(question).rappel?.(question) ?? majuscule(solution)
     const continuer = h('button.gros', { type: 'button', onclick: suivante }, 'Continuer')
     scene.append(
       h(
         `section.retour.${juste ? 'juste' : 'presque'}`,
         { 'aria-live': 'polite' },
-        h('div.tete-retour', {}, mascotte(juste ? 'bravo' : 'courage'), h('h2', {}, juste ? `${titre} 🍬` : titre)),
+        h('div.tete-retour', {}, mascotte(juste || toujoursFini ? 'bravo' : 'courage'), h('h2', {}, juste ? `${titre} 🍬` : titre)),
         h('div.enonce', {}, h('p', {}, ...riche(texte)), boutonLire(texte)),
         revient && h('p.petit', {}, 'On la refait tout à l’heure.'),
         continuer,

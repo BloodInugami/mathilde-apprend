@@ -58,7 +58,17 @@ export interface QuestionTri extends Base {
   elements: ElementTri[]
 }
 
-export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux | QuestionTri
+/** Deux choses qui vont ensemble */
+export type Paire = [string, string]
+
+/** Cartes à retourner, deux par deux */
+export interface QuestionMemory extends Base {
+  type: 'memory'
+  consigne: string
+  paires: Paire[]
+}
+
+export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux | QuestionTri | QuestionMemory
 
 export interface Sticker {
   id: string

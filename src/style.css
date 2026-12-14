@@ -202,6 +202,35 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .tuile.choisie { border-color: var(--encre); background: var(--lampe); }
 .tuile.glisse { position: relative; z-index: 4; scale: 1.1; }
 
+/* Petit bouton 🔊 */
+.case-carte .lire { width: 44px; height: 44px; border-radius: 14px; font-size: 1.15rem; }
+
+/* Memory : deux colonnes, et des rangées qui se partagent la hauteur de l'écran */
+.memory { flex: 1; }
+.cartes-memory {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(64px, 1fr); gap: 8px;
+  height: calc(100dvh - 232px); max-height: 520px;
+}
+.case-carte { position: relative; display: grid; }
+.case-carte .lire { position: absolute; right: 6px; bottom: 6px; }
+.carte {
+  border-radius: 18px; background: var(--lagune); color: #fff; border: 4px solid transparent; box-shadow: var(--ombre);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; padding: 2px 4px;
+  font-weight: 700; font-size: 1.25rem; line-height: 1.15;
+}
+.carte i { font-style: normal; font-size: 2rem; opacity: 0.55; }
+.carte.visible { background: var(--carte); color: var(--encre); }
+.carte.trouvee { background: var(--menthe-clair); border-color: var(--menthe); }
+.carte .dessin { flex: 0 1 72px; min-height: 0; width: 72px; }
+/* Le 🔊 prend la droite : le mot reste centré dans ce qui reste */
+.carte.visible:has(+ .lire) { padding-right: 52px; }
+/* Avec un dessin, il monte à côté du dessin, et le mot a toute la largeur */
+.carte.visible:has(.dessin) { padding-right: 4px; }
+.carte:has(.dessin) + .lire { bottom: auto; top: 6px; }
+.carte .grand { font-size: 2.2rem; }
+.carte.tourne { animation: tourne 0.25s; }
+@keyframes tourne { from { transform: perspective(500px) rotateY(90deg); } }
+
 /* Fin */
 .fin .mascotte { width: 116px; }
 .fin { align-items: center; justify-content: center; gap: 13px; text-align: center; }
