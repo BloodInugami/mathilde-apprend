@@ -3,6 +3,13 @@ export const CASES = 30
 /** Un coffre toutes les 10 cases */
 export const ENTRE_COFFRES = 10
 
+/** Nombre de bonnes réponses pour avancer d'une case */
+export const REPONSES_PAR_CASE = 5
+
+/** Cases gagnées pendant une partie, si `total` bonnes réponses ont été données en tout, dont `partie` dans celle-ci. */
+export const casesGagnees = (total: number, partie: number) =>
+  Math.floor(total / REPONSES_PAR_CASE) - Math.floor(Math.max(0, total - partie) / REPONSES_PAR_CASE)
+
 export const DECORS = ['jungle', 'temple', 'riviere'] as const
 export type NomDecor = (typeof DECORS)[number]
 
@@ -27,3 +34,9 @@ export function tresorDe(pas: number): Tresor | undefined {
 }
 
 export const avantCoffre = (pas: number) => ENTRE_COFFRES - (pas % ENTRE_COFFRES)
+
+/** Ce qu'il manque pour avancer, après `reste` bonnes réponses. */
+export function prochaineCase(reste: number) {
+  const n = REPONSES_PAR_CASE - reste
+  return `Plus que ${n} bonne${n > 1 ? 's' : ''} réponse${n > 1 ? 's' : ''} !`
+}

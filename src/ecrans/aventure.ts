@@ -1,4 +1,4 @@
-import { avantCoffre, caseDe, CASES, decorDe, niveauDe, tresorDe, type Tresor } from '../aventure.ts'
+import { avantCoffre, caseDe, CASES, decorDe, niveauDe, prochaineCase, tresorDe, type Tresor } from '../aventure.ts'
 import { HAUTEUR, LARGEUR, pointDe, svgCarte, svgCoffre, titreDe } from '../carte.ts'
 import { confettis, feuDArtifice } from '../confettis.ts'
 import { animer, h } from '../dom.ts'
@@ -27,10 +27,11 @@ export function voirAventure() {
   const ecran = h('div.aventure', {}, niveau, suite, boite)
 
   function annoncer() {
-    const { pas, vus } = aventure()
+    const { pas, vus, reste } = aventure()
     const n = avantCoffre(vus)
     const quoi = caseDe(vus) >= CASES - 10 ? 'le grand trésor' : 'le coffre'
-    suite.textContent = pas === 0 ? 'Une bonne réponse, une case !' : `Encore ${n} case${n > 1 ? 's' : ''} avant ${quoi}.`
+    // Pendant que le dragon marche, on compte les cases. Arrivé, on dit comment avancer encore.
+    suite.textContent = vus < pas ? `Encore ${n} case${n > 1 ? 's' : ''} avant ${quoi}.` : prochaineCase(reste)
     boite.setAttribute('aria-label', `Le dragon est sur la case ${caseDe(vus)} sur ${CASES}`)
   }
 

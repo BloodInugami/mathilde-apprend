@@ -1,6 +1,8 @@
+import { casesGagnees, prochaineCase, REPONSES_PAR_CASE } from '../aventure.ts'
 import { h } from '../dom.ts'
 import { mascotte } from '../mascotte.ts'
 import type { Partie } from '../partie.ts'
+import { aventure } from '../stockage.ts'
 import { voirAventure } from './aventure.ts'
 import { cadeauxPrets, choixStickers } from './cadeaux.ts'
 
@@ -13,12 +15,13 @@ interface Options {
 
 export function ecranFin({ partie, bonus, rejouer, rentrer }: Options) {
   const aChoisir = cadeauxPrets() > 0
-  const n = partie.reussies
+  const { pas, reste } = aventure()
+  const n = casesGagnees(pas * REPONSES_PAR_CASE + reste, partie.reussies)
   // Les boutons n'arrivent qu'une fois les stickers choisis.
   const boutons = h(
     'div.suite',
     { hidden: aChoisir },
-    n > 0 && h('p.avance', {}, `Le dragon a avancé de ${n} case${n > 1 ? 's' : ''} !`),
+    h('p.avance', {}, n > 0 ? `Le dragon a avancé de ${n} case${n > 1 ? 's' : ''} !` : prochaineCase(reste)),
     h('button.gros', { type: 'button', onclick: voirAventure }, 'Voir mon aventure'),
     h(
       'div.deux-boutons',

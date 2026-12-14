@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { avantCoffre, caseDe, CASES, decorDe, niveauDe, tresorDe } from '../src/aventure.ts'
+import { avantCoffre, caseDe, casesGagnees, CASES, decorDe, niveauDe, prochaineCase, tresorDe } from '../src/aventure.ts'
 import { Partie } from '../src/partie.ts'
 import {
-  aventure, changerModeTest, exporter, faireUnPas, gagnerCase, lireSauvegarde, reinitialiser, restaurer,
+  aventure, changerModeTest, exporter, faireUnPas, lireSauvegarde, rapprocherDragon, reinitialiser, restaurer,
 } from '../src/stockage.ts'
 import type { Question } from '../src/types.ts'
 
@@ -25,27 +25,40 @@ test('après 30 cases, un nouveau chemin s’ouvre, et les décors tournent en b
 
 test('la position est sauvegardée, restaurée, remise à zéro, et séparée en mode test', () => {
   reinitialiser()
-  for (let i = 0; i < 4; i++) gagnerCase()
+  for (let i = 0; i < 22; i++) rapprocherDragon()
   assert.equal(faireUnPas(), 1)
-  assert.deepEqual(aventure(), { pas: 4, vus: 1 })
+  assert.deepEqual(aventure(), { pas: 4, vus: 1, reste: 2 })
   const fichier = exporter()
   reinitialiser()
-  assert.deepEqual(aventure(), { pas: 0, vus: 0 })
+  assert.deepEqual(aventure(), { pas: 0, vus: 0, reste: 0 })
   restaurer(lireSauvegarde(fichier)!)
-  assert.deepEqual(aventure(), { pas: 4, vus: 1 })
+  assert.deepEqual(aventure(), { pas: 4, vus: 1, reste: 2 })
   changerModeTest(true)
-  assert.deepEqual(aventure(), { pas: 0, vus: 0 })
+  assert.deepEqual(aventure(), { pas: 0, vus: 0, reste: 0 })
 })
 
 test('une sauvegarde d’avant l’aventure marche encore, une position impossible est refusée', () => {
   const ancienne = { bonbons: 3, stickers: [], aChoisir: 0, sujets: {} }
   const fichier = (progression: unknown) => JSON.stringify({ jeu: 'mathilde-apprend', progression })
-  assert.deepEqual(lireSauvegarde(fichier(ancienne))!.aventure, { pas: 0, vus: 0 })
-  for (const aventure of [null, {}, { pas: 1, vus: 2 }, { pas: -1, vus: 0 }, { pas: 1.5, vus: 0 }])
+  assert.deepEqual(lireSauvegarde(fichier(ancienne))!.aventure, { pas: 0, vus: 0, reste: 0 })
+  for (const aventure of [null, {}, { pas: 1, vus: 2, reste: 0 }, { pas: -1, vus: 0, reste: 0 }, { pas: 1.5, vus: 0, reste: 0 }])
     assert.equal(lireSauvegarde(fichier({ ...ancienne, aventure })), null)
 })
 
-test('le dragon gagne une case par question réussie, même au deuxième essai', () => {
+test('le dragon avance d’une case toutes les 5 bonnes réponses, d’une partie à l’autre', () => {
+  assert.equal(casesGagnees(10, 10), 2)
+  assert.equal(casesGagnees(4, 4), 0)
+  assert.equal(casesGagnees(12, 8), 2)
+  assert.equal(prochaineCase(0), 'Plus que 5 bonnes réponses !')
+  assert.equal(prochaineCase(4), 'Plus que 1 bonne réponse !')
+  reinitialiser()
+  for (let i = 0; i < 4; i++) rapprocherDragon()
+  assert.deepEqual(aventure(), { pas: 0, vus: 0, reste: 4 })
+  rapprocherDragon()
+  assert.deepEqual(aventure(), { pas: 1, vus: 0, reste: 0 })
+})
+
+test('une question réussie compte une fois, même au deuxième essai', () => {
   const questions = ['a', 'b'].map((id): Question => ({ id, type: 'qcm', question: '?', choix: ['a', 'b'], reponse: 0 }))
   const p = new Partie(questions)
   p.repondre(false)

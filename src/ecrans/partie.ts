@@ -10,11 +10,11 @@ import { sons } from '../sons.ts'
 import {
   estModeTest,
   gagnerBonbons,
-  gagnerCase,
   noterEnCours,
   noterPartie,
   noterReponse,
   partieEnCours,
+  rapprocherDragon,
   reponsesDu,
 } from '../stockage.ts'
 import { majuscule } from '../texte.ts'
@@ -79,7 +79,7 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
           noterReponse(sujet.id, question.id, juste)
           if (juste) {
             gagnerBonbons(sujet.recompenses.bonbons_par_bonne_reponse)
-            gagnerCase()
+            rapprocherDragon()
             majBonbons(true)
             sons.juste()
             sons.bonbon()

@@ -1,3 +1,4 @@
+import { REPONSES_PAR_CASE } from './aventure.ts'
 import type { EtatPartie } from './partie.ts'
 import type { Reponse } from './types.ts'
 
@@ -9,11 +10,11 @@ export interface Progression {
   /** Stickers gagnés mais pas encore choisis */
   aChoisir: number
   sujets: Record<string, { parties: number; reponses: Reponse[] }>
-  /** Cases gagnées par le dragon, et cases déjà parcourues sur la carte */
-  aventure: { pas: number; vus: number }
+  /** Cases gagnées par le dragon, cases déjà parcourues sur la carte, et bonnes réponses vers la prochaine case */
+  aventure: { pas: number; vus: number; reste: number }
 }
 
-const vide = (): Progression => ({ bonbons: 0, stickers: [], aChoisir: 0, sujets: {}, aventure: { pas: 0, vus: 0 } })
+const vide = (): Progression => ({ bonbons: 0, stickers: [], aChoisir: 0, sujets: {}, aventure: { pas: 0, vus: 0, reste: 0 } })
 
 function charger<T extends object>(cle: string, defaut: T): T {
   try {
@@ -31,10 +32,19 @@ function ecrire(cle: string, valeur: unknown) {
   }
 }
 
+/** Ajoute les champs qui n'existaient pas encore quand cette progression a été enregistrée. */
+const completer = (p: Partial<Progression>): Progression => ({
+  ...vide(),
+  ...p,
+  aventure: { ...vide().aventure, ...p.aventure },
+})
+
+const chargerProgression = (cle: string) => completer(charger<Partial<Progression>>(cle, {}))
+
 // Le mode test a sa propre sauvegarde. Il n'est pas mémorisé : recharger la page
 // ramène toujours à la vraie progression.
 let modeTest = false
-let progression = charger('progression', vide())
+let progression = chargerProgression('progression')
 
 const cle = () => (modeTest ? 'progression-test' : 'progression')
 const sauver = () => ecrire(cle(), progression)
@@ -45,7 +55,7 @@ export function changerModeTest(actif: boolean) {
   modeTest = actif
   // Chaque entrée en mode test repart d'une partie neuve, avec toutes les questions du moment.
   if (actif) oublierEnCours()
-  progression = charger(cle(), vide())
+  progression = chargerProgression(cle())
 }
 
 export function reinitialiser() {
@@ -65,7 +75,7 @@ const estSuivi = (v: unknown) =>
   estObjet(v) && estCompte(v.parties) && Array.isArray(v.reponses) && v.reponses.every(estReponse)
 
 const estAventure = (v: unknown) =>
-  estObjet(v) && estCompte(v.pas) && estCompte(v.vus) && (v.vus as number) <= (v.pas as number)
+  estObjet(v) && estCompte(v.pas) && estCompte(v.vus) && (v.reste === undefined || estCompte(v.reste)) && (v.vus as number) <= (v.pas as number)
 
 /** Lit un fichier de sauvegarde. Rend null si ce n'en est pas un, ou s'il est abîmé. */
 export function lireSauvegarde(texte: string): Progression | null {
@@ -82,7 +92,7 @@ export function lireSauvegarde(texte: string): Progression | null {
       Object.values(p.sujets).every(estSuivi) &&
       // Les fichiers d'avant l'aventure n'ont pas ce champ : le dragon part du début.
       (p.aventure === undefined || estAventure(p.aventure))
-    return valide ? { ...vide(), ...p } : null
+    return valide ? completer(p) : null
   } catch {
     return null
   }
@@ -115,9 +125,14 @@ export function gagnerBonbons(nombre: number) {
 
 export const aventure = (): Readonly<Progression['aventure']> => progression.aventure
 
-/** Une bonne réponse, une case de plus. */
-export function gagnerCase() {
-  progression.aventure.pas++
+/** Une bonne réponse de plus. Le dragon gagne une case toutes les 5. */
+export function rapprocherDragon() {
+  const a = progression.aventure
+  a.reste++
+  if (a.reste >= REPONSES_PAR_CASE) {
+    a.reste = 0
+    a.pas++
+  }
   sauver()
 }
 
