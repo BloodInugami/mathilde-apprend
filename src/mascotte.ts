@@ -74,21 +74,19 @@ const main = (x: number, y: number) => `
 const dessiner = (viewBox: string, contenu: string) =>
   `<svg viewBox="${viewBox}" aria-hidden="true"><g stroke-linejoin="round" stroke-linecap="round">${contenu}</g></svg>`
 
-const CERVEAU = `
-  <g stroke-linejoin="round" stroke-linecap="round" stroke="#dd5f40">
-    <path d="M158 140c4 14 4 24 1 34 0 8 24 8 25 0-1-12 3-24 10-34z" fill="#ff9d80" stroke-width="5"/>
-    <path d="M188 142c0 24 24 32 48 26 22-6 30-22 24-36z" fill="#ff9d80" stroke-width="5"/>
-    <path d="M200 154c18 4 36 0 54-10M212 166c14 1 28-3 40-12" fill="none" stroke-width="4"/>
-    <path d="M40 122C10 120 2 88 20 72 12 48 36 28 58 34c10-24 46-30 64-16 20-18 58-16 70 2 26-10 54 6 56 28 28 2 44 30 30 52 12 22-8 46-34 42-18 10-54 8-68 4-26 12-66 8-78-4-20 8-50 0-58-20z" fill="#ff8a6b" stroke-width="5"/>
-    <path d="M58 34c10 6 10 16 2 22M90 22c-6 12 4 22 16 16M122 18c-4 12 4 24 18 18M162 12c-6 10 0 22 12 20M192 20c-8 8-4 22 10 20M248 48c-12-4-22 4-20 14M20 72c12-4 24 2 24 12M278 100c-12-6-24 0-24 10M40 122c2-10 12-14 22-10M98 142c0-10 10-16 20-10M176 146c0-10-10-16-22-10M244 142c2-10-8-16-18-12M76 136c-2-6 0-10 4-13M204 144c-4-6-4-10-1-15" fill="none" stroke-width="5"/>
-  </g>`
+// Le même tracé deux fois : un contour très épais, puis un plus fin, arrondissent les pointes.
+const FORME_ETOILE = 'M160 190L210 234L295 253L241 309L243 379L160 355L77 379L79 309L25 253L110 234z'
+const ETOILE = `
+  <path d="${FORME_ETOILE}" fill="#e59a12" stroke="#e59a12" stroke-width="34"/>
+  <path d="${FORME_ETOILE}" fill="#ffd042" stroke="#ffd042" stroke-width="24"/>
+  <path d="M148 208c-7 9-11 17-15 27" fill="none" stroke="#fff3bf" stroke-width="9"/>`
 
-/** Le grand bouton de l'accueil : la mascotte derrière son cerveau. */
+/** Le grand bouton de l'accueil : la mascotte derrière son étoile. */
 export const svgAccueil = () =>
   dessiner(
-    '0 0 320 372',
+    '0 0 320 408',
     `<g transform="translate(58 18)"><g transform="translate(0 -52)">${ailes}</g>${corps}<g class="tete">${tete('bonjour')}</g></g>
-    <g transform="translate(12 188)">${CERVEAU}</g>${main(50, 196)}${main(212, 188)}`,
+    <g transform="translate(0 8)">${ETOILE}</g>${main(40, 226)}${main(230, 226)}`,
   )
 
 export const svgTete = (humeur: Humeur) => dessiner('-4 -14 246 210', corps + tete(humeur))
