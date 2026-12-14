@@ -1,6 +1,6 @@
 {
-  "name": "Mathilde apprend",
-  "short_name": "Mathilde apprend",
+  "name": "Joue avec Tiflamme !",
+  "short_name": "Tiflamme",
   "description": "Un petit jeu pour réviser",
   "lang": "fr",
   "start_url": "./",

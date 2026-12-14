@@ -76,7 +76,7 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 }
 .lire:active { background: #b3d7e0; }
 
-/* La dame crocodile */
+/* Tiflamme, la mascotte */
 .mascotte, .mascotte-accueil { display: block; pointer-events: none; }
 .mascotte svg, .mascotte-accueil svg { display: block; width: 100%; height: auto; }
 .mascotte-accueil .yeux { transform-box: fill-box; transform-origin: center; animation: cligne 5s infinite; }
@@ -84,7 +84,7 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 
 /* Accueil */
 .accueil { align-items: center; gap: 16px; text-align: center; }
-.titre { margin-top: auto; font-size: 1.8rem; line-height: 1.1; }
+.titre { margin-top: auto; white-space: nowrap; font-size: min(8.6vw, 1.8rem); line-height: 1.1; }
 .titre span { color: var(--lagune); }
 .sujet-seul { font-weight: 700; }
 .changer {

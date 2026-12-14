@@ -1,6 +1,6 @@
 import { h } from './dom.ts'
 
-/** La mascotte, mi-crocodile mi-dragon. Dessinée en morceaux, pour changer d'expression sans tout refaire. */
+/** Tiflamme, la mascotte, mi-crocodile mi-dragon. Dessinée en morceaux, pour changer d'expression sans tout refaire. */
 export type Humeur = 'bonjour' | 'bravo' | 'courage'
 
 const VERT = '#2fb38a'

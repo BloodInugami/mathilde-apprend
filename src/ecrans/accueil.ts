@@ -24,7 +24,7 @@ export function ecranAccueil(sujets: Sujet[]) {
     'div.accueil',
     {},
     decor(),
-    h('h1.titre', {}, 'Mathilde ', h('span', {}, 'apprend')),
+    h('h1.titre', {}, 'Joue avec ', h('span', {}, 'Tiflamme\u00a0!')),
     h(
       'button.jouer',
       { type: 'button', onclick: () => jouer(actuel) },

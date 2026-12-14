@@ -1,4 +1,4 @@
-# Mathilde apprend
+# Joue avec Tiflamme !
 
 Un petit jeu de révision pour enfants qui commencent à lire. Il se joue au pouce sur un téléphone, marche hors ligne et n'envoie aucune donnée : la progression reste dans le navigateur.
 
