@@ -10,6 +10,12 @@ export function melanger<T>(liste: readonly T[], hasard = Math.random): T[] {
   return copie
 }
 
+/** Mélange sans jamais retomber sur l'ordre de départ. */
+export function melangerAutrement<T>(liste: readonly T[], hasard = Math.random): T[] {
+  const copie = melanger(liste, hasard)
+  return copie.every((x, i) => x === liste[i]) ? [...copie.slice(1), copie[0]] : copie
+}
+
 /** Tire les questions d'une partie, en favorisant les jamais vues et les dernières ratées. */
 export function choisirQuestions(
   questions: readonly Question[],

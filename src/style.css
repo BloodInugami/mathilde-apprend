@@ -240,6 +240,25 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .carte.tourne { animation: tourne 0.25s; }
 @keyframes tourne { from { transform: perspective(500px) rotateY(90deg); } }
 
+/* Ordre : des cases numérotées, et les étiquettes en dessous */
+.cases-ordre, .reserve { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; user-select: none; -webkit-user-select: none; }
+.case-ordre { text-align: center; }
+.case-ordre > b { color: var(--doux); }
+.place { min-height: 72px; border-radius: 16px; display: grid; }
+.case-ordre .place { outline: 3px dashed var(--lagune); outline-offset: -3px; background: #fff8; }
+.case-ordre .place:has(button) { outline: 0; background: none; }
+.avec-lire .place { min-height: 122px; }
+.etiquette {
+  flex: 1; min-height: 66px; width: 100%; border-radius: 14px; background: var(--carte); border: 3px solid transparent; box-shadow: var(--ombre);
+  font-weight: 700; font-size: 1.15rem; line-height: 1.1; touch-action: none; padding: 0;
+}
+.avec-lire .etiquette { font-size: 0.95rem; }
+.ordre .case-tuile .lire { height: 46px; }
+.etiquette.glisse { position: relative; z-index: 4; scale: 1.1; }
+.etiquette.bonne { background: var(--menthe-clair); border-color: var(--menthe); }
+.etiquette.tremble { background: var(--lampe); animation: secoue 0.3s 3; }
+.reserve { margin-top: -8px; }
+
 /* Fin */
 .fin .mascotte { width: 116px; }
 .fin { align-items: center; justify-content: center; gap: 13px; text-align: center; }

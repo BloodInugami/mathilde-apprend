@@ -25,6 +25,11 @@ export interface TypeQuestion<Q> {
   toujoursFini?: string
 }
 
+/** Attend un peu, puis continue, sauf si l'enfant a quitté l'écran entre-temps. */
+export function plusTard(ecran: HTMLElement, duree: number, suite: () => void) {
+  setTimeout(() => ecran.isConnected && suite(), duree)
+}
+
 export function enonce(texte: string) {
   return h('div.enonce', {}, h('h1', {}, ...riche(texte)), boutonLire(texte))
 }

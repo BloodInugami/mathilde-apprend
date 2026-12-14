@@ -6,9 +6,8 @@ import { sons } from '../sons.ts'
 import { majuscule } from '../texte.ts'
 import type { ElementTri, QuestionTri } from '../types.ts'
 import { enonce, type TypeQuestion } from './commun.ts'
+import { glissable } from './glisser.ts'
 
-/** Distance en pixels à partir de laquelle un toucher devient un glisser */
-const SEUIL = 8
 /** Nombre d'images montrées à la fois : tout tient sur un petit écran, sans défiler */
 const VISIBLES = 3
 
@@ -71,54 +70,22 @@ export const tri: TypeQuestion<QuestionTri> = {
     }
 
     function creerTuile(element: ElementTri) {
-      let depart: { x: number; y: number } | undefined
-      let glisse = false
       const image = dessin(element.label)
       const tuile = h(
         image ? 'button.tuile' : 'button.tuile.mot',
-        {
-          type: 'button',
-          onclick: () => (glisse ? (glisse = false) : choisir(element, tuile)),
-          onpointerdown: (e: PointerEvent) => {
-            depart = { x: e.clientX, y: e.clientY }
-            glisse = false
-            tuile.setPointerCapture(e.pointerId)
-          },
-          onpointermove: (e: PointerEvent) => {
-            if (!depart) return
-            const dx = e.clientX - depart.x
-            const dy = e.clientY - depart.y
-            if (!glisse && Math.hypot(dx, dy) < SEUIL) return
-            if (!glisse) {
-              glisse = true
-              choisir(element, tuile)
-              tuile.classList.add('glisse')
-            }
-            tuile.style.translate = `${dx}px ${dy}px`
-          },
-          onpointerup: (e: PointerEvent) => {
-            const id = glisse
-              ? document
-                  .elementsFromPoint(e.clientX, e.clientY)
-                  .map((el) => el.closest<HTMLElement>('.maison')?.dataset.case)
-                  .find(Boolean)
-              : undefined
-            // Juste après un glisser, Chrome avale le clic du toucher suivant : on choisit donc ici.
-            // onclick reste utile au clavier.
-            if (!glisse) choisir(element, tuile)
-            lacher()
-            if (id) poser(id)
-          },
-          onpointercancel: lacher,
-        },
+        { type: 'button' },
         image,
         h('span', {}, ...riche(element.label)),
       )
-      function lacher() {
-        depart = undefined
-        tuile.style.translate = ''
-        tuile.classList.remove('glisse')
-      }
+      const prendre = () => choisir(element, tuile)
+      glissable(tuile, {
+        toucher: prendre,
+        debut: prendre,
+        lacher(sous) {
+          const id = sous('.maison')?.dataset.case
+          if (id) poser(id)
+        },
+      })
       return h('div.case-tuile', {}, tuile, boutonLire(element.label))
     }
 

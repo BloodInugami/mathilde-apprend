@@ -7,9 +7,9 @@ import type { Paire, Question, Sticker, Sujet } from '../src/types.ts'
 // Vérifie chaque sujet avant la mise en ligne : une faute dans un JSON bloque le
 // déploiement avec un message clair, et l'ancienne version du site reste en place.
 
-const TYPES = ['qcm', 'symbole', 'trou', 'tri', 'vrai_faux', 'memory', 'ecoute']
+const TYPES = ['qcm', 'symbole', 'trou', 'tri', 'vrai_faux', 'memory', 'ecoute', 'ordre']
 /** Types acceptés dans les JSON, mais que le jeu saute tant qu'il ne sait pas les afficher */
-const A_VENIR = ['ordre', 'relier']
+const A_VENIR = ['relier']
 
 /** Tous les textes d'une question ou d'une fiche, où qu'ils soient */
 const textes = (v: unknown): string[] =>
@@ -40,6 +40,10 @@ function verifier(q: Question, groupes: string[]) {
   } else if (q.type === 'memory') {
     assert.ok(q.consigne, `${ou} : il manque « consigne »`)
     verifierPaires(q.paires, 3, 5, ou)
+  } else if (q.type === 'ordre') {
+    assert.ok(q.consigne, `${ou} : il manque « consigne »`)
+    assert.ok(q.elements?.length >= 3 && q.elements.length <= 5, `${ou} : il faut 3 à 5 éléments`)
+    assert.equal(new Set(q.elements).size, q.elements.length, `${ou} : deux éléments identiques`)
   } else if (q.type === 'ecoute') assert.match(q.dire ?? '', /\p{L}/u, `${ou} : « dire » est vide`)
   else assert.ok(q.question, `${ou} : il manque « question »`)
   if (q.type === 'vrai_faux') assert.equal(typeof q.reponse, 'boolean', `${ou} : « reponse » doit être true ou false`)

@@ -31,8 +31,8 @@ export function animer(el: HTMLElement, classe: string) {
 
 /** Texte d'un sujet : les mots entre accolades sont en couleur, et `trou` prend la place de ___. */
 export function riche(texte: string, trou?: Node): Node[] {
-  // Pas de « ! » ni de « » » tout seuls au début d'une ligne
-  const colle = texte.replace(/ (?=[»:;!?])/g, '\u00a0').replace(/« /g, '«\u00a0')
+  // Ni « ! » tout seul au début d'une ligne, ni calcul coupé en deux
+  const colle = texte.replace(/ (?=[»:;!?])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) \+ (?=\d)/g, '$1\u00a0+\u00a0')
   return morceaux(colle).map((m) => {
     const [avant, apres] = m.texte.split(/_{2,}/)
     const contenu = trou && apres !== undefined ? [avant, trou, apres] : [m.texte]

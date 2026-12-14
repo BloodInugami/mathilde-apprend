@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { choisirQuestions, Partie, themesProposes, tirerSticker } from '../src/partie.ts'
+import { choisirQuestions, melangerAutrement, Partie, themesProposes, tirerSticker } from '../src/partie.ts'
 import type { Question } from '../src/types.ts'
 
 const questions = Array.from({ length: 20 }, (_, i): Question => ({
@@ -10,6 +10,15 @@ const questions = Array.from({ length: 20 }, (_, i): Question => ({
 test('une partie tire le bon nombre de questions, sans doublon', () => {
   const tirage = choisirQuestions(questions, 10, [])
   assert.equal(new Set(tirage.map((q) => q.id)).size, 10)
+})
+
+test('un mélange « ordre » ne sort jamais déjà dans l’ordre', () => {
+  const bon = ['1', '2', '3']
+  for (let i = 0; i < 200; i++) {
+    const m = melangerAutrement(bon)
+    assert.notDeepEqual(m, bon)
+    assert.deepEqual([...m].sort(), bon)
+  }
 })
 
 test('une partie sans faute est parfaite', () => {

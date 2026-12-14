@@ -77,7 +77,15 @@ export interface QuestionEcoute extends Base {
   reponse: number
 }
 
-export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux | QuestionTri | QuestionMemory | QuestionEcoute
+/** Étiquettes à remettre dans l'ordre */
+export interface QuestionOrdre extends Base {
+  type: 'ordre'
+  consigne: string
+  /** Dans le bon ordre */
+  elements: string[]
+}
+
+export type Question = QuestionQcm | QuestionSymbole | QuestionTrou | QuestionVraiFaux | QuestionTri | QuestionMemory | QuestionEcoute | QuestionOrdre
 
 export interface Sticker {
   id: string
