@@ -9,9 +9,11 @@ export interface Progression {
   /** Stickers gagnés mais pas encore choisis */
   aChoisir: number
   sujets: Record<string, { parties: number; reponses: Reponse[] }>
+  /** Cases gagnées par le dragon, et cases déjà parcourues sur la carte */
+  aventure: { pas: number; vus: number }
 }
 
-const vide = (): Progression => ({ bonbons: 0, stickers: [], aChoisir: 0, sujets: {} })
+const vide = (): Progression => ({ bonbons: 0, stickers: [], aChoisir: 0, sujets: {}, aventure: { pas: 0, vus: 0 } })
 
 function charger<T extends object>(cle: string, defaut: T): T {
   try {
@@ -62,6 +64,9 @@ const estReponse = (v: unknown) =>
 const estSuivi = (v: unknown) =>
   estObjet(v) && estCompte(v.parties) && Array.isArray(v.reponses) && v.reponses.every(estReponse)
 
+const estAventure = (v: unknown) =>
+  estObjet(v) && estCompte(v.pas) && estCompte(v.vus) && (v.vus as number) <= (v.pas as number)
+
 /** Lit un fichier de sauvegarde. Rend null si ce n'en est pas un, ou s'il est abîmé. */
 export function lireSauvegarde(texte: string): Progression | null {
   try {
@@ -74,8 +79,10 @@ export function lireSauvegarde(texte: string): Progression | null {
       Array.isArray(p.stickers) &&
       p.stickers.every((s) => typeof s === 'string') &&
       estObjet(p.sujets) &&
-      Object.values(p.sujets).every(estSuivi)
-    return valide ? (p as unknown as Progression) : null
+      Object.values(p.sujets).every(estSuivi) &&
+      // Les fichiers d'avant l'aventure n'ont pas ce champ : le dragon part du début.
+      (p.aventure === undefined || estAventure(p.aventure))
+    return valide ? { ...vide(), ...p } : null
   } catch {
     return null
   }
@@ -104,6 +111,21 @@ export const bonbons = () => progression.bonbons
 export function gagnerBonbons(nombre: number) {
   progression.bonbons += nombre
   sauver()
+}
+
+export const aventure = (): Readonly<Progression['aventure']> => progression.aventure
+
+/** Une bonne réponse, une case de plus. */
+export function gagnerCase() {
+  progression.aventure.pas++
+  sauver()
+}
+
+/** Le dragon avance d'une case sur la carte. Renvoie où il est. */
+export function faireUnPas() {
+  progression.aventure.vus++
+  sauver()
+  return progression.aventure.vus
 }
 
 export const stickersGagnes = (): readonly string[] => progression.stickers

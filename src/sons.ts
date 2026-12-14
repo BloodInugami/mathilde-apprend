@@ -55,6 +55,12 @@ export const sons = {
       { f: SOL2, t: 0.53, duree: 0.25, volume: 0.1, forme: 'sine' },
     ),
   range: () => jouer({ f: MI, duree: 0.1, volume: 0.12 }, { f: SOL, t: 0.07, duree: 0.16, volume: 0.12 }),
+  pas: () => jouer({ f: 300, vers: 520, duree: 0.12, volume: 0.09, forme: 'sine' }),
+  coffre: () =>
+    jouer(
+      { f: 140, vers: 240, duree: 0.35, volume: 0.08 },
+      ...[DO, MI, SOL, DO2, MI2, SOL2].map((f, i) => ({ f, t: 0.3 + i * 0.08, duree: 0.3, volume: 0.12 })),
+    ),
   confettis: () =>
     jouer(
       { f: 200, vers: 900, duree: 0.18, volume: 0.12, forme: 'sine' },

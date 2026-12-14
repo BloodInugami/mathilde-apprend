@@ -1,6 +1,7 @@
 import { h } from '../dom.ts'
 import { mascotte } from '../mascotte.ts'
 import type { Partie } from '../partie.ts'
+import { voirAventure } from './aventure.ts'
 import { cadeauxPrets, choixStickers } from './cadeaux.ts'
 
 interface Options {
@@ -12,12 +13,19 @@ interface Options {
 
 export function ecranFin({ partie, bonus, rejouer, rentrer }: Options) {
   const aChoisir = cadeauxPrets() > 0
+  const n = partie.reussies
   // Les boutons n'arrivent qu'une fois les stickers choisis.
   const boutons = h(
     'div.suite',
     { hidden: aChoisir },
-    h('button.gros', { type: 'button', onclick: rejouer }, 'Rejouer'),
-    h('button.gros.clair', { type: 'button', onclick: rentrer }, 'Accueil'),
+    n > 0 && h('p.avance', {}, `Le dragon a avancé de ${n} case${n > 1 ? 's' : ''} !`),
+    h('button.gros', { type: 'button', onclick: voirAventure }, 'Voir mon aventure'),
+    h(
+      'div.deux-boutons',
+      {},
+      h('button.gros.clair', { type: 'button', onclick: rejouer }, 'Rejouer'),
+      h('button.gros.clair', { type: 'button', onclick: rentrer }, 'Accueil'),
+    ),
   )
   return h(
     'div.fin',
@@ -32,7 +40,10 @@ export function ecranFin({ partie, bonus, rejouer, rentrer }: Options) {
     h('p', {}, `${partie.premierCoup} sur ${partie.total} du premier coup`),
     bonus > 0 && h('p.bonus', {}, `+${bonus} 🍬 en cadeau`),
     aChoisir
-      ? choixStickers(() => (boutons.hidden = false))
+      ? choixStickers(() => {
+          boutons.hidden = false
+          boutons.scrollIntoView({ block: 'end' })
+        })
       : h('p.gain', {}, 'Ton album est complet !'),
     boutons,
   )

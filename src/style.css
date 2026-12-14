@@ -22,6 +22,8 @@
 [hidden] { display: none !important; }
 
 html { background: var(--fond); -webkit-text-size-adjust: 100%; }
+/* Un sticker qui arrive en grand élargirait la page, et le téléphone dézoomerait */
+html, body { overflow-x: clip; }
 body { margin: 0; font: 400 20px/1.35 Andika, sans-serif; color: var(--encre); overscroll-behavior: none; }
 h1, h2, p { margin: 0; }
 h1 { font-size: 1.4rem; line-height: 1.25; text-wrap: balance; }
@@ -108,7 +110,8 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .sujet[aria-pressed='true'] { border-color: var(--lagune); font-weight: 700; }
 
 /* Le bouton « Jouer » : le cerveau tenu par la dame crocodile. Sa taille suit la hauteur de l'écran. */
-.jouer { position: relative; width: min(100%, 330px, 42dvh); container-type: inline-size; transition: transform 0.12s; }
+/* Le reste de l'accueil prend environ 430 px */
+.jouer { position: relative; width: clamp(190px, (100dvh - 444px) * 0.86, 330px); container-type: inline-size; transition: transform 0.12s; }
 .mot-jouer {
   position: absolute; inset: 73% 0 auto; transform: translateY(-50%); font-weight: 700; font-size: 12.5cqw; line-height: 1;
 }
@@ -282,9 +285,9 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .a-relier.relie > * { opacity: 0.6; }
 
 /* Fin */
-.fin .mascotte { width: 116px; }
-.fin { align-items: center; justify-content: center; gap: 13px; text-align: center; }
-.etoiles { font-size: 3.4rem; line-height: 1; color: var(--trait); }
+.fin .mascotte { width: 92px; }
+.fin { align-items: center; justify-content: center; gap: 10px; text-align: center; }
+.etoiles { font-size: 3rem; line-height: 1; color: var(--trait); }
 .etoiles .pleine { color: #f2a900; display: inline-block; animation: etoile 0.5s backwards; }
 .etoiles .pleine:nth-child(2) { animation-delay: 0.2s; }
 .etoiles .pleine:nth-child(3) { animation-delay: 0.4s; }
@@ -339,6 +342,50 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .mystere .element i { visibility: hidden; }
 .confettis { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
 
+/* L'aventure : la carte défile dans son cadre, le haut de l'écran reste en place */
+#app:has(.aventure) { height: 100dvh; }
+#app:has(.aventure) main { min-height: 0; }
+.aventure { min-height: 0; text-align: center; gap: 4px; }
+.aventure h1 { font-size: 0.97rem; }
+.avance { font-weight: 700; }
+.aventure > .avance { font-size: 0.95rem; color: var(--doux); font-weight: 400; }
+.defile {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 4px -16px calc(-16px - env(safe-area-inset-bottom));
+  border-radius: 26px 26px 0 0;
+}
+.carte-aventure { position: relative; overflow: hidden; }
+.dessin-carte svg { display: block; width: 100%; height: auto; }
+.case circle { fill: #fff; stroke: #12303b40; stroke-width: 3px; }
+.case text { font-size: 19px; font-weight: 700; text-anchor: middle; fill: var(--encre); }
+.case.faite circle { fill: var(--menthe); stroke: #fff; }
+.case.faite text { fill: #fff; }
+.dragon { position: absolute; width: 22%; translate: -50% -88%; transition: left var(--pas, 0.6s) ease-in-out, top var(--pas, 0.6s) ease-in-out; pointer-events: none; }
+.dragon.a-gauche .mascotte { transform: scaleX(-1); }
+.dragon svg { filter: drop-shadow(0 3px 3px #12303b55); }
+.saute-case { animation: saute-case var(--pas, 0.6s); }
+@keyframes saute-case { 45% { transform: translateY(-34px); } }
+.vole { animation: vole 3s ease-in-out infinite; }
+@keyframes vole { 50% { transform: translate(6px, -10px) rotate(6deg); } }
+.coule { animation: coule 1.4s linear infinite; }
+@keyframes coule { to { stroke-dashoffset: -44; } }
+
+.couvercle { transform-box: fill-box; transform-origin: 0 100%; transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.6, 1); }
+.ouvert .couvercle { transform: rotate(-32deg) translateY(-12px); }
+.lueur, .tresor { opacity: 0; transition: opacity 0.4s; }
+.ouvert .lueur, .ouvert .tresor { opacity: 1; }
+[data-coffre].ouvert .lueur { opacity: 0.35; }
+.voile { position: fixed; inset: 0; z-index: 6; background: #12303b99; display: grid; place-items: center; padding: 16px; overflow: hidden auto; }
+.panneau {
+  width: min(100%, 420px); padding: 20px 16px; border-radius: 28px; background: var(--fond); display: grid; gap: 12px; justify-items: center;
+  animation: monte 0.3s ease-out;
+}
+.panneau h2 { font-size: 1.5rem; }
+.panneau .gain .sticker { width: 140px; }
+.grand-coffre { width: 160px; animation: gigote 0.35s 2; }
+.grand-coffre svg { display: block; width: 100%; overflow: visible; }
+@keyframes gigote { 25% { rotate: -4deg; } 75% { rotate: 4deg; } }
+.gains { width: 100%; display: grid; gap: 10px; justify-items: center; }
+
 /* Fiches « Je révise » */
 .fiches { gap: 18px; padding-bottom: 16px; }
 .fiche { background: var(--carte); border-radius: 24px; border: 5px solid var(--g); padding: 0 12px 10px; overflow: hidden; }
@@ -352,7 +399,11 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 .fiche summary { min-height: 56px; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .deux-boutons { display: flex; gap: 12px; width: 100%; }
 .deux-boutons .gros { padding: 8px 6px 10px; font-size: 1.1rem; }
-.deux-boutons .icone { font-size: 1.5rem; color: var(--lagune); }
+.accueil { gap: 12px; }
+.accueil .gros { min-height: 64px; padding: 6px 8px; white-space: nowrap; }
+.accueil .deux-boutons .gros { font-size: 1rem; }
+.accueil .gros:has(.icone) { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.accueil .gros .icone { font-size: 1.35rem; color: var(--lagune); }
 
 /* Espace parent */
 .bilan { background: var(--carte); border-radius: 24px; padding: 16px; display: grid; gap: 12px; }
@@ -378,5 +429,5 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }

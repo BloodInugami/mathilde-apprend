@@ -92,12 +92,12 @@ function menuParent(sujets: Sujet[]): HTMLElement {
       { type: 'button', onclick: () => aller(confirmation(sujets)) },
       'Réinitialiser la progression',
     ),
-    h('p.aide', {}, 'Remet à zéro les bonbons, les stickers et les réponses.'),
+    h('p.aide', {}, 'Remet à zéro les bonbons, les stickers, l’aventure et les réponses.'),
   )
 }
 
 function blocSauvegarde(sujets: Sujet[]) {
-  const message = h('p.aide', { role: 'status' }, 'Garde une copie des bonbons, des stickers et des réponses dans un fichier.')
+  const message = h('p.aide', { role: 'status' }, 'Garde une copie des bonbons, des stickers, de l’aventure et des réponses dans un fichier.')
   const fichier = h<HTMLInputElement>('input', {
     type: 'file',
     hidden: true,
@@ -177,7 +177,7 @@ function confirmation(sujets: Sujet[]) {
       {},
       estModeTest()
         ? 'Seule la progression du mode test sera effacée.'
-        : 'Les bonbons, les stickers et toutes les réponses seront effacés. On ne peut pas revenir en arrière.',
+        : 'Les bonbons, les stickers, l’aventure et toutes les réponses seront effacés. On ne peut pas revenir en arrière.',
     ),
     h(
       'button.gros.danger',

@@ -6,6 +6,7 @@ import { aller, rentrer } from '../navigation.ts'
 import { partieEnCours, reponsesDu, sujetChoisi } from '../stockage.ts'
 import type { Sujet } from '../types.ts'
 import { ecranAlbum } from './album.ts'
+import { voirAventure } from './aventure.ts'
 import { cadeauxPrets, ecranCadeaux } from './cadeaux.ts'
 import { ecranFiches } from './fiches.ts'
 import { ecranParent } from './parent.ts'
@@ -45,6 +46,7 @@ export function ecranAccueil(sujets: Sujet[]) {
         { type: 'button', onclick: () => aller(ecranCadeaux(rentrer)) },
         cadeaux > 1 ? `🎁 ${cadeaux} stickers à choisir !` : '🎁 Un sticker à choisir !',
       ),
+    h('button.gros.clair.aller-aventure', { type: 'button', onclick: voirAventure }, icone('carte'), 'Mon aventure'),
     h(
       'div.deux-boutons',
       {},
