@@ -1,8 +1,9 @@
 import { imageSticker } from '../dessins.ts'
 import { h } from '../dom.ts'
 import { estModeTest, stickersGagnes } from '../stockage.ts'
-import { STICKERS } from '../stickers.ts'
+import { TOUS_LES_STICKERS as STICKERS } from '../stickers.ts'
 import type { Sticker } from '../types.ts'
+import { carteSticker } from './cadeaux.ts'
 
 /** « 🐾 Animaux » : l'emoji en grand, le nom dessous. */
 export function boutonTheme(theme: string, onclick: () => void, detail?: string) {
@@ -30,8 +31,8 @@ export function ecranAlbum() {
     grille.replaceChildren(
       ...duTheme(theme).map((s) =>
         gagnes.has(s.id)
-          ? h('li.sticker', {}, imageSticker(s), s.nom)
-          : h('li.sticker.mystere', { 'aria-label': 'Sticker à gagner' }, imageSticker(s), '?'),
+          ? carteSticker(s, 'li')
+          : h(`li.sticker.mystere${s.legendaire ? '.legendaire' : ''}`, { 'aria-label': 'Sticker à gagner' }, imageSticker(s), '?'),
       ),
     )
   }

@@ -68,6 +68,14 @@ export const sons = {
         f: 1400 + ((i * 613) % 900), t: 0.18 + i * 0.05, duree: 0.06, volume: 0.05,
       })),
     ),
+  /** Une cascade magique, puis un accord tenu */
+  legendaire: () =>
+    jouer(
+      ...[DO, MI, SOL, DO2, MI2, SOL2, DO2 * 2].map((f, i) => ({ f, t: 0.4 + i * 0.07, duree: 0.45, volume: 0.07, forme: 'sine' as const })),
+      { f: DO2, t: 0.95, duree: 1.1, volume: 0.1 },
+      { f: MI2, t: 0.95, duree: 1.1, volume: 0.07 },
+      { f: SOL, t: 0.95, duree: 1.1, volume: 0.09 },
+    ),
   sticker: () =>
     jouer(
       { f: SOL, t: 0.6, duree: 0.13 },

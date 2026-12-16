@@ -10,8 +10,8 @@ import type { Question } from '../src/types.ts'
 test('un coffre toutes les 10 cases, et le grand trésor à la case 30', () => {
   const trouves = Array.from({ length: 61 }, (_, pas) => [pas, tresorDe(pas)] as const).filter(([, t]) => t)
   assert.deepEqual(trouves.map(([pas]) => pas), [10, 20, 30, 40, 50, 60])
-  assert.deepEqual(tresorDe(10), { bonbons: 1, stickers: 0, grand: false })
-  assert.deepEqual(tresorDe(30), { bonbons: 5, stickers: 1, grand: true })
+  assert.deepEqual(tresorDe(10), { bonbons: 1, stickers: 0, legendaire: false, grand: false })
+  assert.deepEqual(tresorDe(30), { bonbons: 5, stickers: 1, legendaire: true, grand: true })
   assert.equal(avantCoffre(0), 10)
   assert.equal(avantCoffre(17), 3)
 })

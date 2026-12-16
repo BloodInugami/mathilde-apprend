@@ -22,14 +22,16 @@ export const decorDe = (niveau: number): NomDecor => DECORS[(niveau - 1) % DECOR
 export interface Tresor {
   bonbons: number
   stickers: number
+  /** Un dragon légendaire doré, qu'on ne trouve que là */
+  legendaire: boolean
   /** Le trésor de la dernière case, qui ouvre un nouveau chemin */
   grand: boolean
 }
 
 /** Ce que le dragon trouve en arrivant sur cette case. */
 export function tresorDe(pas: number): Tresor | undefined {
-  if (pas > 0 && pas % CASES === 0) return { bonbons: 5, stickers: 1, grand: true }
-  if (pas > 0 && pas % ENTRE_COFFRES === 0) return { bonbons: 1, stickers: 0, grand: false }
+  if (pas > 0 && pas % CASES === 0) return { bonbons: 5, stickers: 1, legendaire: true, grand: true }
+  if (pas > 0 && pas % ENTRE_COFFRES === 0) return { bonbons: 1, stickers: 0, legendaire: false, grand: false }
   return undefined
 }
 

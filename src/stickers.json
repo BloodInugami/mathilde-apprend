@@ -131,5 +131,17 @@
   {"id": "cerbere", "nom": "Cerbère", "theme": "🏛️ Mythologie grecque"},
   {"id": "persephone", "nom": "Perséphone", "theme": "🏛️ Mythologie grecque"},
   {"id": "hephaistos", "nom": "Héphaïstos", "theme": "🏛️ Mythologie grecque"},
-  {"id": "hydre", "nom": "Hydre", "theme": "🏛️ Mythologie grecque"}
+  {"id": "hydre", "nom": "Hydre", "theme": "🏛️ Mythologie grecque"},
+  {"id": "dragon-long", "nom": "Long", "theme": "🐉 Légendaires", "legendaire": true, "origine": "de Chine"},
+  {"id": "dragon-ddraig", "nom": "Ddraig", "theme": "🐉 Légendaires", "legendaire": true, "origine": "du pays de Galles"},
+  {"id": "dragon-quetzalcoatl", "nom": "Quetzalcoatl", "theme": "🐉 Légendaires", "legendaire": true, "origine": "des Aztèques"},
+  {"id": "dragon-vouivre", "nom": "Vouivre", "theme": "🐉 Légendaires", "legendaire": true, "origine": "du Jura"},
+  {"id": "dragon-tatzelwurm", "nom": "Tatzelwurm", "theme": "🐉 Légendaires", "legendaire": true, "origine": "des Alpes"},
+  {"id": "dragon-tarasque", "nom": "Tarasque", "theme": "🐉 Légendaires", "legendaire": true, "origine": "de Provence"},
+  {"id": "dragon-fafnir", "nom": "Fafnir", "theme": "🐉 Légendaires", "legendaire": true, "origine": "des Vikings"},
+  {"id": "dragon-jormungand", "nom": "Jörmungand", "theme": "🐉 Légendaires", "legendaire": true, "origine": "des Vikings"},
+  {"id": "dragon-naga", "nom": "Naga", "theme": "🐉 Légendaires", "legendaire": true, "origine": "d'Inde"},
+  {"id": "dragon-zmei", "nom": "Zmeï Gorynytch", "theme": "🐉 Légendaires", "legendaire": true, "origine": "de Russie"},
+  {"id": "dragon-bakunawa", "nom": "Bakunawa", "theme": "🐉 Légendaires", "legendaire": true, "origine": "des Philippines"},
+  {"id": "dragon-aido-hwedo", "nom": "Aido-Hwedo", "theme": "🐉 Légendaires", "legendaire": true, "origine": "du Bénin"}
 ]

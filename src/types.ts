@@ -103,6 +103,10 @@ export interface Sticker {
   theme: string
   /** Pour un élément chimique : affiché comme une case du tableau périodique */
   element?: { numero: number; symbole: string; couleur: string }
+  /** Sticker légendaire, doré : on ne le trouve que dans le grand trésor de l'aventure */
+  legendaire?: boolean
+  /** D'où vient la légende, après « Dragon » : « de Chine » */
+  origine?: string
 }
 
 export interface Recompenses {

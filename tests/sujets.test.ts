@@ -70,6 +70,7 @@ test('stickers', () => {
     assert.ok(s.id && s.nom, `sticker incomplet : ${s.id} (il faut « id », « nom » et « theme »)`)
     assert.match(s.theme ?? '', /^\S+ \S/, `sticker ${s.id} : « theme » doit être un emoji puis un nom`)
     assert.ok(s.emoji || existsSync(`public/dessins/${s.id}.svg`), `sticker ${s.id} : ni emoji, ni dessin`)
+    if (s.legendaire) assert.ok(s.origine, `sticker légendaire ${s.id} : il manque « origine »`)
   }
   assert.equal(new Set(stickers.map((s) => s.id)).size, stickers.length, 'deux stickers ont le même id')
 })

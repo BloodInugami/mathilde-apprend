@@ -153,8 +153,13 @@ export function offrirStickers(nombre: number) {
 }
 
 export function prendreSticker(id: string) {
-  progression.stickers.push(id)
   progression.aChoisir--
+  gagnerSticker(id)
+}
+
+/** Un sticker donné directement, sans passer par le choix (les légendaires). */
+export function gagnerSticker(id: string) {
+  progression.stickers.push(id)
   sauver()
 }
 

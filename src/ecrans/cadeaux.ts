@@ -2,8 +2,9 @@ import { imageSticker } from '../dessins.ts'
 import { h } from '../dom.ts'
 import { themesProposes, tirerSticker } from '../partie.ts'
 import { sons } from '../sons.ts'
-import { offrirStickers, prendreSticker, stickersAChoisir, stickersGagnes } from '../stockage.ts'
-import { STICKERS } from '../stickers.ts'
+import { gagnerSticker, offrirStickers, prendreSticker, stickersAChoisir, stickersGagnes } from '../stockage.ts'
+import { LEGENDAIRES, STICKERS } from '../stickers.ts'
+import type { Sticker } from '../types.ts'
 import { boutonTheme } from './album.ts'
 
 /** Nombre de stickers que l'enfant peut choisir maintenant, sans dépasser ceux qui restent à gagner. */
@@ -19,6 +20,24 @@ function manquants() {
 /** Offre des stickers à choisir. Jamais plus qu'il n'en manque, sinon un futur thème serait débloqué d'un coup. */
 export function offrir(nombre: number) {
   offrirStickers(Math.max(0, Math.min(nombre, manquants().length - stickersAChoisir())))
+}
+
+/** Donne un dragon légendaire pas encore gagné (aucun si elle les a tous). */
+export function gagnerLegendaire(): Sticker | undefined {
+  const dragon = tirerSticker(LEGENDAIRES, stickersGagnes())
+  if (dragon) gagnerSticker(dragon.id)
+  return dragon
+}
+
+/** La carte d'un sticker gagné, dorée et brillante s'il est légendaire. */
+export function carteSticker(s: Sticker, tag = 'div') {
+  return h(
+    `${tag}.sticker${s.legendaire ? '.legendaire' : ''}`,
+    {},
+    imageSticker(s),
+    s.nom,
+    s.origine && h('small.origine', {}, `Dragon ${s.origine}`),
+  )
 }
 
 /** L'enfant choisit entre deux thèmes et reçoit un sticker surprise de ce thème, autant de fois qu'il a de cadeaux. */
@@ -44,7 +63,7 @@ export function choixStickers(fini: () => void) {
     if (!sticker) return
     prendreSticker(sticker.id)
     sons.sticker()
-    cartes.append(h('div.sticker', {}, imageSticker(sticker), sticker.nom))
+    cartes.append(carteSticker(sticker))
     const encore = cadeauxPrets() > 0
     zone.replaceChildren(
       h('p', {}, cartes.children.length > 1 ? 'Nouveaux stickers !' : 'Nouveau sticker !'),

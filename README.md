@@ -136,7 +136,7 @@ S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne ver
 Toutes les 5 bonnes réponses, tous sujets confondus, le dragon avance d'une case sur « Mon aventure ». Un chemin a 30 cases :
 
 - cases 10 et 20 : un coffre, avec 1 bonbon ;
-- case 30 : le grand trésor, avec 5 bonbons et 1 sticker (l'enfant choisit entre deux thèmes), puis un nouveau chemin s'ouvre.
+- case 30 : le grand trésor, avec 5 bonbons, 1 dragon légendaire doré (une surprise, qu'on ne trouve que là) et 1 sticker (l'enfant choisit entre deux thèmes), puis un nouveau chemin s'ouvre.
 
 Les décors tournent : la jungle, le temple dans les arbres, la rivière aux nénuphars, puis on recommence au niveau suivant. Le dragon avance sur la carte quand l'enfant l'ouvre, et c'est là que les coffres s'ouvrent.
 
@@ -152,6 +152,7 @@ Les stickers sont dans `src/stickers.json`, communs à tous les sujets. L'enfant
 - `theme` : un emoji, une espace, puis un nom court. Un nouveau thème crée une nouvelle catégorie.
 - Sans `emoji`, le jeu montre le dessin `public/dessins/<id>.svg`.
 - `element` (facultatif) affiche une case du tableau périodique.
+- `legendaire: true` : sticker doré, donné seulement par le grand trésor de l'aventure, jamais proposé au choix. Il lui faut une `origine`, affichée après « Dragon » (« de Chine »).
 
 ### Ajouter un dessin
 

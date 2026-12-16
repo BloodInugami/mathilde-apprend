@@ -431,3 +431,27 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }
+
+/* Stickers légendaires : dorés, avec un reflet qui passe */
+.sticker.legendaire {
+  position: relative; overflow: hidden; color: #7a4a00;
+  background: linear-gradient(145deg, #fffbe8, #ffeaa6 50%, #fff6d4 60%, #ffd95e);
+  outline: 3px solid #f0b400; outline-offset: -3px;
+}
+.sticker.legendaire::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, #ffffffc0 50%, transparent 65%);
+  translate: -110% 0; animation: reflet 3.2s ease-in-out infinite;
+}
+@keyframes reflet { 55%, 100% { translate: 110% 0; } }
+.sticker.legendaire .dessin { filter: drop-shadow(0 0 4px #fff6b0); }
+.origine { font-size: 0.68rem; font-weight: 400; }
+.mystere.legendaire { background: #fff8; outline: 3px dashed #f0b40080; }
+.mystere.legendaire::after { content: none; }
+.gain .sticker.legendaire {
+  width: 170px; border-color: #ffe27a; background: linear-gradient(145deg, #fffbe8, #ffe48a 50%, #fff6d4 60%, #ffcf3f);
+  box-shadow: 0 0 0 4px #f0b400, 0 0 28px 6px #ffd54acc; rotate: 3deg;
+}
+.gain .legendaire .origine { font-size: 0.85rem; }
+.titre-legendaire { font-size: 1.2rem; color: #a86f00; }
+@media (prefers-reduced-motion: reduce) { .sticker.legendaire::after { content: none; } }

@@ -6,7 +6,8 @@ import { mascotte } from '../mascotte.ts'
 import { aller, majBonbons } from '../navigation.ts'
 import { sons } from '../sons.ts'
 import { aventure, faireUnPas, gagnerBonbons } from '../stockage.ts'
-import { cadeauxPrets, choixStickers, offrir } from './cadeaux.ts'
+import type { Sticker } from '../types.ts'
+import { cadeauxPrets, carteSticker, choixStickers, gagnerLegendaire, offrir } from './cadeaux.ts'
 
 /** Temps d'une case (ms). On accélère quand il y en a beaucoup à parcourir. */
 const PAS_LENT = 600
@@ -69,9 +70,11 @@ export function voirAventure() {
       const arrivee = faireUnPas()
       const tresor = tresorDe(arrivee)
       // Le gain est noté tout de suite : quitter l'écran pendant l'animation ne fait rien perdre.
+      let legendaire: Sticker | undefined
       if (tresor) {
         gagnerBonbons(tresor.bonbons)
         offrir(tresor.stickers)
+        if (tresor.legendaire) legendaire = gagnerLegendaire()
       }
       const i = caseDe(arrivee) || CASES
       dessin.querySelector(`[data-n="${i}"]`)!.classList.add('faite')
@@ -86,12 +89,12 @@ export function voirAventure() {
         continue
       }
       await attendre(reduit ? 0 : 250)
-      if (ecran.isConnected) ouvrir(tresor, i)
+      if (ecran.isConnected) ouvrir(tresor, i, legendaire)
       return // la marche reprend quand l'enfant ferme le coffre
     }
   }
 
-  function ouvrir(tresor: Tresor, i: number) {
+  function ouvrir(tresor: Tresor, i: number, legendaire?: Sticker) {
     const coffre = h('div.grand-coffre.coffre')
     coffre.innerHTML = svgCoffre(tresor.grand)
     const gains = h('div.gains')
@@ -133,6 +136,10 @@ export function voirAventure() {
         if (tresor.grand) feuDArtifice()
         else confettis()
         gains.append(h('p.bonus', {}, `+${tresor.bonbons} 🍬`))
+        if (legendaire) {
+          sons.legendaire()
+          gains.append(h('div.gain', {}, h('p.titre-legendaire', {}, '✨ Un dragon légendaire ! ✨'), carteSticker(legendaire)))
+        }
         if (!tresor.stickers) continuer.hidden = false
         else if (cadeauxPrets() > 0) gains.append(choixStickers(() => (continuer.hidden = false)))
         else {
