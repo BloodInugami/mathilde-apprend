@@ -323,6 +323,8 @@ header { display: flex; align-items: center; justify-content: space-between; hei
 @keyframes colle { from { transform: scale(2.2) rotate(20deg); opacity: 0; } 70% { transform: scale(0.92); } }
 .album { gap: 12px; }
 .onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+/* Une ligne entre les catégories et les stickers */
+.album .onglets { padding-bottom: 20px; margin-bottom: 8px; border-bottom: 3px solid var(--trait); }
 .deux-themes { width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
 .deux-themes .onglet { min-height: 132px; font-size: 1.1rem; }
 .deux-themes .emoji-theme { font-size: 3rem; }

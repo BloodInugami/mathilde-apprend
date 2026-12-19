@@ -4,7 +4,7 @@ export const CASES = 30
 export const ENTRE_COFFRES = 10
 
 /** Nombre de bonnes réponses pour avancer d'une case */
-export const REPONSES_PAR_CASE = 5
+export const REPONSES_PAR_CASE = 4
 
 /** Cases gagnées pendant une partie, si `total` bonnes réponses ont été données en tout, dont `partie` dans celle-ci. */
 export const casesGagnees = (total: number, partie: number) =>
@@ -28,10 +28,16 @@ export interface Tresor {
   grand: boolean
 }
 
+/** Bonbons d'un petit coffre : au hasard, de 10 à 20 */
+export const BONBONS_COFFRE = { min: 10, max: 20 }
+
 /** Ce que le dragon trouve en arrivant sur cette case. */
-export function tresorDe(pas: number): Tresor | undefined {
+export function tresorDe(pas: number, hasard = Math.random): Tresor | undefined {
   if (pas > 0 && pas % CASES === 0) return { bonbons: 5, stickers: 1, legendaire: true, grand: true }
-  if (pas > 0 && pas % ENTRE_COFFRES === 0) return { bonbons: 1, stickers: 0, legendaire: false, grand: false }
+  if (pas > 0 && pas % ENTRE_COFFRES === 0) {
+    const { min, max } = BONBONS_COFFRE
+    return { bonbons: min + Math.floor(hasard() * (max - min + 1)), stickers: 0, legendaire: false, grand: false }
+  }
   return undefined
 }
 

@@ -21,8 +21,6 @@ export interface TypeQuestion<Q> {
   solution(question: Q, sujet: Sujet): string
   /** Texte affiché après la réponse quand la question n'a pas d'explication */
   rappel?(question: Q): string
-  /** Titre gentil quand la réponse n'est pas comptée juste mais que l'enfant est allé au bout */
-  toujoursFini?: string
 }
 
 /** Attend un peu, puis continue, sauf si l'enfant a quitté l'écran entre-temps. */

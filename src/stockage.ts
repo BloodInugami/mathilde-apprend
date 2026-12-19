@@ -33,11 +33,13 @@ function ecrire(cle: string, valeur: unknown) {
 }
 
 /** Ajoute les champs qui n'existaient pas encore quand cette progression a été enregistrée. */
-const completer = (p: Partial<Progression>): Progression => ({
-  ...vide(),
-  ...p,
-  aventure: { ...vide().aventure, ...p.aventure },
-})
+function completer(p: Partial<Progression>): Progression {
+  const aventure = { ...vide().aventure, ...p.aventure }
+  // Si REPONSES_PAR_CASE a baissé, les réponses déjà gardées peuvent valoir une case de plus.
+  aventure.pas += Math.floor(aventure.reste / REPONSES_PAR_CASE)
+  aventure.reste %= REPONSES_PAR_CASE
+  return { ...vide(), ...p, aventure }
+}
 
 const chargerProgression = (cle: string) => completer(charger<Partial<Progression>>(cle, {}))
 
@@ -125,7 +127,7 @@ export function gagnerBonbons(nombre: number) {
 
 export const aventure = (): Readonly<Progression['aventure']> => progression.aventure
 
-/** Une bonne réponse de plus. Le dragon gagne une case toutes les 5. */
+/** Une bonne réponse de plus. Le dragon gagne une case toutes les REPONSES_PAR_CASE. */
 export function rapprocherDragon() {
   const a = progression.aventure
   a.reste++

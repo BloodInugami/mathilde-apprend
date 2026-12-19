@@ -92,7 +92,7 @@ Les 4 autres types vont aussi dans `questions` :
 { "id": "a06", "type": "memory", "groupe": "ferme", "consigne": "Retrouve les paires.", "paires": [["vache", "🐮"], ["poule", "🐔"], ["cochon", "🐷"]] }
 ```
 
-`memory` : des cartes à retourner deux par deux. 3 à 5 paires. C'est juste si l'enfant ne se trompe pas plus de fois qu'il y a de paires.
+`memory` : des cartes à retourner deux par deux. 3 à 5 paires. C'est toujours juste, même après plusieurs essais.
 
 ```json
 { "id": "a07", "type": "ecoute", "groupe": "ferme", "dire": "{cow}", "choix": ["🐮", "🐔", "🐷"], "reponse": 0, "explication": "{Cow}, c'est la vache." }
@@ -133,9 +133,9 @@ S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne ver
 
 ## L'aventure du dragon
 
-Toutes les 5 bonnes réponses, tous sujets confondus, le dragon avance d'une case sur « Mon aventure ». Un chemin a 30 cases :
+Toutes les 4 bonnes réponses, tous sujets confondus, le dragon avance d'une case sur « Mon aventure ». Un chemin a 30 cases :
 
-- cases 10 et 20 : un coffre, avec 1 bonbon ;
+- cases 10 et 20 : un coffre, avec de 10 à 20 bonbons (au hasard) ;
 - case 30 : le grand trésor, avec 5 bonbons, 1 dragon légendaire doré (une surprise, qu'on ne trouve que là) et 1 sticker (l'enfant choisit entre deux thèmes), puis un nouveau chemin s'ouvre.
 
 Les décors tournent : la jungle, le temple dans les arbres, la rivière aux nénuphars, puis on recommence au niveau suivant. Le dragon avance sur la carte quand l'enfant l'ouvre, et c'est là que les coffres s'ouvrent.
@@ -146,7 +146,7 @@ Les règles (bonnes réponses par case, nombre de cases, contenu des coffres) so
 
 ### Ajouter un sticker
 
-Les stickers sont dans `src/stickers.json`, communs à tous les sujets. L'enfant en gagne 1 par partie, plus `stickers_bonus_partie_parfaite` si tout est juste du premier coup. Le jeu propose deux catégories pas encore finies, et le sticker est une surprise.
+Les stickers sont dans `src/stickers.json`, communs à tous les sujets. L'enfant en gagne 1 par partie, plus `stickers_bonus_partie_parfaite` si tout est juste du premier coup. Le jeu propose deux catégories pas encore finies, jamais celle où l'enfant a déjà le plus de stickers (sauf égalité, ou s'il ne reste pas assez d'autres catégories), et le sticker est une surprise.
 
 - `id` : unique, et jamais modifié ensuite, car l'album de l'enfant s'en sert.
 - `theme` : un emoji, une espace, puis un nom court. Un nouveau thème crée une nouvelle catégorie.

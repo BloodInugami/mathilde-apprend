@@ -10,7 +10,12 @@ import type { Question } from '../src/types.ts'
 test('un coffre toutes les 10 cases, et le grand trésor à la case 30', () => {
   const trouves = Array.from({ length: 61 }, (_, pas) => [pas, tresorDe(pas)] as const).filter(([, t]) => t)
   assert.deepEqual(trouves.map(([pas]) => pas), [10, 20, 30, 40, 50, 60])
-  assert.deepEqual(tresorDe(10), { bonbons: 1, stickers: 0, legendaire: false, grand: false })
+  assert.deepEqual(tresorDe(10, () => 0), { bonbons: 10, stickers: 0, legendaire: false, grand: false })
+  assert.equal(tresorDe(20, () => 0.999)!.bonbons, 20)
+  for (let i = 0; i < 200; i++) {
+    const { bonbons } = tresorDe(10)!
+    assert.ok(Number.isInteger(bonbons) && bonbons >= 10 && bonbons <= 20)
+  }
   assert.deepEqual(tresorDe(30), { bonbons: 5, stickers: 1, legendaire: true, grand: true })
   assert.equal(avantCoffre(0), 10)
   assert.equal(avantCoffre(17), 3)
@@ -25,7 +30,7 @@ test('après 30 cases, un nouveau chemin s’ouvre, et les décors tournent en b
 
 test('la position est sauvegardée, restaurée, remise à zéro, et séparée en mode test', () => {
   reinitialiser()
-  for (let i = 0; i < 22; i++) rapprocherDragon()
+  for (let i = 0; i < 18; i++) rapprocherDragon()
   assert.equal(faireUnPas(), 1)
   assert.deepEqual(aventure(), { pas: 4, vus: 1, reste: 2 })
   const fichier = exporter()
@@ -41,19 +46,21 @@ test('une sauvegarde d’avant l’aventure marche encore, une position impossib
   const ancienne = { bonbons: 3, stickers: [], aChoisir: 0, sujets: {} }
   const fichier = (progression: unknown) => JSON.stringify({ jeu: 'mathilde-apprend', progression })
   assert.deepEqual(lireSauvegarde(fichier(ancienne))!.aventure, { pas: 0, vus: 0, reste: 0 })
+  // Une sauvegarde d'avant le passage à 4 réponses par case, avec 4 réponses gardées : une case de plus.
+  assert.deepEqual(lireSauvegarde(fichier({ ...ancienne, aventure: { pas: 2, vus: 1, reste: 4 } }))!.aventure, { pas: 3, vus: 1, reste: 0 })
   for (const aventure of [null, {}, { pas: 1, vus: 2, reste: 0 }, { pas: -1, vus: 0, reste: 0 }, { pas: 1.5, vus: 0, reste: 0 }])
     assert.equal(lireSauvegarde(fichier({ ...ancienne, aventure })), null)
 })
 
-test('le dragon avance d’une case toutes les 5 bonnes réponses, d’une partie à l’autre', () => {
+test('le dragon avance d’une case toutes les 4 bonnes réponses, d’une partie à l’autre', () => {
   assert.equal(casesGagnees(10, 10), 2)
-  assert.equal(casesGagnees(4, 4), 0)
+  assert.equal(casesGagnees(3, 3), 0)
   assert.equal(casesGagnees(12, 8), 2)
-  assert.equal(prochaineCase(0), 'Plus que 5 bonnes réponses !')
-  assert.equal(prochaineCase(4), 'Plus que 1 bonne réponse !')
+  assert.equal(prochaineCase(0), 'Plus que 4 bonnes réponses !')
+  assert.equal(prochaineCase(3), 'Plus que 1 bonne réponse !')
   reinitialiser()
-  for (let i = 0; i < 4; i++) rapprocherDragon()
-  assert.deepEqual(aventure(), { pas: 0, vus: 0, reste: 4 })
+  for (let i = 0; i < 3; i++) rapprocherDragon()
+  assert.deepEqual(aventure(), { pas: 0, vus: 0, reste: 3 })
   rapprocherDragon()
   assert.deepEqual(aventure(), { pas: 1, vus: 0, reste: 0 })
 })

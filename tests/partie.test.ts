@@ -71,15 +71,34 @@ test('une partie reprise continue exactement où elle en était', () => {
 })
 
 test('on propose deux thèmes différents, toujours pas finis, et stables', () => {
-  const restants = ['a', 'b', 'c', 'c'].map((theme, i) => ({ id: `${i}`, nom: '', theme }))
+  const stickers = ['a', 'b', 'c', 'c'].map((theme, i) => ({ id: `${i}`, nom: '', theme }))
   const vus = new Set<string>()
   for (let n = 0; n < 40; n++) {
-    const deux = themesProposes(restants, n)
+    const gagnes = Array.from({ length: n }, (_, i) => `autre${i}`)
+    const deux = themesProposes(stickers, gagnes)
     assert.equal(new Set(deux).size, 2)
-    assert.deepEqual(themesProposes(restants, n), deux)
+    assert.deepEqual(themesProposes(stickers, gagnes), deux)
     deux.forEach((t) => vus.add(t))
   }
   assert.equal(vus.size, 3)
-  assert.deepEqual(themesProposes(restants.slice(2), 5), ['c'])
-  assert.deepEqual(themesProposes([], 5), [])
+  assert.deepEqual(themesProposes(stickers, ['0', '1']), ['c'])
+  assert.deepEqual(themesProposes(stickers, ['0', '1', '2', '3']), [])
+})
+
+test('jamais le thème où l’enfant a le plus de stickers, sauf s’il le faut', () => {
+  const themes = ['a', 'a', 'a', 'b', 'b', 'b', 'c', 'c', 'c', 'd', 'd', 'd']
+  const stickers = themes.map((theme, i) => ({ id: `${i}`, nom: '', theme }))
+  // « a » en a 2, « b » 1 : on propose deux parmi « b », « c », « d », sans jamais « a ».
+  for (let k = 0; k < 30; k++) {
+    const gagnes = ['0', '1', '3', ...Array.from({ length: k }, (_, i) => `x${i}`)]
+    assert.ok(!themesProposes(stickers, gagnes).includes('a'))
+  }
+  // « a » et « b » à égalité en tête : on prend « c » et « d ».
+  assert.deepEqual(themesProposes(stickers, ['0', '3']).sort(), ['c', 'd'])
+  // Un seul thème en dessous : il faut bien compléter avec un des premiers.
+  assert.deepEqual(themesProposes(stickers, ['0', '3', '6']).sort().includes('d'), true)
+  // Tous à égalité : n'importe lesquels.
+  assert.equal(themesProposes(stickers, ['0', '3', '6', '9']).length, 2)
+  // Plus que deux thèmes pas finis : les deux, même si l'un est en tête.
+  assert.deepEqual(themesProposes(stickers, ['0', '1', '2', '3', '4', '5', '6']).sort(), ['c', 'd'])
 })

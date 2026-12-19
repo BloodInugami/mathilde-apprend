@@ -47,7 +47,7 @@ export function choixStickers(fini: () => void) {
 
   function choisir() {
     const nombre = cadeauxPrets()
-    const themes = themesProposes(manquants(), stickersGagnes().length)
+    const themes = themesProposes(STICKERS, stickersGagnes())
     zone.replaceChildren(
       h('p', {}, nombre > 1 ? `🎁 Choisis tes ${nombre} stickers !` : '🎁 Choisis ton sticker !'),
       h(

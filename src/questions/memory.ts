@@ -44,7 +44,6 @@ export const memory: TypeQuestion<QuestionMemory> = {
   afficher(q, { repondre }) {
     let premiere: Carte | undefined
     let attente = false
-    let rates = 0
     let restantes = q.paires.length
 
     function toucher(carte: Carte) {
@@ -61,9 +60,9 @@ export const memory: TypeQuestion<QuestionMemory> = {
         for (const c of deux) c.bouton.classList.add('trouvee')
         if (--restantes > 0) return sons.range()
         for (const c of cartes) c.bouton.disabled = true
-        return repondre(rates <= q.paires.length)
+        // Toujours réussi, même après plusieurs essais : l'enfant a trouvé toutes les paires.
+        return repondre(true)
       }
-      rates++
       attente = true
       setTimeout(() => {
         attente = false
@@ -82,6 +81,4 @@ export const memory: TypeQuestion<QuestionMemory> = {
   texte: (q) => q.consigne,
   solution: (q) => textePaires(q.paires),
   rappel: () => 'Toutes les paires sont trouvées.',
-  // Même avec beaucoup d'essais, l'enfant a tout trouvé.
-  toujoursFini: 'Tu as tout trouvé !',
 }

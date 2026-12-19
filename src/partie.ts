@@ -35,13 +35,19 @@ export function choisirQuestions(
 
 /**
  * Deux thèmes à proposer, parmi ceux qui ont encore des stickers à gagner.
+ * Jamais celui où l'enfant a déjà le plus de stickers, sauf s'il n'y a pas assez d'autres thèmes
+ * (tous à égalité, ou un seul autre thème pas fini).
  * La graine (le nombre de stickers gagnés) garde les mêmes si on quitte l'écran et qu'on revient.
  */
-export function themesProposes(restants: readonly Sticker[], graine: number): string[] {
-  let n = graine + 1
+export function themesProposes(stickers: readonly Sticker[], gagnes: readonly string[]): string[] {
+  let n = gagnes.length + 1
   const hasard = () => (n = (n * 48271) % 2147483647) / 2147483647
   hasard()
-  return melanger([...new Set(restants.map((s) => s.theme))], hasard).slice(0, 2)
+  const deja = new Set(gagnes)
+  const pasFinis = melanger([...new Set(stickers.filter((s) => !deja.has(s.id)).map((s) => s.theme))], hasard)
+  const compte = (theme: string) => stickers.filter((s) => s.theme === theme && deja.has(s.id)).length
+  const plus = Math.max(...pasFinis.map(compte))
+  return [...pasFinis.filter((t) => compte(t) < plus), ...pasFinis.filter((t) => compte(t) === plus)].slice(0, 2)
 }
 
 /** Un sticker au hasard parmi ceux pas encore gagnés, ou rien si l'album est complet. */
