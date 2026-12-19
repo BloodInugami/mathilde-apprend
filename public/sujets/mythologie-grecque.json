@@ -1,0 +1,794 @@
+{
+  "theme": "La mythologie grecque",
+  "emoji": "🏛️",
+  "groupes": [
+    {
+      "id": "dieux",
+      "nom": "Les dieux",
+      "symbole": "⚡",
+      "couleur": "#4A7BD0",
+      "fiche": {
+        "qui": "Zeus = le roi des dieux et la foudre, Poséidon = la mer, Hadès = le monde sous la terre, Apollon = la musique et la lumière, Hermès = le messager, Héphaïstos = le feu et la forge",
+        "ou": "Zeus vit sur le mont Olympe, une très haute montagne de Grèce."
+      }
+    },
+    {
+      "id": "deesses",
+      "nom": "Les déesses",
+      "symbole": "🦉",
+      "couleur": "#E85D75",
+      "fiche": {
+        "qui": "Héra = la reine des dieux, Athéna = la sagesse, Artémis = la chasse et la lune, Aphrodite = l'amour, Déméter = le blé et les récoltes, Perséphone = la fille de Déméter"
+      }
+    },
+    {
+      "id": "creatures",
+      "nom": "Les créatures",
+      "symbole": "🐍",
+      "couleur": "#3FA66B",
+      "fiche": {
+        "qui": "Cerbère = le chien à trois têtes, Le cyclope = un seul œil, L'Hydre = le serpent à plusieurs têtes, Méduse = des serpents à la place des cheveux, Le Minotaure = une tête de taureau, Pégase = le cheval avec des ailes",
+        "heros": "Héraclès (Hercule) a vaincu l'Hydre, Persée a vaincu Méduse, Thésée a vaincu le Minotaure."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "mg01",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le roi des dieux ?",
+      "choix": [
+        "Hermès",
+        "Zeus",
+        "Hadès"
+      ],
+      "reponse": 1,
+      "explication": "Zeus est le roi des dieux. Il lance la foudre."
+    },
+    {
+      "id": "mg02",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Que lance Zeus quand il est en colère ?",
+      "choix": [
+        "des fleurs",
+        "des pommes",
+        "la foudre"
+      ],
+      "reponse": 2,
+      "explication": "Zeus lance la foudre."
+    },
+    {
+      "id": "mg03",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Où vit Zeus ?",
+      "choix": [
+        "sur le mont Olympe",
+        "au fond de la mer",
+        "dans une grotte"
+      ],
+      "reponse": 0,
+      "explication": "Zeus vit sur le mont Olympe, une très haute montagne de Grèce."
+    },
+    {
+      "id": "mg04",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le dieu de la mer ?",
+      "choix": [
+        "Apollon",
+        "Poséidon",
+        "Héphaïstos"
+      ],
+      "reponse": 1,
+      "explication": "Poséidon est le dieu de la mer."
+    },
+    {
+      "id": "mg05",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Que tient Poséidon dans sa main ?",
+      "choix": [
+        "un trident",
+        "un arc",
+        "une lyre"
+      ],
+      "reponse": 0,
+      "explication": "Poséidon tient un trident : une grande fourche à trois pointes."
+    },
+    {
+      "id": "mg06",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui règne sur le monde sous la terre ?",
+      "choix": [
+        "Zeus",
+        "Hermès",
+        "Hadès"
+      ],
+      "reponse": 2,
+      "explication": "Hadès règne sur les Enfers, le monde sous la terre."
+    },
+    {
+      "id": "mg07",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le messager des dieux ?",
+      "choix": [
+        "Hermès",
+        "Hadès",
+        "Poséidon"
+      ],
+      "reponse": 0,
+      "explication": "Hermès porte les messages des dieux. Il a des ailes à son chapeau et à ses sandales."
+    },
+    {
+      "id": "mg08",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le dieu du feu et de la forge ?",
+      "choix": [
+        "Apollon",
+        "Héphaïstos",
+        "Zeus"
+      ],
+      "reponse": 1,
+      "explication": "Héphaïstos travaille le métal avec son marteau. Il fabrique les armes des dieux."
+    },
+    {
+      "id": "mg09",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "De quel instrument joue Apollon ?",
+      "choix": [
+        "du tambour",
+        "de la trompette",
+        "de la lyre"
+      ],
+      "reponse": 2,
+      "explication": "Apollon joue de la lyre. C'est le dieu de la musique et de la lumière."
+    },
+    {
+      "id": "mg10",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la reine des dieux ?",
+      "choix": [
+        "Héra",
+        "Déméter",
+        "Artémis"
+      ],
+      "reponse": 0,
+      "explication": "Héra est la reine des dieux. C'est la femme de Zeus."
+    },
+    {
+      "id": "mg11",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Quel est l'oiseau d'Héra ?",
+      "choix": [
+        "le canard",
+        "le paon",
+        "le pigeon"
+      ],
+      "reponse": 1,
+      "explication": "Le paon est l'oiseau d'Héra."
+    },
+    {
+      "id": "mg12",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Quel oiseau accompagne Athéna ?",
+      "choix": [
+        "le paon",
+        "l'aigle",
+        "la chouette"
+      ],
+      "reponse": 2,
+      "explication": "La chouette accompagne Athéna, la déesse de la sagesse."
+    },
+    {
+      "id": "mg13",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Quelle ville porte le nom d'Athéna ?",
+      "choix": [
+        "Athènes",
+        "Rome",
+        "Paris"
+      ],
+      "reponse": 0,
+      "explication": "La ville d'Athènes, en Grèce, porte le nom d'Athéna."
+    },
+    {
+      "id": "mg14",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la déesse de la chasse ?",
+      "choix": [
+        "Aphrodite",
+        "Artémis",
+        "Héra"
+      ],
+      "reponse": 1,
+      "explication": "Artémis chasse avec son arc. Elle aime la lune et les animaux sauvages."
+    },
+    {
+      "id": "mg15",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la déesse de l'amour ?",
+      "choix": [
+        "Déméter",
+        "Athéna",
+        "Aphrodite"
+      ],
+      "reponse": 2,
+      "explication": "Aphrodite est la déesse de l'amour et de la beauté."
+    },
+    {
+      "id": "mg16",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui fait pousser le blé ?",
+      "choix": [
+        "Déméter",
+        "Aphrodite",
+        "Artémis"
+      ],
+      "reponse": 0,
+      "explication": "Déméter est la déesse des récoltes. Elle fait pousser le blé."
+    },
+    {
+      "id": "mg17",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la fille de Déméter ?",
+      "choix": [
+        "Héra",
+        "Perséphone",
+        "Athéna"
+      ],
+      "reponse": 1,
+      "explication": "Perséphone est la fille de Déméter."
+    },
+    {
+      "id": "mg18",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Perséphone part chez Hadès. Déméter est triste et rien ne pousse. C'est quelle saison ?",
+      "choix": [
+        "l'été",
+        "le printemps",
+        "l'hiver"
+      ],
+      "reponse": 2,
+      "explication": "C'est l'hiver. Quand Perséphone revient, Déméter est contente : c'est le printemps."
+    },
+    {
+      "id": "mg19",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Combien de têtes a Cerbère ?",
+      "choix": [
+        "3",
+        "1",
+        "7"
+      ],
+      "reponse": 0,
+      "explication": "Cerbère est un chien à trois têtes. Il garde la porte des Enfers."
+    },
+    {
+      "id": "mg20",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Combien d'yeux a un cyclope ?",
+      "choix": [
+        "2",
+        "1",
+        "3"
+      ],
+      "reponse": 1,
+      "explication": "Un cyclope est un géant avec un seul œil, au milieu du front."
+    },
+    {
+      "id": "mg21",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Qu'a Méduse à la place des cheveux ?",
+      "choix": [
+        "des plumes",
+        "des fleurs",
+        "des serpents"
+      ],
+      "reponse": 2,
+      "explication": "Méduse a des serpents à la place des cheveux. Qui la regarde devient une statue de pierre."
+    },
+    {
+      "id": "mg22",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Où vit le Minotaure ?",
+      "choix": [
+        "dans un labyrinthe",
+        "dans la mer",
+        "sur une montagne"
+      ],
+      "reponse": 0,
+      "explication": "Le Minotaure vit dans un labyrinthe, plein de couloirs où l'on se perd."
+    },
+    {
+      "id": "mg23",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Quelle tête a le Minotaure ?",
+      "choix": [
+        "une tête de lion",
+        "une tête de taureau",
+        "une tête d'aigle"
+      ],
+      "reponse": 1,
+      "explication": "Le Minotaure a une tête de taureau et un corps d'homme."
+    },
+    {
+      "id": "mg24",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Qu'a Pégase de spécial ?",
+      "choix": [
+        "trois têtes",
+        "un seul œil",
+        "des ailes"
+      ],
+      "reponse": 2,
+      "explication": "Pégase est un cheval qui a des ailes. Il vole dans le ciel."
+    },
+    {
+      "id": "mg25",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "On coupe une tête de l'Hydre. Que se passe-t-il ?",
+      "choix": [
+        "deux têtes repoussent",
+        "elle s'endort",
+        "elle s'envole"
+      ],
+      "reponse": 0,
+      "explication": "Deux têtes repoussent ! Le héros Héraclès, qu'on appelle aussi Hercule, a quand même vaincu l'Hydre."
+    },
+    {
+      "id": "mg26",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Qui a vaincu le Minotaure ?",
+      "choix": [
+        "Zeus",
+        "Thésée",
+        "Hermès"
+      ],
+      "reponse": 1,
+      "explication": "Le héros Thésée a vaincu le Minotaure. Il a retrouvé la sortie du labyrinthe grâce au fil d'Ariane."
+    },
+    {
+      "id": "mg27",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Qui a vaincu Méduse ?",
+      "choix": [
+        "Apollon",
+        "Hadès",
+        "Persée"
+      ],
+      "reponse": 2,
+      "explication": "Le héros Persée a vaincu Méduse. Il la regardait dans son bouclier, comme dans un miroir."
+    },
+    {
+      "id": "mg28",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Cerbère est le chien de qui ?",
+      "choix": [
+        "Hadès",
+        "Poséidon",
+        "Apollon"
+      ],
+      "reponse": 0,
+      "explication": "Cerbère est le chien d'Hadès. Il garde la porte des Enfers."
+    },
+    {
+      "id": "mg29",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Zeus. Il tient la foudre.",
+      "choix": [
+        "Hadès",
+        "Zeus",
+        "Hermès"
+      ],
+      "reponse": 1,
+      "explication": "Zeus tient la foudre."
+    },
+    {
+      "id": "mg30",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Poséidon. Il tient un trident.",
+      "choix": [
+        "Zeus",
+        "Héphaïstos",
+        "Poséidon"
+      ],
+      "reponse": 2,
+      "explication": "Poséidon tient un trident."
+    },
+    {
+      "id": "mg31",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Apollon. Il a une lyre.",
+      "choix": [
+        "Apollon",
+        "Hermès",
+        "Hadès"
+      ],
+      "reponse": 0,
+      "explication": "Apollon a une lyre et le soleil derrière lui."
+    },
+    {
+      "id": "mg32",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Héphaïstos. Il tient un marteau.",
+      "choix": [
+        "Poséidon",
+        "Héphaïstos",
+        "Zeus"
+      ],
+      "reponse": 1,
+      "explication": "Héphaïstos tient son marteau de forgeron."
+    },
+    {
+      "id": "mg33",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Athéna. Elle a un casque et une chouette.",
+      "choix": [
+        "Héra",
+        "Déméter",
+        "Athéna"
+      ],
+      "reponse": 2,
+      "explication": "Athéna a un casque et une chouette."
+    },
+    {
+      "id": "mg34",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Héra. Elle a des plumes de paon.",
+      "choix": [
+        "Héra",
+        "Aphrodite",
+        "Perséphone"
+      ],
+      "reponse": 0,
+      "explication": "Héra a des plumes de paon."
+    },
+    {
+      "id": "mg35",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Déméter. Elle a des épis de blé.",
+      "choix": [
+        "Artémis",
+        "Déméter",
+        "Athéna"
+      ],
+      "reponse": 1,
+      "explication": "Déméter a des épis de blé."
+    },
+    {
+      "id": "mg36",
+      "type": "symbole",
+      "groupe": "creatures",
+      "question": "Touche Cerbère, le chien à trois têtes.",
+      "choix": [
+        "Pégase",
+        "Minotaure",
+        "Cerbère"
+      ],
+      "reponse": 2,
+      "explication": "Cerbère a trois têtes."
+    },
+    {
+      "id": "mg37",
+      "type": "symbole",
+      "groupe": "creatures",
+      "question": "Touche Méduse. Elle a des serpents à la place des cheveux.",
+      "choix": [
+        "Méduse",
+        "Hydre",
+        "Cyclope"
+      ],
+      "reponse": 0,
+      "explication": "Méduse a des serpents à la place des cheveux."
+    },
+    {
+      "id": "mg38",
+      "type": "symbole",
+      "groupe": "creatures",
+      "question": "Touche Pégase, le cheval avec des ailes.",
+      "choix": [
+        "Cerbère",
+        "Pégase",
+        "Minotaure"
+      ],
+      "reponse": 1,
+      "explication": "Pégase est un cheval avec des ailes."
+    },
+    {
+      "id": "mg39",
+      "type": "vrai_faux",
+      "question": "Zeus, Poséidon et Hadès sont frères.",
+      "reponse": true,
+      "explication": "Oui, Zeus, Poséidon et Hadès sont trois frères.",
+      "groupe": "dieux"
+    },
+    {
+      "id": "mg40",
+      "type": "vrai_faux",
+      "question": "Apollon et Artémis sont jumeaux.",
+      "reponse": true,
+      "explication": "Oui, Apollon et Artémis sont frère et sœur jumeaux."
+    },
+    {
+      "id": "mg41",
+      "type": "vrai_faux",
+      "question": "Pégase a trois têtes.",
+      "reponse": false,
+      "explication": "Non : Pégase est un cheval avec des ailes. C'est Cerbère qui a trois têtes.",
+      "groupe": "creatures"
+    },
+    {
+      "id": "mg42",
+      "type": "vrai_faux",
+      "question": "Hermès est très lent.",
+      "reponse": false,
+      "explication": "Non : Hermès est très rapide, grâce à ses sandales avec des ailes.",
+      "groupe": "dieux"
+    },
+    {
+      "id": "mg43",
+      "type": "vrai_faux",
+      "question": "Aphrodite est née dans l'écume de la mer.",
+      "reponse": true,
+      "explication": "Oui, dans l'histoire, Aphrodite est sortie de l'écume de la mer.",
+      "groupe": "deesses"
+    },
+    {
+      "id": "mg44",
+      "type": "trou",
+      "groupe": "creatures",
+      "phrase": "Le Minotaure vit dans un ___.",
+      "choix": [
+        "château",
+        "labyrinthe",
+        "bateau"
+      ],
+      "reponse": 1,
+      "explication": "Le Minotaure vit dans un labyrinthe."
+    },
+    {
+      "id": "mg45",
+      "type": "trou",
+      "groupe": "dieux",
+      "phrase": "Poséidon est le dieu de la ___.",
+      "choix": [
+        "forêt",
+        "neige",
+        "mer"
+      ],
+      "reponse": 2,
+      "explication": "Poséidon est le dieu de la mer."
+    },
+    {
+      "id": "mg46",
+      "type": "trou",
+      "groupe": "deesses",
+      "phrase": "Athéna est la déesse de la ___.",
+      "choix": [
+        "sagesse",
+        "mer",
+        "chasse"
+      ],
+      "reponse": 0,
+      "explication": "Athéna est la déesse de la sagesse : elle est très intelligente."
+    },
+    {
+      "id": "mg47",
+      "type": "relier",
+      "groupe": "dieux",
+      "consigne": "Relie chaque dieu à son objet.",
+      "paires": [
+        [
+          "Zeus",
+          "la foudre"
+        ],
+        [
+          "Poséidon",
+          "le trident"
+        ],
+        [
+          "Apollon",
+          "la lyre"
+        ],
+        [
+          "Héphaïstos",
+          "le marteau"
+        ]
+      ]
+    },
+    {
+      "id": "mg48",
+      "type": "relier",
+      "groupe": "deesses",
+      "consigne": "Relie chaque déesse à ce qu'elle aime.",
+      "paires": [
+        [
+          "Athéna",
+          "la chouette"
+        ],
+        [
+          "Héra",
+          "le paon"
+        ],
+        [
+          "Déméter",
+          "le blé"
+        ],
+        [
+          "Artémis",
+          "la chasse"
+        ]
+      ]
+    },
+    {
+      "id": "mg49",
+      "type": "tri",
+      "consigne": "Range chacun dans la bonne maison.",
+      "cases": [
+        "dieux",
+        "deesses",
+        "creatures"
+      ],
+      "elements": [
+        {
+          "label": "Zeus",
+          "case": "dieux"
+        },
+        {
+          "label": "Poséidon",
+          "case": "dieux"
+        },
+        {
+          "label": "Hermès",
+          "case": "dieux"
+        },
+        {
+          "label": "Héra",
+          "case": "deesses"
+        },
+        {
+          "label": "Athéna",
+          "case": "deesses"
+        },
+        {
+          "label": "Artémis",
+          "case": "deesses"
+        },
+        {
+          "label": "Cerbère",
+          "case": "creatures"
+        },
+        {
+          "label": "Méduse",
+          "case": "creatures"
+        },
+        {
+          "label": "Pégase",
+          "case": "creatures"
+        }
+      ]
+    },
+    {
+      "id": "mg50",
+      "type": "tri",
+      "consigne": "Range chacun dans la bonne maison.",
+      "cases": [
+        "dieux",
+        "deesses",
+        "creatures"
+      ],
+      "elements": [
+        {
+          "label": "Hadès",
+          "case": "dieux"
+        },
+        {
+          "label": "Apollon",
+          "case": "dieux"
+        },
+        {
+          "label": "Héphaïstos",
+          "case": "dieux"
+        },
+        {
+          "label": "Aphrodite",
+          "case": "deesses"
+        },
+        {
+          "label": "Déméter",
+          "case": "deesses"
+        },
+        {
+          "label": "Perséphone",
+          "case": "deesses"
+        },
+        {
+          "label": "Cyclope",
+          "case": "creatures"
+        },
+        {
+          "label": "Hydre",
+          "case": "creatures"
+        },
+        {
+          "label": "Minotaure",
+          "case": "creatures"
+        }
+      ]
+    },
+    {
+      "id": "mg51",
+      "type": "memory",
+      "groupe": "creatures",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "Cerbère",
+          "3 têtes"
+        ],
+        [
+          "Cyclope",
+          "1 œil"
+        ],
+        [
+          "Pégase",
+          "des ailes"
+        ],
+        [
+          "Méduse",
+          "des serpents"
+        ]
+      ]
+    },
+    {
+      "id": "mg52",
+      "type": "ordre",
+      "groupe": "creatures",
+      "consigne": "Range du moins de têtes au plus de têtes.",
+      "elements": [
+        "Pégase",
+        "Cerbère",
+        "Hydre"
+      ]
+    }
+  ],
+  "recompenses": {
+    "bonbons_par_bonne_reponse": 1,
+    "bonbons_bonus_partie_parfaite": 3,
+    "stickers_bonus_partie_parfaite": 1,
+    "questions_par_partie": 10
+  }
+}

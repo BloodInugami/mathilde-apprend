@@ -16,7 +16,7 @@ test('un coffre toutes les 10 cases, et le grand trésor à la case 30', () => {
     const { bonbons } = tresorDe(10)!
     assert.ok(Number.isInteger(bonbons) && bonbons >= 10 && bonbons <= 20)
   }
-  assert.deepEqual(tresorDe(30), { bonbons: 5, stickers: 1, legendaire: true, grand: true })
+  assert.deepEqual(tresorDe(30), { bonbons: 25, stickers: 1, legendaire: true, grand: true })
   assert.equal(avantCoffre(0), 10)
   assert.equal(avantCoffre(17), 3)
 })

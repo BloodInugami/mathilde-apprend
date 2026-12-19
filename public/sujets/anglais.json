@@ -29,6 +29,15 @@
       "fiche": {
         "mots": "{hello} = bonjour, {goodbye} = au revoir, {thank you} = merci, {please} = s'il te plaît, {yes} = oui, {no} = non, {sorry} = pardon, {good night} = bonne nuit"
       }
+    },
+    {
+      "id": "animaux",
+      "nom": "Les animaux",
+      "symbole": "🐾",
+      "couleur": "#E8A33D",
+      "fiche": {
+        "mots": "{cat} = chat, {dog} = chien, {bird} = oiseau, {fish} = poisson, {horse} = cheval, {cow} = vache, {pig} = cochon, {sheep} = mouton, {duck} = canard, {rabbit} = lapin, {mouse} = souris, {frog} = grenouille, {lion} = lion, {tiger} = tigre, {elephant} = éléphant, {monkey} = singe, {bear} = ours, {snake} = serpent, {turtle} = tortue, {butterfly} = papillon"
+      }
     }
   ],
   "questions": [
@@ -1505,6 +1514,744 @@
           "{good night}",
           "bonne nuit"
         ]
+      ]
+    },
+    {
+      "id": "en97",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « chat » en anglais ?",
+      "choix": [
+        "{cow}",
+        "{cat}",
+        "{frog}"
+      ],
+      "reponse": 1,
+      "explication": "« Chat » se dit {cat} en anglais."
+    },
+    {
+      "id": "en98",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « chien » en anglais ?",
+      "choix": [
+        "{turtle}",
+        "{fish}",
+        "{dog}"
+      ],
+      "reponse": 2,
+      "explication": "« Chien » se dit {dog} en anglais."
+    },
+    {
+      "id": "en99",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « oiseau » en anglais ?",
+      "choix": [
+        "{butterfly}",
+        "{bird}",
+        "{dog}"
+      ],
+      "reponse": 1,
+      "explication": "« Oiseau » se dit {bird} en anglais."
+    },
+    {
+      "id": "en100",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « poisson » en anglais ?",
+      "choix": [
+        "{fish}",
+        "{bird}",
+        "{dog}"
+      ],
+      "reponse": 0,
+      "explication": "« Poisson » se dit {fish} en anglais."
+    },
+    {
+      "id": "en101",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « cheval » en anglais ?",
+      "choix": [
+        "{duck}",
+        "{bird}",
+        "{horse}"
+      ],
+      "reponse": 2,
+      "explication": "« Cheval » se dit {horse} en anglais."
+    },
+    {
+      "id": "en102",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « vache » en anglais ?",
+      "choix": [
+        "{dog}",
+        "{fish}",
+        "{cow}"
+      ],
+      "reponse": 2,
+      "explication": "« Vache » se dit {cow} en anglais."
+    },
+    {
+      "id": "en103",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « cochon » en anglais ?",
+      "choix": [
+        "{butterfly}",
+        "{tiger}",
+        "{pig}"
+      ],
+      "reponse": 2,
+      "explication": "« Cochon » se dit {pig} en anglais."
+    },
+    {
+      "id": "en104",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « mouton » en anglais ?",
+      "choix": [
+        "{turtle}",
+        "{dog}",
+        "{sheep}"
+      ],
+      "reponse": 2,
+      "explication": "« Mouton » se dit {sheep} en anglais."
+    },
+    {
+      "id": "en105",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « canard » en anglais ?",
+      "choix": [
+        "{elephant}",
+        "{duck}",
+        "{horse}"
+      ],
+      "reponse": 1,
+      "explication": "« Canard » se dit {duck} en anglais."
+    },
+    {
+      "id": "en106",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Comment dit-on « lapin » en anglais ?",
+      "choix": [
+        "{butterfly}",
+        "{rabbit}",
+        "{mouse}"
+      ],
+      "reponse": 1,
+      "explication": "« Lapin » se dit {rabbit} en anglais."
+    },
+    {
+      "id": "en107",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Que veut dire {mouse} ?",
+      "choix": [
+        "le cochon",
+        "la souris",
+        "le poisson"
+      ],
+      "reponse": 1,
+      "explication": "{Mouse} veut dire « la souris »."
+    },
+    {
+      "id": "en108",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Que veut dire {frog} ?",
+      "choix": [
+        "la tortue",
+        "la grenouille",
+        "l'oiseau"
+      ],
+      "reponse": 1,
+      "explication": "{Frog} veut dire « la grenouille »."
+    },
+    {
+      "id": "en109",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Que veut dire {monkey} ?",
+      "choix": [
+        "l'ours",
+        "le singe",
+        "le lapin"
+      ],
+      "reponse": 1,
+      "explication": "{Monkey} veut dire « le singe »."
+    },
+    {
+      "id": "en110",
+      "type": "qcm",
+      "groupe": "animaux",
+      "question": "Que veut dire {tiger} ?",
+      "choix": [
+        "le tigre",
+        "la souris",
+        "le singe"
+      ],
+      "reponse": 0,
+      "explication": "{Tiger} veut dire « le tigre »."
+    },
+    {
+      "id": "en111",
+      "type": "symbole",
+      "groupe": "animaux",
+      "question": "Touche l'animal : {elephant}.",
+      "choix": [
+        "🐸",
+        "🐰",
+        "🐘"
+      ],
+      "reponse": 2,
+      "explication": "{Elephant}, c'est l'éléphant 🐘."
+    },
+    {
+      "id": "en112",
+      "type": "symbole",
+      "groupe": "animaux",
+      "question": "Touche l'animal : {monkey}.",
+      "choix": [
+        "🐵",
+        "🐑",
+        "🐦"
+      ],
+      "reponse": 0,
+      "explication": "{Monkey}, c'est le singe 🐵."
+    },
+    {
+      "id": "en113",
+      "type": "symbole",
+      "groupe": "animaux",
+      "question": "Touche l'animal : {bear}.",
+      "choix": [
+        "🐻",
+        "🐵",
+        "🐍"
+      ],
+      "reponse": 0,
+      "explication": "{Bear}, c'est l'ours 🐻."
+    },
+    {
+      "id": "en114",
+      "type": "symbole",
+      "groupe": "animaux",
+      "question": "Touche l'animal : {snake}.",
+      "choix": [
+        "🐦",
+        "🐰",
+        "🐍"
+      ],
+      "reponse": 2,
+      "explication": "{Snake}, c'est le serpent 🐍."
+    },
+    {
+      "id": "en115",
+      "type": "symbole",
+      "groupe": "animaux",
+      "question": "Touche l'animal : {turtle}.",
+      "choix": [
+        "🐭",
+        "🐮",
+        "🐢"
+      ],
+      "reponse": 2,
+      "explication": "{Turtle}, c'est la tortue 🐢."
+    },
+    {
+      "id": "en116",
+      "type": "symbole",
+      "groupe": "animaux",
+      "question": "Touche l'animal : {butterfly}.",
+      "choix": [
+        "🐯",
+        "🦋",
+        "🐶"
+      ],
+      "reponse": 1,
+      "explication": "{Butterfly}, c'est le papillon 🦋."
+    },
+    {
+      "id": "en117",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{cat}",
+      "choix": [
+        "🐱",
+        "🐸",
+        "🐢"
+      ],
+      "reponse": 0,
+      "explication": "{Cat}, c'est le chat 🐱."
+    },
+    {
+      "id": "en118",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{pig}",
+      "choix": [
+        "🐻",
+        "🐵",
+        "🐷"
+      ],
+      "reponse": 2,
+      "explication": "{Pig}, c'est le cochon 🐷."
+    },
+    {
+      "id": "en119",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{sheep}",
+      "choix": [
+        "🐰",
+        "🐑",
+        "🐻"
+      ],
+      "reponse": 1,
+      "explication": "{Sheep}, c'est le mouton 🐑."
+    },
+    {
+      "id": "en120",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{rabbit}",
+      "choix": [
+        "🐰",
+        "🐶",
+        "🐭"
+      ],
+      "reponse": 0,
+      "explication": "{Rabbit}, c'est le lapin 🐰."
+    },
+    {
+      "id": "en121",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{mouse}",
+      "choix": [
+        "🐭",
+        "🐰",
+        "🐯"
+      ],
+      "reponse": 0,
+      "explication": "{Mouse}, c'est la souris 🐭."
+    },
+    {
+      "id": "en122",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{frog}",
+      "choix": [
+        "🐵",
+        "🐸",
+        "🐱"
+      ],
+      "reponse": 1,
+      "explication": "{Frog}, c'est la grenouille 🐸."
+    },
+    {
+      "id": "en123",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{lion}",
+      "choix": [
+        "🐟",
+        "🐻",
+        "🦁"
+      ],
+      "reponse": 2,
+      "explication": "{Lion}, c'est le lion 🦁."
+    },
+    {
+      "id": "en124",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{tiger}",
+      "choix": [
+        "🐰",
+        "🐯",
+        "🐴"
+      ],
+      "reponse": 1,
+      "explication": "{Tiger}, c'est le tigre 🐯."
+    },
+    {
+      "id": "en125",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{elephant}",
+      "choix": [
+        "🦋",
+        "🐘",
+        "🦁"
+      ],
+      "reponse": 1,
+      "explication": "{Elephant}, c'est l'éléphant 🐘."
+    },
+    {
+      "id": "en126",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{monkey}",
+      "choix": [
+        "🐵",
+        "🐘",
+        "🐮"
+      ],
+      "reponse": 0,
+      "explication": "{Monkey}, c'est le singe 🐵."
+    },
+    {
+      "id": "en127",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{bear}",
+      "choix": [
+        "🐻",
+        "🐴",
+        "🐯"
+      ],
+      "reponse": 0,
+      "explication": "{Bear}, c'est l'ours 🐻."
+    },
+    {
+      "id": "en128",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{snake}",
+      "choix": [
+        "🐍",
+        "🐯",
+        "🐸"
+      ],
+      "reponse": 0,
+      "explication": "{Snake}, c'est le serpent 🐍."
+    },
+    {
+      "id": "en129",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{turtle}",
+      "choix": [
+        "🐑",
+        "🐴",
+        "🐢"
+      ],
+      "reponse": 2,
+      "explication": "{Turtle}, c'est la tortue 🐢."
+    },
+    {
+      "id": "en130",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{butterfly}",
+      "choix": [
+        "🐴",
+        "🦋",
+        "🐑"
+      ],
+      "reponse": 1,
+      "explication": "{Butterfly}, c'est le papillon 🦋."
+    },
+    {
+      "id": "en131",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{bird}",
+      "choix": [
+        "🐱",
+        "🐦",
+        "🐻"
+      ],
+      "reponse": 1,
+      "explication": "{Bird}, c'est l'oiseau 🐦."
+    },
+    {
+      "id": "en132",
+      "type": "ecoute",
+      "groupe": "animaux",
+      "dire": "{fish}",
+      "choix": [
+        "🐰",
+        "🐭",
+        "🐟"
+      ],
+      "reponse": 2,
+      "explication": "{Fish}, c'est le poisson 🐟."
+    },
+    {
+      "id": "en133",
+      "type": "memory",
+      "groupe": "animaux",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "{cat}",
+          "🐱"
+        ],
+        [
+          "{dog}",
+          "🐶"
+        ],
+        [
+          "{cow}",
+          "🐮"
+        ],
+        [
+          "{pig}",
+          "🐷"
+        ]
+      ]
+    },
+    {
+      "id": "en134",
+      "type": "memory",
+      "groupe": "animaux",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "{lion}",
+          "🦁"
+        ],
+        [
+          "{tiger}",
+          "🐯"
+        ],
+        [
+          "{bear}",
+          "🐻"
+        ],
+        [
+          "{monkey}",
+          "🐵"
+        ],
+        [
+          "{elephant}",
+          "🐘"
+        ]
+      ]
+    },
+    {
+      "id": "en135",
+      "type": "memory",
+      "groupe": "animaux",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "{frog}",
+          "🐸"
+        ],
+        [
+          "{turtle}",
+          "🐢"
+        ],
+        [
+          "{snake}",
+          "🐍"
+        ],
+        [
+          "{butterfly}",
+          "🦋"
+        ]
+      ]
+    },
+    {
+      "id": "en136",
+      "type": "relier",
+      "groupe": "animaux",
+      "consigne": "Relie chaque mot anglais au mot français.",
+      "paires": [
+        [
+          "{horse}",
+          "cheval"
+        ],
+        [
+          "{sheep}",
+          "mouton"
+        ],
+        [
+          "{duck}",
+          "canard"
+        ],
+        [
+          "{rabbit}",
+          "lapin"
+        ]
+      ]
+    },
+    {
+      "id": "en137",
+      "type": "relier",
+      "groupe": "animaux",
+      "consigne": "Relie chaque mot anglais au mot français.",
+      "paires": [
+        [
+          "{bird}",
+          "oiseau"
+        ],
+        [
+          "{fish}",
+          "poisson"
+        ],
+        [
+          "{mouse}",
+          "souris"
+        ],
+        [
+          "{frog}",
+          "grenouille"
+        ]
+      ]
+    },
+    {
+      "id": "en138",
+      "type": "vrai_faux",
+      "groupe": "animaux",
+      "question": "{Dog} veut dire chien.",
+      "reponse": true,
+      "explication": "Oui, {dog} veut dire chien."
+    },
+    {
+      "id": "en139",
+      "type": "vrai_faux",
+      "groupe": "animaux",
+      "question": "{Cat} veut dire vache.",
+      "reponse": false,
+      "explication": "Non : {cat} veut dire chat. La vache, c'est {cow}."
+    },
+    {
+      "id": "en140",
+      "type": "vrai_faux",
+      "groupe": "animaux",
+      "question": "{Butterfly} veut dire papillon.",
+      "reponse": true,
+      "explication": "Oui, {butterfly} veut dire papillon."
+    },
+    {
+      "id": "en141",
+      "type": "trou",
+      "groupe": "animaux",
+      "phrase": "Le chat fait miaou. En anglais, le chat, c'est ___.",
+      "choix": [
+        "{cat}",
+        "{cow}",
+        "{duck}"
+      ],
+      "reponse": 0,
+      "explication": "Le chat, c'est {cat}."
+    },
+    {
+      "id": "en142",
+      "type": "trou",
+      "groupe": "animaux",
+      "phrase": "Le canard fait coin-coin. En anglais, le canard, c'est ___.",
+      "choix": [
+        "{dog}",
+        "{duck}",
+        "{bear}"
+      ],
+      "reponse": 1,
+      "explication": "Le canard, c'est {duck}."
+    },
+    {
+      "id": "en143",
+      "type": "tri",
+      "consigne": "Range chaque mot dans la bonne maison.",
+      "cases": [
+        "animaux",
+        "couleurs",
+        "nombres"
+      ],
+      "elements": [
+        {
+          "label": "{cat}",
+          "case": "animaux"
+        },
+        {
+          "label": "{lion}",
+          "case": "animaux"
+        },
+        {
+          "label": "{frog}",
+          "case": "animaux"
+        },
+        {
+          "label": "{red}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{green}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{white}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{two}",
+          "case": "nombres"
+        },
+        {
+          "label": "{five}",
+          "case": "nombres"
+        },
+        {
+          "label": "{nine}",
+          "case": "nombres"
+        }
+      ]
+    },
+    {
+      "id": "en144",
+      "type": "tri",
+      "consigne": "Range chaque mot dans la bonne maison.",
+      "cases": [
+        "animaux",
+        "mots",
+        "couleurs"
+      ],
+      "elements": [
+        {
+          "label": "{dog}",
+          "case": "animaux"
+        },
+        {
+          "label": "{bear}",
+          "case": "animaux"
+        },
+        {
+          "label": "{snake}",
+          "case": "animaux"
+        },
+        {
+          "label": "{hello}",
+          "case": "mots"
+        },
+        {
+          "label": "{yes}",
+          "case": "mots"
+        },
+        {
+          "label": "{please}",
+          "case": "mots"
+        },
+        {
+          "label": "{blue}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{pink}",
+          "case": "couleurs"
+        },
+        {
+          "label": "{black}",
+          "case": "couleurs"
+        }
       ]
     }
   ],

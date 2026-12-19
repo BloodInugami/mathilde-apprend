@@ -33,7 +33,7 @@ export const BONBONS_COFFRE = { min: 10, max: 20 }
 
 /** Ce que le dragon trouve en arrivant sur cette case. */
 export function tresorDe(pas: number, hasard = Math.random): Tresor | undefined {
-  if (pas > 0 && pas % CASES === 0) return { bonbons: 5, stickers: 1, legendaire: true, grand: true }
+  if (pas > 0 && pas % CASES === 0) return { bonbons: 25, stickers: 1, legendaire: true, grand: true }
   if (pas > 0 && pas % ENTRE_COFFRES === 0) {
     const { min, max } = BONBONS_COFFRE
     return { bonbons: min + Math.floor(hasard() * (max - min + 1)), stickers: 0, legendaire: false, grand: false }

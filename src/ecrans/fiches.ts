@@ -19,6 +19,8 @@ const RUBRIQUES: Record<string, [string, string]> = {
   mots: ['Les mots', '🔤'],
   astuce: ["L'astuce", '💡'],
   doubles: ['Les doubles', '👯'],
+  qui: ['Qui fait quoi ?', '✨'],
+  heros: ['Les héros', '🛡️'],
 }
 const PRINCIPALES = ['lieu', 'livre', 'fete', 'symbole']
 
