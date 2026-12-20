@@ -164,6 +164,8 @@ N'utilise que des dessins que tu as le droit de publier : le site est public.
 
 Dans l'espace parent (l'icône de réglages en bas de l'accueil), « Sauvegarder » enregistre un fichier dans les téléchargements. « Restaurer une sauvegarde » le reprend, après une confirmation. Le fichier reste sur l'appareil : pour le garder ailleurs, copie-le toi-même.
 
+Toujours dans l'espace parent, « Image de l'accueil » choisit entre le soir de Noël (neige, Tiflamme en bonnet) et l'arc-en-ciel. Le choix vaut pour ce téléphone. Les deux décors sont dans `src/decor.ts`, le bonnet dans `src/mascotte.ts`.
+
 ## Réglages
 
 - Code de l'espace parent : `CODE_PARENT` dans `src/reglages.ts`.
