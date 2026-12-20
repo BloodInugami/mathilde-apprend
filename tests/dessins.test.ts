@@ -8,4 +8,5 @@ test('retrouve un dessin malgré les articles, accents et précisions', () => {
   assert.equal(nomDuDessin('croissant et étoile', dispo), 'croissant')
   assert.equal(nomDuDessin('menorah (chandelier à 7 branches)', dispo), 'menorah')
   assert.equal(nomDuDessin('le baptême', dispo), undefined)
+  assert.equal(nomDuDessin("l'œil d'Horus", ['oeil-horus']), 'oeil-horus')
 })

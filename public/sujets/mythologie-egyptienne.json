@@ -1,0 +1,846 @@
+{
+  "theme": "La mythologie égyptienne",
+  "emoji": "🏺",
+  "groupes": [
+    {
+      "id": "dieux",
+      "nom": "Les dieux",
+      "symbole": "☀️",
+      "couleur": "#4A7BD0",
+      "fiche": {
+        "qui": "Rê = le soleil, Osiris = le roi des morts à la peau verte, Horus = la tête de faucon, Anubis = la tête de chacal qui protège les morts, Thot = la tête d'ibis et l'écriture, Sobek = la tête de crocodile et le Nil, Seth = le désert et les orages"
+      }
+    },
+    {
+      "id": "deesses",
+      "nom": "Les déesses",
+      "symbole": "🐱",
+      "couleur": "#E85D75",
+      "fiche": {
+        "qui": "Isis = la grande magicienne et la maman d'Horus, Bastet = la déesse chat, Sekhmet = la tête de lionne, Hathor = la musique et la joie, Maât = la plume et la vérité, Nout = le ciel plein d'étoiles"
+      }
+    },
+    {
+      "id": "tresors",
+      "nom": "Les trésors d'Égypte",
+      "symbole": "🏺",
+      "couleur": "#E8A33D",
+      "fiche": {
+        "qui": "Le pharaon = le roi de l'Égypte, Les pyramides = les tombeaux des pharaons, Le Sphinx = un corps de lion et une tête d'homme, La momie = entourée de bandelettes, Le scarabée Khépri = il pousse le soleil, L'ankh = le signe de la vie, L'œil d'Horus = il protège",
+        "ou": "L'Égypte est en Afrique. Le grand fleuve Nil la traverse, au milieu du désert."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "me01",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le dieu du soleil ?",
+      "choix": [
+        "Anubis",
+        "Rê",
+        "Sobek"
+      ],
+      "reponse": 1,
+      "explication": "Rê est le dieu du soleil. On l'écrit aussi Râ."
+    },
+    {
+      "id": "me02",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Comment Rê traverse-t-il le ciel ?",
+      "choix": [
+        "dans une barque",
+        "à cheval",
+        "à pied"
+      ],
+      "reponse": 0,
+      "explication": "Le jour, Rê traverse le ciel dans une barque."
+    },
+    {
+      "id": "me03",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Quel serpent géant attaque la barque de Rê la nuit ?",
+      "choix": [
+        "Apophis",
+        "Sobek",
+        "Horus"
+      ],
+      "reponse": 0,
+      "explication": "Chaque nuit, le serpent Apophis attaque. Rê gagne toujours, et le soleil se lève."
+    },
+    {
+      "id": "me04",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Quelle tête a Horus ?",
+      "choix": [
+        "une tête de chat",
+        "une tête de faucon",
+        "une tête de crocodile"
+      ],
+      "reponse": 1,
+      "explication": "Horus a une tête de faucon, un oiseau qui vole très haut."
+    },
+    {
+      "id": "me05",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui sont les parents d'Horus ?",
+      "choix": [
+        "Isis et Osiris",
+        "Rê et Nout",
+        "Bastet et Thot"
+      ],
+      "reponse": 0,
+      "explication": "Horus est le fils d'Isis et d'Osiris."
+    },
+    {
+      "id": "me06",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le roi du monde des morts ?",
+      "choix": [
+        "Thot",
+        "Sobek",
+        "Osiris"
+      ],
+      "reponse": 2,
+      "explication": "Osiris est le roi du monde des morts. Il a la peau verte."
+    },
+    {
+      "id": "me07",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "De quelle couleur est la peau d'Osiris ?",
+      "choix": [
+        "verte",
+        "rouge",
+        "jaune"
+      ],
+      "reponse": 0,
+      "explication": "Osiris a la peau verte, comme les plantes qui repoussent."
+    },
+    {
+      "id": "me08",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Quelle tête a Anubis ?",
+      "choix": [
+        "une tête de lion",
+        "une tête d'ibis",
+        "une tête de chacal"
+      ],
+      "reponse": 2,
+      "explication": "Anubis a une tête de chacal, un animal qui ressemble à un chien."
+    },
+    {
+      "id": "me09",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Que fait Anubis ?",
+      "choix": [
+        "il protège les morts",
+        "il fait pousser le blé",
+        "il joue de la musique"
+      ],
+      "reponse": 0,
+      "explication": "Anubis protège les morts. Il aide à préparer les momies."
+    },
+    {
+      "id": "me10",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le dieu de l'écriture ?",
+      "choix": [
+        "Sobek",
+        "Thot",
+        "Rê"
+      ],
+      "reponse": 1,
+      "explication": "Thot est le dieu de l'écriture et du savoir. Il a une tête d'ibis, un oiseau au long bec."
+    },
+    {
+      "id": "me11",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Quelle tête a Sobek ?",
+      "choix": [
+        "une tête de crocodile",
+        "une tête de faucon",
+        "une tête de chat"
+      ],
+      "reponse": 0,
+      "explication": "Sobek a une tête de crocodile. C'est le dieu du Nil."
+    },
+    {
+      "id": "me12",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le frère jaloux d'Osiris, dieu du désert ?",
+      "choix": [
+        "Horus",
+        "Seth",
+        "Anubis"
+      ],
+      "reponse": 1,
+      "explication": "Seth est le dieu du désert et des orages. Il était jaloux de son frère Osiris."
+    },
+    {
+      "id": "me13",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la grande magicienne, la maman d'Horus ?",
+      "choix": [
+        "Isis",
+        "Bastet",
+        "Nout"
+      ],
+      "reponse": 0,
+      "explication": "Isis est une grande magicienne. C'est la maman d'Horus."
+    },
+    {
+      "id": "me14",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Quelle est la forme de la coiffe d'Isis ?",
+      "choix": [
+        "un trône",
+        "une étoile",
+        "une plume"
+      ],
+      "reponse": 0,
+      "explication": "Isis porte sur la tête un petit trône, le siège des rois."
+    },
+    {
+      "id": "me15",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Quelle déesse a une tête de chat ?",
+      "choix": [
+        "Sekhmet",
+        "Hathor",
+        "Bastet"
+      ],
+      "reponse": 2,
+      "explication": "Bastet est la déesse chat. Elle protège les maisons."
+    },
+    {
+      "id": "me16",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Quelle déesse a une tête de lionne ?",
+      "choix": [
+        "Sekhmet",
+        "Maât",
+        "Isis"
+      ],
+      "reponse": 0,
+      "explication": "Sekhmet a une tête de lionne. Elle est très forte."
+    },
+    {
+      "id": "me17",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la déesse de la musique et de la joie ?",
+      "choix": [
+        "Nout",
+        "Hathor",
+        "Sekhmet"
+      ],
+      "reponse": 1,
+      "explication": "Hathor est la déesse de la musique, de la danse et de la joie."
+    },
+    {
+      "id": "me18",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qu'a Hathor sur la tête ?",
+      "choix": [
+        "des cornes de vache et le soleil",
+        "une plume",
+        "des étoiles"
+      ],
+      "reponse": 0,
+      "explication": "Hathor a des cornes de vache, avec le soleil au milieu."
+    },
+    {
+      "id": "me19",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qu'a Maât dans les cheveux ?",
+      "choix": [
+        "une fleur",
+        "une plume",
+        "une couronne"
+      ],
+      "reponse": 1,
+      "explication": "Maât a une plume dans les cheveux. Elle est la déesse de la vérité et de la justice."
+    },
+    {
+      "id": "me20",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la déesse du ciel ?",
+      "choix": [
+        "Bastet",
+        "Isis",
+        "Nout"
+      ],
+      "reponse": 2,
+      "explication": "Nout est la déesse du ciel. Son corps est couvert d'étoiles."
+    },
+    {
+      "id": "me21",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Le soir, Nout avale le soleil. Que se passe-t-il le matin ?",
+      "choix": [
+        "il pleut",
+        "le soleil renaît",
+        "il neige"
+      ],
+      "reponse": 1,
+      "explication": "Le matin, le soleil renaît, et une nouvelle journée commence."
+    },
+    {
+      "id": "me22",
+      "type": "qcm",
+      "groupe": "tresors",
+      "question": "Comment s'appelle le roi de l'Égypte ancienne ?",
+      "choix": [
+        "le pharaon",
+        "le chevalier",
+        "le sultan"
+      ],
+      "reponse": 0,
+      "explication": "Le roi de l'Égypte s'appelait le pharaon."
+    },
+    {
+      "id": "me23",
+      "type": "qcm",
+      "groupe": "tresors",
+      "question": "À quoi servaient les pyramides ?",
+      "choix": [
+        "à garder le blé",
+        "à faire la fête",
+        "de tombeaux pour les pharaons"
+      ],
+      "reponse": 2,
+      "explication": "Les pyramides sont les tombeaux des pharaons."
+    },
+    {
+      "id": "me24",
+      "type": "qcm",
+      "groupe": "tresors",
+      "question": "Comment s'appelle le grand fleuve d'Égypte ?",
+      "choix": [
+        "le Rhône",
+        "le Nil",
+        "la Seine"
+      ],
+      "reponse": 1,
+      "explication": "Le Nil est le grand fleuve d'Égypte. Sans lui, rien ne pousserait dans le désert."
+    },
+    {
+      "id": "me25",
+      "type": "qcm",
+      "groupe": "tresors",
+      "question": "Comment s'appelle l'écriture en petits dessins des Égyptiens ?",
+      "choix": [
+        "les hiéroglyphes",
+        "les lettres",
+        "les chiffres"
+      ],
+      "reponse": 0,
+      "explication": "Les Égyptiens écrivaient avec des hiéroglyphes : des petits dessins."
+    },
+    {
+      "id": "me26",
+      "type": "qcm",
+      "groupe": "tresors",
+      "question": "Avec quoi entoure-t-on une momie ?",
+      "choix": [
+        "des feuilles",
+        "des bandelettes",
+        "du papier"
+      ],
+      "reponse": 1,
+      "explication": "On entoure la momie de longues bandelettes de tissu."
+    },
+    {
+      "id": "me27",
+      "type": "qcm",
+      "groupe": "tresors",
+      "question": "Le Sphinx a un corps de…",
+      "choix": [
+        "cheval",
+        "crocodile",
+        "lion"
+      ],
+      "reponse": 2,
+      "explication": "Le Sphinx a un corps de lion et une tête d'homme."
+    },
+    {
+      "id": "me28",
+      "type": "qcm",
+      "groupe": "tresors",
+      "question": "Que pousse le scarabée Khépri ?",
+      "choix": [
+        "le soleil",
+        "une pierre",
+        "une pomme"
+      ],
+      "reponse": 0,
+      "explication": "Khépri pousse le soleil dans le ciel, comme le scarabée roule sa boule."
+    },
+    {
+      "id": "me29",
+      "type": "qcm",
+      "groupe": "tresors",
+      "question": "Que veut dire le signe ankh ?",
+      "choix": [
+        "la vie",
+        "la nuit",
+        "la pluie"
+      ],
+      "reponse": 0,
+      "explication": "L'ankh est le signe de la vie."
+    },
+    {
+      "id": "me30",
+      "type": "qcm",
+      "groupe": "tresors",
+      "question": "L'œil d'Horus sert à…",
+      "choix": [
+        "voir la nuit",
+        "protéger",
+        "faire peur"
+      ],
+      "reponse": 1,
+      "explication": "L'œil d'Horus est un signe qui protège."
+    },
+    {
+      "id": "me31",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Rê. Il a le soleil sur la tête.",
+      "choix": [
+        "Horus",
+        "Rê",
+        "Thot"
+      ],
+      "reponse": 1,
+      "explication": "Rê a le soleil sur la tête."
+    },
+    {
+      "id": "me32",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Anubis, à tête de chacal.",
+      "choix": [
+        "Anubis",
+        "Sobek",
+        "Horus"
+      ],
+      "reponse": 0,
+      "explication": "Anubis a une tête de chacal noir."
+    },
+    {
+      "id": "me33",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Sobek, à tête de crocodile.",
+      "choix": [
+        "Thot",
+        "Anubis",
+        "Sobek"
+      ],
+      "reponse": 2,
+      "explication": "Sobek a une tête de crocodile."
+    },
+    {
+      "id": "me34",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Thot, à tête d'ibis.",
+      "choix": [
+        "Thot",
+        "Rê",
+        "Anubis"
+      ],
+      "reponse": 0,
+      "explication": "Thot a une tête d'ibis, avec un long bec courbé."
+    },
+    {
+      "id": "me35",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Osiris, à la peau verte.",
+      "choix": [
+        "Horus",
+        "Osiris",
+        "Rê"
+      ],
+      "reponse": 1,
+      "explication": "Osiris a la peau verte et une couronne blanche."
+    },
+    {
+      "id": "me36",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Bastet, la déesse chat.",
+      "choix": [
+        "Sekhmet",
+        "Bastet",
+        "Hathor"
+      ],
+      "reponse": 1,
+      "explication": "Bastet a une tête de chat noir."
+    },
+    {
+      "id": "me37",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Hathor. Elle a des cornes de vache.",
+      "choix": [
+        "Isis",
+        "Maât",
+        "Hathor"
+      ],
+      "reponse": 2,
+      "explication": "Hathor a des cornes de vache et le soleil."
+    },
+    {
+      "id": "me38",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Nout, la déesse couverte d'étoiles.",
+      "choix": [
+        "Nout",
+        "Isis",
+        "Bastet"
+      ],
+      "reponse": 0,
+      "explication": "Nout est couverte d'étoiles."
+    },
+    {
+      "id": "me39",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Maât. Elle a une plume.",
+      "choix": [
+        "Hathor",
+        "Maât",
+        "Sekhmet"
+      ],
+      "reponse": 1,
+      "explication": "Maât a une plume dans les cheveux."
+    },
+    {
+      "id": "me40",
+      "type": "symbole",
+      "groupe": "tresors",
+      "question": "Touche le Sphinx.",
+      "choix": [
+        "la pyramide",
+        "le Sphinx",
+        "la momie"
+      ],
+      "reponse": 1,
+      "explication": "Le Sphinx a un corps de lion et une tête d'homme."
+    },
+    {
+      "id": "me41",
+      "type": "symbole",
+      "groupe": "tresors",
+      "question": "Touche le signe de la vie, l'ankh.",
+      "choix": [
+        "l'œil d'Horus",
+        "le scarabée",
+        "l'ankh"
+      ],
+      "reponse": 2,
+      "explication": "L'ankh est le signe de la vie."
+    },
+    {
+      "id": "me42",
+      "type": "symbole",
+      "groupe": "tresors",
+      "question": "Touche le scarabée.",
+      "choix": [
+        "le scarabée",
+        "l'ankh",
+        "la momie"
+      ],
+      "reponse": 0,
+      "explication": "Le scarabée Khépri pousse le soleil."
+    },
+    {
+      "id": "me43",
+      "type": "vrai_faux",
+      "groupe": "deesses",
+      "question": "Les Égyptiens aimaient beaucoup les chats.",
+      "reponse": true,
+      "explication": "Oui, les Égyptiens aimaient les chats. Bastet est même une déesse chat."
+    },
+    {
+      "id": "me44",
+      "type": "vrai_faux",
+      "groupe": "dieux",
+      "question": "Horus a une tête de crocodile.",
+      "reponse": false,
+      "explication": "Non : Horus a une tête de faucon. C'est Sobek qui a une tête de crocodile."
+    },
+    {
+      "id": "me45",
+      "type": "vrai_faux",
+      "groupe": "tresors",
+      "question": "Les pyramides sont en Égypte.",
+      "reponse": true,
+      "explication": "Oui, les grandes pyramides sont en Égypte, près du Nil."
+    },
+    {
+      "id": "me46",
+      "type": "vrai_faux",
+      "groupe": "dieux",
+      "question": "Osiris a la peau bleue.",
+      "reponse": false,
+      "explication": "Non : Osiris a la peau verte."
+    },
+    {
+      "id": "me47",
+      "type": "vrai_faux",
+      "groupe": "tresors",
+      "question": "Les hiéroglyphes sont des petits dessins pour écrire.",
+      "reponse": true,
+      "explication": "Oui, les hiéroglyphes sont l'écriture des Égyptiens."
+    },
+    {
+      "id": "me48",
+      "type": "trou",
+      "groupe": "dieux",
+      "phrase": "Rê est le dieu du ___.",
+      "choix": [
+        "soleil",
+        "Nil",
+        "vent"
+      ],
+      "reponse": 0,
+      "explication": "Rê est le dieu du soleil."
+    },
+    {
+      "id": "me49",
+      "type": "trou",
+      "groupe": "deesses",
+      "phrase": "Bastet a une tête de ___.",
+      "choix": [
+        "vache",
+        "chat",
+        "lionne"
+      ],
+      "reponse": 1,
+      "explication": "Bastet a une tête de chat."
+    },
+    {
+      "id": "me50",
+      "type": "trou",
+      "groupe": "tresors",
+      "phrase": "Le pharaon repose dans une ___.",
+      "choix": [
+        "barque",
+        "maison",
+        "pyramide"
+      ],
+      "reponse": 2,
+      "explication": "Le pharaon repose dans une pyramide."
+    },
+    {
+      "id": "me51",
+      "type": "relier",
+      "groupe": "dieux",
+      "consigne": "Relie chaque dieu à sa tête d'animal.",
+      "paires": [
+        [
+          "Horus",
+          "le faucon"
+        ],
+        [
+          "Anubis",
+          "le chacal"
+        ],
+        [
+          "Thot",
+          "l'ibis"
+        ],
+        [
+          "Sobek",
+          "le crocodile"
+        ]
+      ]
+    },
+    {
+      "id": "me52",
+      "type": "relier",
+      "groupe": "deesses",
+      "consigne": "Relie chaque déesse à ce qui va avec elle.",
+      "paires": [
+        [
+          "Bastet",
+          "le chat"
+        ],
+        [
+          "Sekhmet",
+          "la lionne"
+        ],
+        [
+          "Maât",
+          "la plume"
+        ],
+        [
+          "Nout",
+          "les étoiles"
+        ]
+      ]
+    },
+    {
+      "id": "me53",
+      "type": "tri",
+      "consigne": "Range chacun dans la bonne maison.",
+      "cases": [
+        "dieux",
+        "deesses",
+        "tresors"
+      ],
+      "elements": [
+        {
+          "label": "Rê",
+          "case": "dieux"
+        },
+        {
+          "label": "Anubis",
+          "case": "dieux"
+        },
+        {
+          "label": "Sobek",
+          "case": "dieux"
+        },
+        {
+          "label": "Isis",
+          "case": "deesses"
+        },
+        {
+          "label": "Bastet",
+          "case": "deesses"
+        },
+        {
+          "label": "Nout",
+          "case": "deesses"
+        },
+        {
+          "label": "le Sphinx",
+          "case": "tresors"
+        },
+        {
+          "label": "la momie",
+          "case": "tresors"
+        },
+        {
+          "label": "l'ankh",
+          "case": "tresors"
+        }
+      ]
+    },
+    {
+      "id": "me54",
+      "type": "tri",
+      "consigne": "Range chacun dans la bonne maison.",
+      "cases": [
+        "dieux",
+        "deesses",
+        "tresors"
+      ],
+      "elements": [
+        {
+          "label": "Horus",
+          "case": "dieux"
+        },
+        {
+          "label": "Thot",
+          "case": "dieux"
+        },
+        {
+          "label": "Osiris",
+          "case": "dieux"
+        },
+        {
+          "label": "Hathor",
+          "case": "deesses"
+        },
+        {
+          "label": "Sekhmet",
+          "case": "deesses"
+        },
+        {
+          "label": "Maât",
+          "case": "deesses"
+        },
+        {
+          "label": "le scarabée",
+          "case": "tresors"
+        },
+        {
+          "label": "la pyramide",
+          "case": "tresors"
+        },
+        {
+          "label": "l'œil d'Horus",
+          "case": "tresors"
+        }
+      ]
+    },
+    {
+      "id": "me55",
+      "type": "memory",
+      "groupe": "dieux",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "Bastet",
+          "🐱"
+        ],
+        [
+          "Sobek",
+          "🐊"
+        ],
+        [
+          "Rê",
+          "☀️"
+        ],
+        [
+          "Nout",
+          "⭐"
+        ]
+      ]
+    },
+    {
+      "id": "me56",
+      "type": "ordre",
+      "groupe": "dieux",
+      "consigne": "Remets la journée de Rê dans l'ordre.",
+      "elements": [
+        "Le soleil se lève.",
+        "Rê traverse le ciel.",
+        "Nout avale le soleil."
+      ]
+    }
+  ],
+  "recompenses": {
+    "bonbons_par_bonne_reponse": 1,
+    "bonbons_bonus_partie_parfaite": 3,
+    "stickers_bonus_partie_parfaite": 1,
+    "questions_par_partie": 10
+  }
+}

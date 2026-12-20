@@ -12,6 +12,8 @@ export function nomDuDessin(texte: string, disponibles: readonly string[]): stri
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
     .split(/[^a-z0-9]+/)
     .filter((mot) => mot && !ARTICLES.has(mot))
   return [mots.join('-'), mots[0]].find((nom) => disponibles.includes(nom))
