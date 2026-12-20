@@ -133,14 +133,14 @@ S'il y a une faute dans le fichier, la mise en ligne s'arrête et l'ancienne ver
 
 ## L'aventure du dragon
 
-Toutes les 4 bonnes réponses, tous sujets confondus, le dragon avance d'une case sur « Mon aventure ». Un chemin a 30 cases :
+À chaque quiz terminé, tous sujets confondus, le dragon avance de 2 cases sur « Mon aventure ». Un chemin a 30 cases, soit 15 quiz :
 
 - cases 10 et 20 : un coffre, avec de 10 à 20 bonbons (au hasard) ;
 - case 30 : le grand trésor, avec 25 bonbons, 1 dragon légendaire doré (une surprise, qu'on ne trouve que là) et 1 sticker (l'enfant choisit entre deux thèmes), puis un nouveau chemin s'ouvre.
 
 Les décors tournent : la jungle, le temple dans les arbres, la rivière aux nénuphars, puis on recommence au niveau suivant. Le dragon avance sur la carte quand l'enfant l'ouvre, et c'est là que les coffres s'ouvrent.
 
-Les règles (bonnes réponses par case, nombre de cases, contenu des coffres) sont dans `src/aventure.ts`, les dessins dans `src/carte.ts`.
+Les règles (cases par quiz, nombre de cases, contenu des coffres) sont dans `src/aventure.ts`, les dessins dans `src/carte.ts`.
 
 ## Stickers et dessins
 

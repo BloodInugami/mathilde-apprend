@@ -107,11 +107,6 @@ export class Partie {
     return this.pastilles.length
   }
 
-  /** Nombre de bonnes réponses, au premier coup ou après : une question réussie ne revient pas. */
-  get reussies() {
-    return this.pastilles.filter((p) => p === 'reussie').length
-  }
-
   get parfaite() {
     return this.premierCoup === this.total
   }

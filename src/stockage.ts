@@ -1,4 +1,4 @@
-import { REPONSES_PAR_CASE } from './aventure.ts'
+import { CASES_PAR_QUIZ } from './aventure.ts'
 import type { EtatPartie } from './partie.ts'
 import type { Reponse } from './types.ts'
 
@@ -10,11 +10,11 @@ export interface Progression {
   /** Stickers gagnés mais pas encore choisis */
   aChoisir: number
   sujets: Record<string, { parties: number; reponses: Reponse[] }>
-  /** Cases gagnées par le dragon, cases déjà parcourues sur la carte, et bonnes réponses vers la prochaine case */
-  aventure: { pas: number; vus: number; reste: number }
+  /** Cases gagnées par le dragon, et cases déjà parcourues sur la carte */
+  aventure: { pas: number; vus: number }
 }
 
-const vide = (): Progression => ({ bonbons: 0, stickers: [], aChoisir: 0, sujets: {}, aventure: { pas: 0, vus: 0, reste: 0 } })
+const vide = (): Progression => ({ bonbons: 0, stickers: [], aChoisir: 0, sujets: {}, aventure: { pas: 0, vus: 0 } })
 
 function charger<T extends object>(cle: string, defaut: T): T {
   try {
@@ -34,11 +34,9 @@ function ecrire(cle: string, valeur: unknown) {
 
 /** Ajoute les champs qui n'existaient pas encore quand cette progression a été enregistrée. */
 function completer(p: Partial<Progression>): Progression {
-  const aventure = { ...vide().aventure, ...p.aventure }
-  // Si REPONSES_PAR_CASE a baissé, les réponses déjà gardées peuvent valoir une case de plus.
-  aventure.pas += Math.floor(aventure.reste / REPONSES_PAR_CASE)
-  aventure.reste %= REPONSES_PAR_CASE
-  return { ...vide(), ...p, aventure }
+  // `reste` comptait les bonnes réponses vers la case suivante, avant le passage aux cases par quiz.
+  const { pas, vus } = { ...vide().aventure, ...p.aventure }
+  return { ...vide(), ...p, aventure: { pas, vus } }
 }
 
 const chargerProgression = (cle: string) => completer(charger<Partial<Progression>>(cle, {}))
@@ -127,14 +125,9 @@ export function gagnerBonbons(nombre: number) {
 
 export const aventure = (): Readonly<Progression['aventure']> => progression.aventure
 
-/** Une bonne réponse de plus. Le dragon gagne une case toutes les REPONSES_PAR_CASE. */
-export function rapprocherDragon() {
-  const a = progression.aventure
-  a.reste++
-  if (a.reste >= REPONSES_PAR_CASE) {
-    a.reste = 0
-    a.pas++
-  }
+/** Un quiz terminé : le dragon gagne CASES_PAR_QUIZ cases. */
+export function avancerDragon() {
+  progression.aventure.pas += CASES_PAR_QUIZ
   sauver()
 }
 

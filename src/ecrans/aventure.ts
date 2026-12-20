@@ -28,11 +28,11 @@ export function voirAventure() {
   const ecran = h('div.aventure', {}, niveau, suite, boite)
 
   function annoncer() {
-    const { pas, vus, reste } = aventure()
+    const { pas, vus } = aventure()
     const n = avantCoffre(vus)
     const quoi = caseDe(vus) >= CASES - 10 ? 'le grand trésor' : 'le coffre'
     // Pendant que le dragon marche, on compte les cases. Arrivé, on dit comment avancer encore.
-    suite.textContent = vus < pas ? `Encore ${n} case${n > 1 ? 's' : ''} avant ${quoi}.` : prochaineCase(reste)
+    suite.textContent = vus < pas ? `Encore ${n} case${n > 1 ? 's' : ''} avant ${quoi}.` : prochaineCase()
     boite.setAttribute('aria-label', `Tiflamme est sur la case ${caseDe(vus)} sur ${CASES}`)
   }
 

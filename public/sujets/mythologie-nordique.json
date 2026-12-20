@@ -1,0 +1,769 @@
+{
+  "theme": "La mythologie nordique",
+  "emoji": "🌳",
+  "groupes": [
+    {
+      "id": "dieux",
+      "nom": "Les dieux",
+      "symbole": "🔨",
+      "couleur": "#4A7BD0",
+      "fiche": {
+        "qui": "Odin = le roi des dieux à un seul œil, Thor = le tonnerre et le marteau, Loki = le farceur, Heimdall = le gardien du pont arc-en-ciel, Freyr = l'été et les récoltes, Tyr = le courage",
+        "ou": "Les dieux vivent à Asgard. Les humains vivent à Midgard. Le pont arc-en-ciel Bifröst va de l'un à l'autre."
+      }
+    },
+    {
+      "id": "deesses",
+      "nom": "Les déesses",
+      "symbole": "🍏",
+      "couleur": "#E85D75",
+      "fiche": {
+        "qui": "Frigg = la reine des dieux, Freyja = l'amour et les chats, Idunn = les pommes d'or, Sif = les cheveux d'or, Skadi = l'hiver et le ski"
+      }
+    },
+    {
+      "id": "creatures",
+      "nom": "Les créatures",
+      "symbole": "🐺",
+      "couleur": "#3FA66B",
+      "fiche": {
+        "qui": "Sleipnir = le cheval à huit pattes, Fenrir = le loup géant, Jörmungand = le serpent qui fait le tour de la Terre, Yggdrasil = l'arbre géant qui relie les mondes, Ratatosk = l'écureuil de l'arbre, Hugin et Munin = les deux corbeaux d'Odin",
+        "heros": "Sigurd a vaincu le dragon Fafnir."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "mn01",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le roi des dieux nordiques ?",
+      "choix": [
+        "Loki",
+        "Odin",
+        "Thor"
+      ],
+      "reponse": 1,
+      "explication": "Odin est le roi des dieux. Il n'a qu'un seul œil."
+    },
+    {
+      "id": "mn02",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Combien d'yeux a Odin ?",
+      "choix": [
+        "1",
+        "2",
+        "3"
+      ],
+      "reponse": 0,
+      "explication": "Odin n'a qu'un œil. Il a donné l'autre pour devenir très savant."
+    },
+    {
+      "id": "mn03",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Comment s'appellent les deux corbeaux d'Odin ?",
+      "choix": [
+        "Hugin et Munin",
+        "Thor et Loki",
+        "Freyr et Freyja"
+      ],
+      "reponse": 0,
+      "explication": "Hugin et Munin volent partout dans le monde. Puis ils racontent tout à Odin."
+    },
+    {
+      "id": "mn04",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le dieu du tonnerre ?",
+      "choix": [
+        "Odin",
+        "Heimdall",
+        "Thor"
+      ],
+      "reponse": 2,
+      "explication": "Thor est le dieu du tonnerre. C'est le fils d'Odin."
+    },
+    {
+      "id": "mn05",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Comment s'appelle le marteau de Thor ?",
+      "choix": [
+        "Mjöllnir",
+        "Yggdrasil",
+        "Bifröst"
+      ],
+      "reponse": 0,
+      "explication": "Le marteau de Thor s'appelle Mjöllnir. Quand Thor le lance, il revient dans sa main."
+    },
+    {
+      "id": "mn06",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Quels animaux tirent le char de Thor ?",
+      "choix": [
+        "deux chevaux",
+        "deux boucs",
+        "deux chats"
+      ],
+      "reponse": 1,
+      "explication": "Deux boucs tirent le char de Thor dans le ciel."
+    },
+    {
+      "id": "mn07",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le grand farceur des dieux ?",
+      "choix": [
+        "Loki",
+        "Tyr",
+        "Odin"
+      ],
+      "reponse": 0,
+      "explication": "Loki fait des farces. Il peut se changer en animal."
+    },
+    {
+      "id": "mn08",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui garde le pont arc-en-ciel ?",
+      "choix": [
+        "Thor",
+        "Heimdall",
+        "Loki"
+      ],
+      "reponse": 1,
+      "explication": "Heimdall garde le pont arc-en-ciel. Il entend même l'herbe pousser !"
+    },
+    {
+      "id": "mn09",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Comment s'appelle le pont arc-en-ciel ?",
+      "choix": [
+        "Mjöllnir",
+        "Asgard",
+        "Bifröst"
+      ],
+      "reponse": 2,
+      "explication": "Le pont arc-en-ciel s'appelle Bifröst. Il va du monde des dieux au monde des humains."
+    },
+    {
+      "id": "mn10",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Qui est le dieu de l'été et des récoltes ?",
+      "choix": [
+        "Freyr",
+        "Loki",
+        "Heimdall"
+      ],
+      "reponse": 0,
+      "explication": "Freyr est le dieu de l'été et des récoltes. Il a un sanglier d'or."
+    },
+    {
+      "id": "mn11",
+      "type": "qcm",
+      "groupe": "dieux",
+      "question": "Quel dieu est très courageux face au loup Fenrir ?",
+      "choix": [
+        "Loki",
+        "Tyr",
+        "Freyr"
+      ],
+      "reponse": 1,
+      "explication": "Tyr est le dieu du courage. Il est le seul à oser approcher le loup Fenrir."
+    },
+    {
+      "id": "mn12",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la reine des dieux, la femme d'Odin ?",
+      "choix": [
+        "Frigg",
+        "Freyja",
+        "Sif"
+      ],
+      "reponse": 0,
+      "explication": "Frigg est la reine des dieux. C'est la femme d'Odin."
+    },
+    {
+      "id": "mn13",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la déesse de l'amour ?",
+      "choix": [
+        "Skadi",
+        "Freyja",
+        "Idunn"
+      ],
+      "reponse": 1,
+      "explication": "Freyja est la déesse de l'amour et de la beauté."
+    },
+    {
+      "id": "mn14",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Quels animaux tirent le char de Freyja ?",
+      "choix": [
+        "deux boucs",
+        "deux loups",
+        "deux chats"
+      ],
+      "reponse": 2,
+      "explication": "Deux chats tirent le char de Freyja."
+    },
+    {
+      "id": "mn15",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Que garde la déesse Idunn ?",
+      "choix": [
+        "des pommes d'or",
+        "un marteau",
+        "un arc-en-ciel"
+      ],
+      "reponse": 0,
+      "explication": "Idunn garde des pommes d'or. Quand les dieux les mangent, ils restent jeunes."
+    },
+    {
+      "id": "mn16",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la femme de Thor ?",
+      "choix": [
+        "Frigg",
+        "Sif",
+        "Skadi"
+      ],
+      "reponse": 1,
+      "explication": "Sif est la femme de Thor. Elle a des cheveux d'or."
+    },
+    {
+      "id": "mn17",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Comment sont les cheveux de Sif ?",
+      "choix": [
+        "en or",
+        "verts",
+        "en plumes"
+      ],
+      "reponse": 0,
+      "explication": "Sif a des cheveux d'or, fabriqués par les nains."
+    },
+    {
+      "id": "mn18",
+      "type": "qcm",
+      "groupe": "deesses",
+      "question": "Qui est la déesse de l'hiver et du ski ?",
+      "choix": [
+        "Idunn",
+        "Freyja",
+        "Skadi"
+      ],
+      "reponse": 2,
+      "explication": "Skadi est la déesse de l'hiver. Elle chasse à ski dans les montagnes."
+    },
+    {
+      "id": "mn19",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Combien de pattes a Sleipnir, le cheval d'Odin ?",
+      "choix": [
+        "4",
+        "8",
+        "6"
+      ],
+      "reponse": 1,
+      "explication": "Sleipnir a huit pattes. C'est le cheval le plus rapide du monde."
+    },
+    {
+      "id": "mn20",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Qui est Fenrir ?",
+      "choix": [
+        "un loup géant",
+        "un cheval",
+        "un écureuil"
+      ],
+      "reponse": 0,
+      "explication": "Fenrir est un loup géant. Les dieux l'ont attaché avec un ruban magique."
+    },
+    {
+      "id": "mn21",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Qui est Jörmungand ?",
+      "choix": [
+        "un oiseau",
+        "un serpent géant",
+        "un nain"
+      ],
+      "reponse": 1,
+      "explication": "Jörmungand est un serpent si long qu'il fait le tour de la Terre. Il se mord la queue."
+    },
+    {
+      "id": "mn22",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Qu'est-ce que Yggdrasil ?",
+      "choix": [
+        "un bateau",
+        "une épée",
+        "un arbre géant"
+      ],
+      "reponse": 2,
+      "explication": "Yggdrasil est un arbre géant. Ses branches relient tous les mondes."
+    },
+    {
+      "id": "mn23",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Quel animal court de haut en bas dans l'arbre Yggdrasil ?",
+      "choix": [
+        "un écureuil",
+        "un cochon",
+        "un poisson"
+      ],
+      "reponse": 0,
+      "explication": "L'écureuil Ratatosk court dans l'arbre et porte des messages."
+    },
+    {
+      "id": "mn24",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Qui a fabriqué le marteau de Thor ?",
+      "choix": [
+        "les géants",
+        "les nains",
+        "les corbeaux"
+      ],
+      "reponse": 1,
+      "explication": "Les nains sont de très bons forgerons. Ils ont fabriqué le marteau de Thor."
+    },
+    {
+      "id": "mn25",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Où vivent les dieux nordiques ?",
+      "choix": [
+        "à Midgard",
+        "dans la mer",
+        "à Asgard"
+      ],
+      "reponse": 2,
+      "explication": "Les dieux vivent à Asgard. Les humains vivent à Midgard."
+    },
+    {
+      "id": "mn26",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Qui a vaincu le dragon Fafnir ?",
+      "choix": [
+        "le héros Sigurd",
+        "le dieu Loki",
+        "l'écureuil Ratatosk"
+      ],
+      "reponse": 0,
+      "explication": "Le héros Sigurd a vaincu le dragon Fafnir, qui gardait un trésor."
+    },
+    {
+      "id": "mn27",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche l'objet de Thor.",
+      "choix": [
+        "🏹",
+        "🔨",
+        "🔱"
+      ],
+      "reponse": 1,
+      "explication": "Thor a un marteau : Mjöllnir."
+    },
+    {
+      "id": "mn28",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche l'animal qui tire le char de Thor.",
+      "choix": [
+        "🐐",
+        "🐴",
+        "🐱"
+      ],
+      "reponse": 0,
+      "explication": "Deux boucs tirent le char de Thor."
+    },
+    {
+      "id": "mn29",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche le pont que garde Heimdall.",
+      "choix": [
+        "🌋",
+        "🌈",
+        "🌊"
+      ],
+      "reponse": 1,
+      "explication": "Heimdall garde le pont arc-en-ciel, Bifröst."
+    },
+    {
+      "id": "mn30",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche l'animal de Freyr.",
+      "choix": [
+        "🐗",
+        "🐑",
+        "🐟"
+      ],
+      "reponse": 0,
+      "explication": "Freyr a un sanglier d'or."
+    },
+    {
+      "id": "mn31",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche les animaux de Freyja.",
+      "choix": [
+        "🐐",
+        "🐱",
+        "🐺"
+      ],
+      "reponse": 1,
+      "explication": "Deux chats tirent le char de Freyja."
+    },
+    {
+      "id": "mn32",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche le fruit d'Idunn.",
+      "choix": [
+        "🍌",
+        "🍇",
+        "🍏"
+      ],
+      "reponse": 2,
+      "explication": "Idunn garde des pommes d'or."
+    },
+    {
+      "id": "mn33",
+      "type": "symbole",
+      "groupe": "creatures",
+      "question": "Touche Fenrir, le loup géant.",
+      "choix": [
+        "🐺",
+        "🐍",
+        "🐿️"
+      ],
+      "reponse": 0,
+      "explication": "Fenrir est un loup géant."
+    },
+    {
+      "id": "mn34",
+      "type": "symbole",
+      "groupe": "creatures",
+      "question": "Touche Ratatosk, l'écureuil.",
+      "choix": [
+        "🐺",
+        "🐿️",
+        "🐴"
+      ],
+      "reponse": 1,
+      "explication": "Ratatosk est un écureuil."
+    },
+    {
+      "id": "mn35",
+      "type": "symbole",
+      "groupe": "creatures",
+      "question": "Touche Jörmungand, le serpent géant.",
+      "choix": [
+        "🐿️",
+        "🐺",
+        "🐍"
+      ],
+      "reponse": 2,
+      "explication": "Jörmungand est un serpent géant."
+    },
+    {
+      "id": "mn36",
+      "type": "symbole",
+      "groupe": "creatures",
+      "question": "Touche Yggdrasil, l'arbre du monde.",
+      "choix": [
+        "🌳",
+        "🌋",
+        "🏔️"
+      ],
+      "reponse": 0,
+      "explication": "Yggdrasil est un arbre géant."
+    },
+    {
+      "id": "mn37",
+      "type": "vrai_faux",
+      "question": "Thor est le fils d'Odin.",
+      "reponse": true,
+      "explication": "Oui, Thor est le fils d'Odin.",
+      "groupe": "dieux"
+    },
+    {
+      "id": "mn38",
+      "type": "vrai_faux",
+      "question": "Le marteau de Thor revient dans sa main quand il le lance.",
+      "reponse": true,
+      "explication": "Oui, Mjöllnir revient toujours dans la main de Thor.",
+      "groupe": "dieux"
+    },
+    {
+      "id": "mn39",
+      "type": "vrai_faux",
+      "question": "Sleipnir a quatre pattes.",
+      "reponse": false,
+      "explication": "Non : Sleipnir, le cheval d'Odin, a huit pattes.",
+      "groupe": "creatures"
+    },
+    {
+      "id": "mn40",
+      "type": "vrai_faux",
+      "question": "Les pommes d'Idunn gardent les dieux jeunes.",
+      "reponse": true,
+      "explication": "Oui, grâce aux pommes d'or d'Idunn, les dieux restent jeunes.",
+      "groupe": "deesses"
+    },
+    {
+      "id": "mn41",
+      "type": "vrai_faux",
+      "question": "Les humains vivent à Asgard.",
+      "reponse": false,
+      "explication": "Non : les humains vivent à Midgard. Asgard, c'est le monde des dieux.",
+      "groupe": "creatures"
+    },
+    {
+      "id": "mn42",
+      "type": "trou",
+      "groupe": "dieux",
+      "phrase": "Thor est le dieu du ___.",
+      "choix": [
+        "tonnerre",
+        "soleil",
+        "ski"
+      ],
+      "reponse": 0,
+      "explication": "Thor est le dieu du tonnerre."
+    },
+    {
+      "id": "mn43",
+      "type": "trou",
+      "groupe": "deesses",
+      "phrase": "Freyja est la déesse de l'___.",
+      "choix": [
+        "hiver",
+        "amour",
+        "eau"
+      ],
+      "reponse": 1,
+      "explication": "Freyja est la déesse de l'amour."
+    },
+    {
+      "id": "mn44",
+      "type": "trou",
+      "groupe": "creatures",
+      "phrase": "Fenrir est un ___ géant.",
+      "choix": [
+        "cheval",
+        "écureuil",
+        "loup"
+      ],
+      "reponse": 2,
+      "explication": "Fenrir est un loup géant."
+    },
+    {
+      "id": "mn45",
+      "type": "relier",
+      "groupe": "dieux",
+      "consigne": "Relie chaque dieu à ce qui va avec lui.",
+      "paires": [
+        [
+          "Thor",
+          "le marteau"
+        ],
+        [
+          "Odin",
+          "les corbeaux"
+        ],
+        [
+          "Heimdall",
+          "le pont arc-en-ciel"
+        ],
+        [
+          "Freyr",
+          "le sanglier d'or"
+        ]
+      ]
+    },
+    {
+      "id": "mn46",
+      "type": "relier",
+      "groupe": "creatures",
+      "consigne": "Relie chaque nom à son animal.",
+      "paires": [
+        [
+          "Sleipnir",
+          "le cheval"
+        ],
+        [
+          "Fenrir",
+          "le loup"
+        ],
+        [
+          "Jörmungand",
+          "le serpent"
+        ],
+        [
+          "Ratatosk",
+          "l'écureuil"
+        ]
+      ]
+    },
+    {
+      "id": "mn47",
+      "type": "tri",
+      "consigne": "Range chacun dans la bonne maison.",
+      "cases": [
+        "dieux",
+        "deesses",
+        "creatures"
+      ],
+      "elements": [
+        {
+          "label": "Odin",
+          "case": "dieux"
+        },
+        {
+          "label": "Thor",
+          "case": "dieux"
+        },
+        {
+          "label": "Heimdall",
+          "case": "dieux"
+        },
+        {
+          "label": "Frigg",
+          "case": "deesses"
+        },
+        {
+          "label": "Freyja",
+          "case": "deesses"
+        },
+        {
+          "label": "Idunn",
+          "case": "deesses"
+        },
+        {
+          "label": "Fenrir",
+          "case": "creatures"
+        },
+        {
+          "label": "Sleipnir",
+          "case": "creatures"
+        },
+        {
+          "label": "Jörmungand",
+          "case": "creatures"
+        }
+      ]
+    },
+    {
+      "id": "mn48",
+      "type": "tri",
+      "consigne": "Range chacun dans la bonne maison.",
+      "cases": [
+        "dieux",
+        "deesses",
+        "creatures"
+      ],
+      "elements": [
+        {
+          "label": "Loki",
+          "case": "dieux"
+        },
+        {
+          "label": "Freyr",
+          "case": "dieux"
+        },
+        {
+          "label": "Tyr",
+          "case": "dieux"
+        },
+        {
+          "label": "Sif",
+          "case": "deesses"
+        },
+        {
+          "label": "Skadi",
+          "case": "deesses"
+        },
+        {
+          "label": "Frigg",
+          "case": "deesses"
+        },
+        {
+          "label": "Ratatosk",
+          "case": "creatures"
+        },
+        {
+          "label": "Fafnir",
+          "case": "creatures"
+        },
+        {
+          "label": "Fenrir",
+          "case": "creatures"
+        }
+      ]
+    },
+    {
+      "id": "mn49",
+      "type": "memory",
+      "groupe": "creatures",
+      "consigne": "Retrouve les paires.",
+      "paires": [
+        [
+          "Fenrir",
+          "🐺"
+        ],
+        [
+          "Jörmungand",
+          "🐍"
+        ],
+        [
+          "Ratatosk",
+          "🐿️"
+        ],
+        [
+          "Yggdrasil",
+          "🌳"
+        ]
+      ]
+    },
+    {
+      "id": "mn50",
+      "type": "ordre",
+      "groupe": "creatures",
+      "consigne": "Range du moins de pattes au plus de pattes.",
+      "elements": [
+        "Jörmungand",
+        "Fenrir",
+        "Sleipnir"
+      ]
+    }
+  ],
+  "recompenses": {
+    "bonbons_par_bonne_reponse": 1,
+    "bonbons_bonus_partie_parfaite": 3,
+    "stickers_bonus_partie_parfaite": 1,
+    "questions_par_partie": 10
+  }
+}

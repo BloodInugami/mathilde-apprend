@@ -8,13 +8,13 @@ import { choisirQuestions, Partie } from '../partie.ts'
 import { estJouable, typeDe } from '../questions/index.ts'
 import { sons } from '../sons.ts'
 import {
+  avancerDragon,
   estModeTest,
   gagnerBonbons,
   noterEnCours,
   noterPartie,
   noterReponse,
   partieEnCours,
-  rapprocherDragon,
   reponsesDu,
 } from '../stockage.ts'
 import { majuscule } from '../texte.ts'
@@ -79,7 +79,6 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
           noterReponse(sujet.id, question.id, juste)
           if (juste) {
             gagnerBonbons(sujet.recompenses.bonbons_par_bonne_reponse)
-            rapprocherDragon()
             majBonbons(true)
             sons.juste()
             sons.bonbon()
@@ -119,6 +118,7 @@ export function jouer(sujet: Sujet, choisies?: Question[]) {
   function terminer() {
     noterEnCours(sujet.id)
     noterPartie(sujet.id)
+    avancerDragon()
     const bonus = partie.parfaite ? sujet.recompenses.bonbons_bonus_partie_parfaite : 0
     if (bonus) gagnerBonbons(bonus)
     const { stickers_bonus_partie_parfaite = 0 } = sujet.recompenses
