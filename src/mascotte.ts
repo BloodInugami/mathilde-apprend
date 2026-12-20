@@ -48,7 +48,7 @@ const ailes = `
     <path d="M56 204C36 178 8 156-32 144M54 208C38 196 20 186-28 180M146 204c20-26 48-48 88-60M148 208c16-12 34-22 82-28" fill="none"/>
   </g>`
 
-const tete = (humeur: Humeur) => `
+const tete = (humeur: Humeur, bonnet = false) => `
   <path d="M70 46C48 36 38 14 46-8c12 16 28 24 50 32z" fill="${CREME}"/>
   <path d="M124 30c-4-16 4-32 20-40-2 14 4 26 12 38z" fill="${CREME}"/>
   <path d="M51 10c5-1 9-4 12-8M58 26c7-2 12-6 16-11M127 6c5 1 10 0 14-2M124 18c8 2 14 1 20-2" fill="none" stroke="#e9bd62" stroke-width="4"/>
@@ -62,7 +62,15 @@ const tete = (humeur: Humeur) => `
   <path d="M190 72c4-10 24-10 28 2z" fill="${VERT}" stroke="${VERT}" stroke-width="4"/>
   <ellipse cx="208" cy="80" rx="6" ry="4.500" fill="${VERT_FONCE}"/><ellipse cx="226" cy="84" rx="3.500" ry="4" fill="${VERT_FONCE}"/>
   <g fill="${VERT_FONCE}" opacity=".55"><circle cx="66" cy="86" r="5"/><circle cx="78" cy="98" r="4"/><circle cx="64" cy="101" r="3.500"/><circle cx="168" cy="88" r="4"/><circle cx="180" cy="96" r="3"/><circle cx="165" cy="100" r="3"/></g>
+  ${bonnet ? BONNET : ''}
   ${humeur === 'bravo' ? YEUX_RIEURS : YEUX_OUVERTS}`
+
+/** Le bonnet de père Noël, posé entre les cornes et retombant à droite */
+const BONNET = `
+  <path d="M70 28C78-6 112-22 148-14c22 5 36 18 44 36-10-6-18-6-24-2-6-12-16-18-28-18 4 8 6 18 6 28z" fill="#e8413c" stroke="#a81e22" stroke-width="4"/>
+  <path d="M84 8c14-14 36-18 54-12" fill="none" stroke="#ff7a6b" stroke-width="5"/>
+  <circle cx="192" cy="28" r="14" fill="#fff" stroke="#d6e2ee" stroke-width="3"/>
+  <path d="M60 30c22-12 76-14 104-2 4 2 4 14-2 16-30-10-74-8-100 4-6-2-8-14-2-18z" fill="#fff" stroke="#d6e2ee" stroke-width="3"/>`
 
 const main = (x: number, y: number) => `
   <g transform="translate(${x} ${y})">
@@ -82,10 +90,10 @@ const ETOILE = `
   <path d="M148 208c-7 9-11 17-15 27" fill="none" stroke="#fff3bf" stroke-width="9"/>`
 
 /** Le grand bouton de l'accueil : la mascotte derrière son étoile. */
-export const svgAccueil = () =>
+export const svgAccueil = (bonnet = false) =>
   dessiner(
     '0 0 320 408',
-    `<g transform="translate(58 18)"><g transform="translate(0 -52)">${ailes}</g>${corps}<g class="tete">${tete('bonjour')}</g></g>
+    `<g transform="translate(58 18)"><g transform="translate(0 -52)">${ailes}</g>${corps}<g class="tete">${tete('bonjour', bonnet)}</g></g>
     <g transform="translate(0 8)">${ETOILE}</g>${main(40, 226)}${main(230, 226)}`,
   )
 
@@ -98,4 +106,4 @@ function depuis(svg: string, classe: string) {
 }
 
 export const mascotte = (humeur: Humeur) => depuis(svgTete(humeur), 'mascotte')
-export const mascotteAccueil = () => depuis(svgAccueil(), 'mascotte-accueil')
+export const mascotteAccueil = (bonnet = false) => depuis(svgAccueil(bonnet), 'mascotte-accueil')

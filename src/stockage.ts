@@ -176,7 +176,13 @@ export function noterPartie(sujet: string) {
 }
 
 // Réglages du téléphone, communs aux deux sauvegardes
-const reglages = charger('reglages', { sujet: '', muet: false })
+export type Couverture = 'noel' | 'arc-en-ciel'
+
+const reglages = charger<{ sujet: string; muet: boolean; couverture: Couverture }>('reglages', {
+  sujet: '',
+  muet: false,
+  couverture: 'noel',
+})
 
 export const sujetChoisi = () => reglages.sujet
 
@@ -189,5 +195,13 @@ export const estMuet = () => reglages.muet
 
 export function changerMuet() {
   reglages.muet = !reglages.muet
+  ecrire('reglages', reglages)
+}
+
+/** L'image de l'accueil, choisie dans l'espace parent */
+export const couverture = () => reglages.couverture
+
+export function choisirCouverture(choix: Couverture) {
+  reglages.couverture = choix
   ecrire('reglages', reglages)
 }

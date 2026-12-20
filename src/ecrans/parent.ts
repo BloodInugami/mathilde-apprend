@@ -3,8 +3,8 @@ import { icone } from '../icones.ts'
 import { aller, rentrer } from '../navigation.ts'
 import { CODE_PARENT } from '../reglages.ts'
 import {
-  bonbons, changerModeTest, estModeTest, exporter, lireSauvegarde, reinitialiser, restaurer, stickersGagnes,
-  type Progression,
+  bonbons, changerModeTest, choisirCouverture, couverture, estModeTest, exporter, lireSauvegarde, reinitialiser, restaurer,
+  stickersGagnes, type Couverture, type Progression,
 } from '../stockage.ts'
 import type { Sujet } from '../types.ts'
 import { ecranProgres } from './progres.ts'
@@ -93,7 +93,31 @@ function menuParent(sujets: Sujet[]): HTMLElement {
       'Réinitialiser la progression',
     ),
     h('p.aide', {}, 'Remet à zéro les bonbons, les stickers, l’aventure et les réponses.'),
+    choixCouverture(),
   )
+}
+
+/** Deux boutons pour choisir l'image de l'accueil. Le choix vaut pour ce téléphone. */
+function choixCouverture() {
+  const choix: [Couverture, string][] = [
+    ['noel', '🎄 Noël'],
+    ['arc-en-ciel', '🌈 Arc-en-ciel'],
+  ]
+  const boutons = choix.map(([id, nom]) =>
+    h(
+      'button.gros.clair',
+      {
+        type: 'button',
+        'aria-pressed': String(couverture() === id),
+        onclick: () => {
+          choisirCouverture(id)
+          boutons.forEach((b, i) => b.setAttribute('aria-pressed', String(choix[i][0] === id)))
+        },
+      },
+      nom,
+    ),
+  )
+  return h('div.couverture', {}, h('h2', {}, 'Image de l’accueil'), h('div.deux-boutons', {}, ...boutons))
 }
 
 function blocSauvegarde(sujets: Sujet[]) {
