@@ -27,7 +27,7 @@
       "symbole": "🐺",
       "couleur": "#3FA66B",
       "fiche": {
-        "qui": "Sleipnir = le cheval à huit pattes, Fenrir = le loup géant, Jörmungand = le serpent qui fait le tour de la Terre, Yggdrasil = l'arbre géant qui relie les mondes, Ratatosk = l'écureuil de l'arbre, Hugin et Munin = les deux corbeaux d'Odin",
+        "qui": "Sleipnir = le cheval à huit pattes, Fenrir = le loup géant, Jörmungand = le serpent qui fait le tour de la Terre, Yggdrasil = l'arbre géant qui relie les mondes, Ratatosk = l'écureuil de l'arbre, Hugin et Munin = les deux corbeaux d'Odin, Gullinbursti = le sanglier d'or de Freyr, Les nains = les forgerons qui ont fait le marteau de Thor",
         "heros": "Sigurd a vaincu le dragon Fafnir."
       }
     }
@@ -758,6 +758,136 @@
         "Fenrir",
         "Sleipnir"
       ]
+    },
+    {
+      "id": "mn51",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Odin. Il n'a qu'un œil et un corbeau.",
+      "choix": [
+        "Thor",
+        "Odin",
+        "Tyr"
+      ],
+      "reponse": 1,
+      "explication": "Odin a un seul œil et un corbeau sur l'épaule."
+    },
+    {
+      "id": "mn52",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Thor. Il tient son marteau.",
+      "choix": [
+        "Thor",
+        "Freyr",
+        "Loki"
+      ],
+      "reponse": 0,
+      "explication": "Thor tient son marteau, Mjöllnir."
+    },
+    {
+      "id": "mn53",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Heimdall, le gardien du pont arc-en-ciel.",
+      "choix": [
+        "Tyr",
+        "Odin",
+        "Heimdall"
+      ],
+      "reponse": 2,
+      "explication": "Heimdall a l'arc-en-ciel derrière lui et sa grande corne."
+    },
+    {
+      "id": "mn54",
+      "type": "symbole",
+      "groupe": "dieux",
+      "question": "Touche Loki, le farceur aux cheveux de feu.",
+      "choix": [
+        "Loki",
+        "Heimdall",
+        "Freyr"
+      ],
+      "reponse": 0,
+      "explication": "Loki a des cheveux comme des flammes et un sourire malin."
+    },
+    {
+      "id": "mn55",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Idunn. Elle a un panier de pommes d'or.",
+      "choix": [
+        "Frigg",
+        "Idunn",
+        "Skadi"
+      ],
+      "reponse": 1,
+      "explication": "Idunn a un panier de pommes d'or."
+    },
+    {
+      "id": "mn56",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Skadi. Elle a des skis.",
+      "choix": [
+        "Sif",
+        "Freyja",
+        "Skadi"
+      ],
+      "reponse": 2,
+      "explication": "Skadi a des skis et des flocons de neige autour d'elle."
+    },
+    {
+      "id": "mn57",
+      "type": "symbole",
+      "groupe": "deesses",
+      "question": "Touche Freyja. Elle a un chat.",
+      "choix": [
+        "Freyja",
+        "Frigg",
+        "Idunn"
+      ],
+      "reponse": 0,
+      "explication": "Freyja a un chat à côté d'elle."
+    },
+    {
+      "id": "mn58",
+      "type": "symbole",
+      "groupe": "creatures",
+      "question": "Touche Sleipnir, le cheval à huit pattes.",
+      "choix": [
+        "Gullinbursti",
+        "Sleipnir",
+        "Fenrir"
+      ],
+      "reponse": 1,
+      "explication": "Sleipnir est le cheval à huit pattes d'Odin."
+    },
+    {
+      "id": "mn59",
+      "type": "symbole",
+      "groupe": "creatures",
+      "question": "Touche Gullinbursti, le sanglier d'or de Freyr.",
+      "choix": [
+        "Ratatosk",
+        "Fenrir",
+        "Gullinbursti"
+      ],
+      "reponse": 2,
+      "explication": "Gullinbursti est le sanglier d'or de Freyr."
+    },
+    {
+      "id": "mn60",
+      "type": "qcm",
+      "groupe": "creatures",
+      "question": "Comment s'appelle le sanglier d'or de Freyr ?",
+      "choix": [
+        "Sleipnir",
+        "Gullinbursti",
+        "Ratatosk"
+      ],
+      "reponse": 1,
+      "explication": "Le sanglier d'or de Freyr s'appelle Gullinbursti. Il brille dans la nuit."
     }
   ],
   "recompenses": {
